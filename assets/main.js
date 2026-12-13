@@ -9,6 +9,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (nav) nav.classList.toggle('stuck', window.scrollY > 8);
   }, { passive: true });
 
+  // Highlight active nav link across all pages
+  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const isProductPage = page === 'products.html' || page.startsWith('nexus');
+  document.querySelectorAll('.nav__links > li > a').forEach(a => {
+    const href = (a.getAttribute('href') || '').toLowerCase();
+    if (href === page || (isProductPage && href === 'products.html')) {
+      a.classList.add('active');
+    }
+  });
+
   // Hamburger toggle
   if (ham && mob) {
     ham.addEventListener('click', () => {

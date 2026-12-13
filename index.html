@@ -26,6 +26,7 @@ html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
   --fs:'Inter',sans-serif;
 }
 body{font-family:var(--fs);background:var(--white);color:var(--body);line-height:1.6;overflow-x:hidden;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
 a{text-decoration:none;color:inherit;}
 img{max-width:100%;}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
@@ -97,62 +98,41 @@ img{max-width:100%;}
 }
 
 /* ── HERO ── */
-.hero{padding:calc(var(--nav-h) + 72px) 0 88px;background:linear-gradient(180deg,var(--pale) 0%,var(--white) 45%);}
-.hero__inner{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:28px;align-items:center;}
+.hero{padding:calc(var(--nav-h) + 64px) 0 76px;background:radial-gradient(ellipse 75% 55% at 12% 0%,rgba(91,33,182,.09),transparent 65%),radial-gradient(ellipse 60% 50% at 90% 10%,rgba(8,145,178,.07),transparent 60%),linear-gradient(180deg,#F8FAFC 0%,var(--white) 100%);}
+.hero__inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;}
 .hero__content{max-width:none;min-width:0;}
-.hero__h1{font-family:var(--fd);font-size:clamp(2.2rem,3.6vw,3.2rem);font-weight:800;color:var(--ink);line-height:1.06;letter-spacing:-2px;margin-bottom:22px;text-align:left;}
-.hero__h1-main{display:block;white-space:nowrap;}
-.hero__h1-sub{display:block;color:var(--violet);margin-top:6px;}
-.hero__p{font-size:1.05rem;color:var(--body);line-height:1.72;margin:0 0 32px;text-align:left;max-width:480px;}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:var(--white);border:1px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);font-size:.76rem;font-weight:600;color:var(--body);margin-bottom:20px;}
+.hero__dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,.18);flex-shrink:0;}
+.hero__h1{font-family:var(--fd);font-size:clamp(2.25rem,3.8vw,3.35rem);font-weight:800;color:var(--ink);line-height:1.06;letter-spacing:-1.8px;margin-bottom:20px;text-align:left;}
+.hero__h1-main{display:block;}
+.hero__h1-sub{display:block;background:linear-gradient(135deg,#5B21B6 0%,#7C3AED 55%,#0891B2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:6px;}
+.hero__p{font-size:1.04rem;color:var(--body);line-height:1.72;margin:0 0 30px;text-align:left;max-width:480px;}
 .hero__actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:var(--fd);font-size:.9rem;font-weight:700;color:#fff;background:var(--violet);border:none;border-radius:9px;cursor:pointer;text-decoration:none;box-shadow:0 4px 18px rgba(91,33,182,.28);transition:all .2s;}
-.btn-primary:hover{background:#4C1D95;transform:translateY(-1px);}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-family:var(--fd);font-size:.9rem;font-weight:600;color:var(--ink);background:var(--white);border:1.5px solid var(--border);border-radius:9px;cursor:pointer;text-decoration:none;transition:all .2s;}
-.btn-outline:hover{border-color:var(--violet);color:var(--violet);}
-.hero__visual{position:relative;width:100%;max-width:400px;margin-left:auto;justify-self:end;}
-.hero__slot{
-  --slot-item:116px;
-  --slot-gap:12px;
-  --slot-step:calc(var(--slot-item) + var(--slot-gap));
-  --slot-window:calc(var(--slot-step) * 2.65);
-  --slot-count:8;
-  --slot-duration:20s;
-}
-.hero__slot-window{
-  height:var(--slot-window);overflow:hidden;position:relative;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 10%,#000 26%,#000 74%,rgba(0,0,0,.5) 90%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 10%,#000 26%,#000 74%,rgba(0,0,0,.5) 90%,transparent 100%);
-}
-.hero__slot-track{
-  display:flex;flex-direction:column;gap:var(--slot-gap);
-  --slot-offset:calc((var(--slot-window) - var(--slot-item)) / 2 - var(--slot-step));
-  will-change:transform;
-  animation:heroSlotScroll var(--slot-duration) linear infinite;
-}
-.hero__slot:hover .hero__slot-track{animation-play-state:paused;}
-.hero__slot-item{
-  height:var(--slot-item);flex-shrink:0;display:flex;align-items:center;gap:18px;
-  padding:0 4px;text-decoration:none;color:inherit;border-radius:10px;
-}
-.hero__slot-item img{width:64px;height:64px;object-fit:contain;flex-shrink:0;}
-.hero__slot-name{font-family:var(--fd);font-size:1.12rem;font-weight:800;color:var(--ink);line-height:1.2;margin-bottom:5px;}
-.hero__slot-desc{font-size:.86rem;color:var(--muted);line-height:1.45;}
-@keyframes heroSlotScroll{
-  from{transform:translate3d(0,var(--slot-offset),0);}
-  to{transform:translate3d(0,calc(var(--slot-offset) - var(--slot-step) * var(--slot-count)),0);}
-}
-@media(max-width:900px){
-  .hero{padding:calc(var(--nav-h) + 56px) 0 64px;}
-  .hero__inner{grid-template-columns:1fr;gap:40px;}
-  .hero__content{max-width:none;}
-  .hero__h1{font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-1.4px;text-align:center;}
-  .hero__h1-main{white-space:normal;}
-  .hero__p{text-align:center;max-width:none;margin-left:auto;margin-right:auto;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:var(--fd);font-size:.9rem;font-weight:700;color:#fff;background:var(--violet);border:none;border-radius:10px;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px rgba(91,33,182,.26);transition:background-color .2s,transform .2s,box-shadow .2s;}
+.btn-primary:hover{background:#4C1D95;transform:translateY(-1px);box-shadow:0 10px 26px rgba(91,33,182,.34);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-family:var(--fd);font-size:.9rem;font-weight:600;color:var(--ink);background:var(--white);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s;}
+.btn-outline:hover{border-color:var(--violet);color:var(--violet);background:#FAF5FF;}
+.hero__visual{position:relative;width:100%;}
+.hero__suite{background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.03);}
+.hero__suite-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 14px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.hero__suite-title{font-family:var(--fd);font-size:.78rem;font-weight:700;color:var(--ink);letter-spacing:.2px;}
+.hero__suite-badge{font-size:.68rem;font-weight:700;color:var(--violet);background:var(--violet-lt);padding:3px 9px;border-radius:100px;}
+.hero__suite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.hero__tile{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;border:1px solid transparent;background:var(--pale);text-decoration:none;color:inherit;transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s;}
+.hero__tile:hover{background:var(--white);border-color:#DDD6FE;transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,33,182,.08);}
+.hero__tile img{width:34px;height:34px;object-fit:contain;flex-shrink:0;}
+.hero__tile-name{font-family:var(--fd);font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.2;}
+.hero__tile-sub{font-size:.7rem;color:var(--muted);line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:960px){
+  .hero{padding:calc(var(--nav-h) + 48px) 0 56px;}
+  .hero__inner{grid-template-columns:1fr;gap:32px;}
+  .hero__content{text-align:center;}
+  .hero__h1{font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-1.2px;text-align:center;}
+  .hero__p{text-align:center;max-width:520px;margin-left:auto;margin-right:auto;}
   .hero__actions{justify-content:center;}
-  .hero__visual{max-width:100%;margin:0 auto;justify-self:center;}
 }
-@media(prefers-reduced-motion:reduce){
-  .hero__slot-track{animation:none!important;}
+@media(max-width:520px){
+  .hero__suite-grid{grid-template-columns:1fr;}
 }
 
 /* ── SECTION COMMONS ── */
@@ -181,15 +161,17 @@ img{max-width:100%;}
 .sec-head.center .sec-lead{margin:0 auto;}
 
 /* ── PRODUCTS GRID ── */
-.prods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:2px;}
-.prod-card{background:var(--white);padding:32px;transition:background .18s;position:relative;}
-.prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:transparent;transition:background .18s;}
-.prod-card:hover{background:#FAFBFF;}
-.prod-card:hover::before{background:var(--prod-col,var(--violet));}
-.prod-tag{font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
-.prod-name{font-family:var(--fd);font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:9px;}
-.prod-desc{font-size:.84rem;color:var(--muted);line-height:1.68;margin-bottom:18px;}
-.prod-link{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:700;transition:gap .15s;}
+.prods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.prod-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.03);display:flex;flex-direction:column;}
+.prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--prod-col,var(--violet));opacity:.25;transition:opacity .2s;}
+.prod-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,23,42,.08);border-color:#CBD5E1;}
+.prod-card:hover::before{opacity:1;}
+.prod-tag{font-size:.67rem;font-weight:700;color:var(--prod-col,var(--muted));text-transform:uppercase;letter-spacing:1.1px;margin-bottom:6px;}
+.prod-name{font-family:var(--fd);font-size:1.15rem;font-weight:800;color:var(--ink);margin-bottom:8px;}
+.prod-desc{font-size:.86rem;color:var(--muted);line-height:1.68;margin-bottom:16px;flex:1;}
+.prod-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.prod-chip{font-size:.7rem;font-weight:600;color:var(--body);background:var(--pale);border:1px solid var(--border);border-radius:100px;padding:3px 10px;}
+.prod-link{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;font-weight:700;transition:gap .15s;}
 .prod-card:hover .prod-link{gap:9px;}
 /* NexusBusiness Suite, full width, matches product grid */
 .prod-featured{display:flex;align-items:flex-start;gap:20px;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:32px;text-decoration:none;transition:background .18s,box-shadow .18s;position:relative;margin-top:2px;}
@@ -204,23 +186,26 @@ img{max-width:100%;}
 }
 
 /* ── WHY US ── */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.why-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .2s;}
-.why-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.08);}
-.why-h{font-family:var(--fd);font-weight:700;font-size:.95rem;color:var(--ink);margin-bottom:7px;}
-.why-p{font-size:.84rem;color:var(--muted);line-height:1.7;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.why-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 2px 8px rgba(15,23,42,.03);}
+.why-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.07);border-color:#DDD6FE;}
+.why-icon{width:40px;height:40px;border-radius:10px;background:var(--violet-lt);color:var(--violet);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.why-h{font-family:var(--fd);font-weight:700;font-size:.98rem;color:var(--ink);margin-bottom:8px;}
+.why-p{font-size:.85rem;color:var(--muted);line-height:1.7;}
 @media(max-width:900px){.why-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:600px){.why-grid{grid-template-columns:1fr;}}
 
 /* ── TESTIMONIALS ── */
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-.testi-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;}
-.testi-quote{font-size:.9rem;color:var(--body);line-height:1.75;flex:1;margin-bottom:20px;font-style:italic;}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,23,42,.03);transition:transform .2s,box-shadow .2s;}
+.testi-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,23,42,.07);}
+.testi-stars{display:flex;gap:3px;color:#F59E0B;margin-bottom:14px;}
+.testi-quote{font-size:.92rem;color:var(--body);line-height:1.75;flex:1;margin-bottom:20px;}
 .testi-author{display:flex;align-items:center;gap:10px;}
-.testi-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0;}
-.testi-name{font-weight:700;font-size:.84rem;color:var(--ink);}
-.testi-role{font-size:.72rem;color:var(--muted);margin-top:1px;}
-.testi-prod{display:inline-block;font-size:.65rem;font-weight:700;padding:2px 9px;border-radius:100px;margin-top:14px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0;}
+.testi-name{font-weight:700;font-size:.86rem;color:var(--ink);}
+.testi-role{font-size:.74rem;color:var(--muted);margin-top:1px;}
+.testi-prod{display:inline-block;align-self:flex-start;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-top:14px;}
 @media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
 
 /* ── LOGO LIGHT variant ── */
@@ -350,17 +335,29 @@ img{max-width:100%;}
   <div class="wrap">
     <div class="hero__inner">
       <div class="hero__content">
-        <h1 class="hero__h1 fade-up"><span class="hero__h1-main">You grow the business.</span><span class="hero__h1-sub">We handle the rest.</span></h1>
-        <p class="hero__p fade-up">Smart software that automates the everyday work, saves your team time, and keeps your business moving.</p>
-        <div class="hero__actions fade-up">
+        <div class="hero__eyebrow"><span class="hero__dot"></span>8 specialized products · Built for growing businesses</div>
+        <h1 class="hero__h1"><span class="hero__h1-main">You grow the business.</span><span class="hero__h1-sub">We handle the rest.</span></h1>
+        <p class="hero__p">Smart software that automates the everyday work, saves your team time, and keeps your business moving.</p>
+        <div class="hero__actions">
           <a href="products.html" class="btn-primary">Explore products →</a>
-          <a href="contact.html" class="btn-outline">Get in touch</a>
+          <a href="contact.html" class="btn-outline">Book a free demo</a>
         </div>
       </div>
-      <div class="hero__visual fade-up">
-        <div class="hero__slot" id="heroSlot">
-          <div class="hero__slot-window">
-            <div class="hero__slot-track" id="heroSlotTrack"></div>
+      <div class="hero__visual">
+        <div class="hero__suite" aria-label="Product suite overview">
+          <div class="hero__suite-head">
+            <span class="hero__suite-title">AM Technexus Suite</span>
+            <span class="hero__suite-badge">8 Products</span>
+          </div>
+          <div class="hero__suite-grid">
+            <a href="nexuspos.html" class="hero__tile"><img src="assets/nexuspos-icon.webp" alt="" decoding="async" width="232" height="217"><div><div class="hero__tile-name">NexusPOS</div><div class="hero__tile-sub">Food carts &amp; kiosks</div></div></a>
+            <a href="nexusai.html" class="hero__tile"><img src="assets/nexusai-icon.webp" alt="" decoding="async" width="223" height="214"><div><div class="hero__tile-name">NexusAI</div><div class="hero__tile-sub">Web &amp; WhatsApp bot</div></div></a>
+            <a href="nexusbilling.html" class="hero__tile"><img src="assets/nexusbilling-icon.webp" alt="" decoding="async" width="227" height="216"><div><div class="hero__tile-name">NexusBilling</div><div class="hero__tile-sub">Auto workshops</div></div></a>
+            <a href="nexusapartments.html" class="hero__tile"><img src="assets/nexusapartments-icon.webp" alt="" decoding="async" width="227" height="219"><div><div class="hero__tile-name">NexusApartments</div><div class="hero__tile-sub">Society management</div></div></a>
+            <a href="nexusrevu.html" class="hero__tile"><img src="assets/nexusrevu-icon.webp" alt="" decoding="async" width="1024" height="1024"><div><div class="hero__tile-name">NexusRevu</div><div class="hero__tile-sub">QR Google reviews</div></div></a>
+            <a href="nexusbusiness.html" class="hero__tile"><img src="assets/nexus-business-suite-icon.webp" alt="" decoding="async" width="229" height="217"><div><div class="hero__tile-name">Business Suite</div><div class="hero__tile-sub">Reviews &amp; social</div></div></a>
+            <a href="nexusseo.html" class="hero__tile"><img src="assets/nexusseo-icon.svg" alt="" decoding="async"><div><div class="hero__tile-name">NexusSEO+</div><div class="hero__tile-sub">SEO, AEO &amp; GEO</div></div></a>
+            <a href="nexusplay.html" class="hero__tile"><img src="assets/nexusplay-icon.webp" alt="" decoding="async" width="675" height="609"><div><div class="hero__tile-name">NexusPlay</div><div class="hero__tile-sub">Zero-fee turf booking</div></div></a>
           </div>
         </div>
       </div>
@@ -375,7 +372,7 @@ img{max-width:100%;}
     <div
       class="logoloop logoloop--horizontal logoloop--fade logoloop--scale-hover"
       data-logo-loop
-      data-speed="100"
+      data-speed="55"
       data-direction="left"
       data-hover-speed="0"
       style="--logoloop-logoHeight:48px;--logoloop-fadeColor:#ffffff;"
@@ -410,13 +407,14 @@ img{max-width:100%;}
       <h2 class="sec-h2">Software built for the way you work.</h2>
       <p class="sec-lead">Different businesses have different problems. Your software should understand that.</p>
     </div>
-    <!-- 2×2 grid -->
-    <div class="prods-grid fade-up">
+    <!-- 2×4 grid -->
+    <div class="prods-grid">
       <a href="nexuspos.html" class="prod-card" style="--prod-col:#1D4ED8;text-decoration:none;">
         <div class="prod-icon"><img src="assets/nexuspos-icon.webp" alt="" loading="lazy" decoding="async" width="232" height="217"></div>
         <div class="prod-tag">Food Carts &amp; Kiosks</div>
         <div class="prod-name">NexusPOS</div>
         <div class="prod-desc">GST billing, kitchen order tickets, stock across branches, offline mode, and daily sales reports, for food carts and kiosks.</div>
+        <div class="prod-chips"><span class="prod-chip">GST Billing</span><span class="prod-chip">KOT</span><span class="prod-chip">Offline Mode</span></div>
         <div class="prod-link" style="color:#1D4ED8;">Explore NexusPOS <span>→</span></div>
       </a>
       <a href="nexusai.html" class="prod-card" style="--prod-col:#5B21B6;text-decoration:none;">
@@ -424,6 +422,7 @@ img{max-width:100%;}
         <div class="prod-tag">Website &amp; WhatsApp Chatbot</div>
         <div class="prod-name">NexusAI</div>
         <div class="prod-desc">A chatbot for your website, Shopify store, or WhatsApp. Handles common customer questions so you don't have to answer the same ones all day.</div>
+        <div class="prod-chips"><span class="prod-chip">24/7 Replies</span><span class="prod-chip">WhatsApp</span><span class="prod-chip">Shopify</span></div>
         <div class="prod-link" style="color:#5B21B6;">Explore NexusAI <span>→</span></div>
       </a>
       <a href="nexusbilling.html" class="prod-card" style="--prod-col:#DC2626;text-decoration:none;">
@@ -431,6 +430,7 @@ img{max-width:100%;}
         <div class="prod-tag">Automobile Workshops</div>
         <div class="prod-name">NexusBilling</div>
         <div class="prod-desc">Job cards, spare parts inventory, vehicle history by plate number, GST billing, and WhatsApp updates to customers when work is done.</div>
+        <div class="prod-chips"><span class="prod-chip">Job Cards</span><span class="prod-chip">Parts Stock</span><span class="prod-chip">WhatsApp Alerts</span></div>
         <div class="prod-link" style="color:#DC2626;">Explore NexusBilling <span>→</span></div>
       </a>
       <a href="nexusapartments.html" class="prod-card" style="--prod-col:#059669;text-decoration:none;">
@@ -438,6 +438,7 @@ img{max-width:100%;}
         <div class="prod-tag">Society Management</div>
         <div class="prod-name">NexusApartments</div>
         <div class="prod-desc">Maintenance billing with UPI, visitor logs, complaint tracking, and a simple app for residents and committee members.</div>
+        <div class="prod-chips"><span class="prod-chip">UPI Billing</span><span class="prod-chip">Visitor Logs</span><span class="prod-chip">Resident App</span></div>
         <div class="prod-link" style="color:#059669;">Explore NexusApartments <span>→</span></div>
       </a>
       <a href="nexusrevu.html" class="prod-card" style="--prod-col:#9333EA;text-decoration:none;">
@@ -445,6 +446,7 @@ img{max-width:100%;}
         <div class="prod-tag">QR to Google Review</div>
         <div class="prod-name">NexusRevu</div>
         <div class="prod-desc">Human-sounding Google reviews, different every time. Negative feedback goes to WhatsApp first.</div>
+        <div class="prod-chips"><span class="prod-chip">QR Scan</span><span class="prod-chip">Unique Drafts</span><span class="prod-chip">Private Feedback</span></div>
         <div class="prod-link" style="color:#9333EA;">Explore NexusRevu <span>→</span></div>
       </a>
       <a href="nexusbusiness.html" class="prod-card" style="--prod-col:#7C3AED;text-decoration:none;">
@@ -452,6 +454,7 @@ img{max-width:100%;}
         <div class="prod-tag">Reviews &amp; Social Media</div>
         <div class="prod-name">NexusBusiness Suite</div>
         <div class="prod-desc">Reply to Google reviews, schedule social posts, and handle Instagram DMs, without switching between five different apps.</div>
+        <div class="prod-chips"><span class="prod-chip">Review Replies</span><span class="prod-chip">Social Scheduler</span><span class="prod-chip">IG DMs</span></div>
         <div class="prod-link" style="color:#7C3AED;">Explore NexusBusiness Suite <span>→</span></div>
       </a>
       <a href="nexusseo.html" class="prod-card" style="--prod-col:#059669;text-decoration:none;">
@@ -459,6 +462,7 @@ img{max-width:100%;}
         <div class="prod-tag">SEO, AEO, GEO &amp; Social Media</div>
         <div class="prod-name">NexusSEO+</div>
         <div class="prod-desc">Search Everywhere Optimization. One programme for SEO, AI-answer readiness, generative search visibility and social media.</div>
+        <div class="prod-chips"><span class="prod-chip">Local SEO</span><span class="prod-chip">AI Search (GEO)</span><span class="prod-chip">Monthly Reports</span></div>
         <div class="prod-link" style="color:#059669;">Explore NexusSEO+ <span>→</span></div>
       </a>
       <a href="nexusplay.html" class="prod-card" style="--prod-col:#DB2777;text-decoration:none;">
@@ -466,6 +470,7 @@ img{max-width:100%;}
         <div class="prod-tag">Turf &amp; Sports Arena Booking</div>
         <div class="prod-name">NexusPlay</div>
         <div class="prod-desc">Players book turf slots online. Venue owners take bookings with zero commission. Reviews and ratings included.</div>
+        <div class="prod-chips"><span class="prod-chip">0% Commission</span><span class="prod-chip">Slot Booking</span><span class="prod-chip">Owner Analytics</span></div>
         <div class="prod-link" style="color:#DB2777;">Explore NexusPlay <span>→</span></div>
       </a>
     </div>
@@ -481,26 +486,32 @@ img{max-width:100%;}
     </div>
     <div class="why-grid">
       <div class="why-card fade-up">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
         <div class="why-h">Built for your business</div>
         <div class="why-p">Your software is configured around how your business actually works, not the other way around.</div>
       </div>
       <div class="why-card fade-up">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg></div>
         <div class="why-h">We set it up for you</div>
         <div class="why-p">We migrate your data, configure the system, and train your team. Get up and running without the hassle.</div>
       </div>
       <div class="why-card fade-up">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <div class="why-h">Speak to a real person</div>
         <div class="why-p">Need help? Reach us directly on WhatsApp in English, Tamil or Hindi. No endless support tickets.</div>
       </div>
       <div class="why-card fade-up">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <div class="why-h">Your data stays protected</div>
         <div class="why-p">Daily encrypted backups and role-based access keep your business data safe and in the right hands.</div>
       </div>
       <div class="why-card fade-up">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
         <div class="why-h">Help when you need it</div>
         <div class="why-p">Questions during setup or everyday use? Message us and we'll help you get unstuck.</div>
       </div>
       <div class="why-card fade-up">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
         <div class="why-h">Reports you can actually use</div>
         <div class="why-p">See sales, stock, maintenance and other key numbers without wrestling with spreadsheets.</div>
       </div>
@@ -517,6 +528,7 @@ img{max-width:100%;}
     </div>
     <div class="testi-grid">
       <div class="testi-card fade-up">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <div class="testi-quote">"Billing takes much less time now. GST is handled automatically, and we can see stock across both branches without the usual confusion."</div>
         <div class="testi-author">
           <div class="testi-avatar" style="background:#EFF6FF;color:#1D4ED8;">RK</div>
@@ -525,6 +537,7 @@ img{max-width:100%;}
         <span class="testi-prod" style="background:#EFF6FF;color:#1D4ED8;">NexusPOS</span>
       </div>
       <div class="testi-card fade-up">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <div class="testi-quote">"We manage over 2,000 spare parts and send WhatsApp updates without adding more staff. It's made handling more work much easier."</div>
         <div class="testi-author">
           <div class="testi-avatar" style="background:#FFF1F2;color:#DC2626;">MV</div>
@@ -533,6 +546,7 @@ img{max-width:100%;}
         <span class="testi-prod" style="background:#FFF1F2;color:#DC2626;">NexusBilling</span>
       </div>
       <div class="testi-card fade-up">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <div class="testi-quote">"Managing maintenance used to take hours. Now complaints are logged and tracked properly, and the committee can see what's happening at a glance."</div>
         <div class="testi-author">
           <div class="testi-avatar" style="background:#F0FDF4;color:#059669;">PS</div>
@@ -582,30 +596,6 @@ const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
 },{threshold:.08});
 document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
-
-// Hero product slot, continuous vertical scroll
-(function(){
-  const products=[
-    {href:'nexuspos.html',icon:'assets/nexuspos-icon.webp',name:'NexusPOS',desc:'Food carts & kiosks'},
-    {href:'nexusai.html',icon:'assets/nexusai-icon.webp',name:'NexusAI',desc:'Website & WhatsApp chatbot'},
-    {href:'nexusbilling.html',icon:'assets/nexusbilling-icon.webp',name:'NexusBilling',desc:'Automobile workshops'},
-    {href:'nexusapartments.html',icon:'assets/nexusapartments-icon.webp',name:'NexusApartments',desc:'Society management'},
-    {href:'nexusbusiness.html',icon:'assets/nexus-business-suite-icon.webp',name:'NexusBusiness Suite',desc:'Reviews, social media & messages'},
-    {href:'nexusrevu.html',icon:'assets/nexusrevu-icon.webp',name:'NexusRevu',desc:'Human reviews, every time different'},
-    {href:'nexusseo.html',icon:'assets/nexusseo-icon.svg',name:'NexusSEO+',desc:'SEO, AEO, GEO & social media'},
-    {href:'nexusplay.html',icon:'assets/nexusplay-icon.webp',name:'NexusPlay',desc:'Turf booking, zero commission'}
-  ];
-  const track=document.getElementById('heroSlotTrack');
-  if(!track)return;
-
-  const itemHTML=p=>`<a href="${p.href}" class="hero__slot-item"><img src="${p.icon}" alt="" loading="lazy" decoding="async"><div><div class="hero__slot-name">${p.name}</div><div class="hero__slot-desc">${p.desc}</div></div></a>`;
-  const loop=[products[products.length-1],...products,...products];
-  track.innerHTML=loop.map(itemHTML).join('');
-
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    track.innerHTML=products.slice(0,3).map(itemHTML).join('');
-  }
-})();
 </script>
 </body>
 </html>
