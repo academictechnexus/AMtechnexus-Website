@@ -101,8 +101,6 @@ img{max-width:100%;}
 .hero{padding:calc(var(--nav-h) + 64px) 0 76px;background:radial-gradient(ellipse 75% 55% at 12% 0%,rgba(91,33,182,.09),transparent 65%),radial-gradient(ellipse 60% 50% at 90% 10%,rgba(8,145,178,.07),transparent 60%),linear-gradient(180deg,#F8FAFC 0%,var(--white) 100%);}
 .hero__inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;}
 .hero__content{max-width:none;min-width:0;}
-.hero__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:var(--white);border:1px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);font-size:.76rem;font-weight:600;color:var(--body);margin-bottom:20px;}
-.hero__dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,.18);flex-shrink:0;}
 .hero__h1{font-family:var(--fd);font-size:clamp(2.25rem,3.8vw,3.35rem);font-weight:800;color:var(--ink);line-height:1.06;letter-spacing:-1.8px;margin-bottom:20px;text-align:left;}
 .hero__h1-main{display:block;}
 .hero__h1-sub{display:block;background:linear-gradient(135deg,#5B21B6 0%,#7C3AED 55%,#0891B2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:6px;}
@@ -113,16 +111,35 @@ img{max-width:100%;}
 .btn-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-family:var(--fd);font-size:.9rem;font-weight:600;color:var(--ink);background:var(--white);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s;}
 .btn-outline:hover{border-color:var(--violet);color:var(--violet);background:#FAF5FF;}
 .hero__visual{position:relative;width:100%;}
-.hero__suite{background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.03);}
-.hero__suite-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 14px;border-bottom:1px solid var(--border);margin-bottom:14px;}
-.hero__suite-title{font-family:var(--fd);font-size:.78rem;font-weight:700;color:var(--ink);letter-spacing:.2px;}
-.hero__suite-badge{font-size:.68rem;font-weight:700;color:var(--violet);background:var(--violet-lt);padding:3px 9px;border-radius:100px;}
-.hero__suite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.hero__tile{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;border:1px solid transparent;background:var(--pale);text-decoration:none;color:inherit;transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s;}
-.hero__tile:hover{background:var(--white);border-color:#DDD6FE;transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,33,182,.08);}
-.hero__tile img{width:34px;height:34px;object-fit:contain;flex-shrink:0;}
-.hero__tile-name{font-family:var(--fd);font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.2;}
-.hero__tile-sub{font-size:.7rem;color:var(--muted);line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.home-logo-strip__host{height:auto!important;overflow:visible!important;}
+.static-logos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;max-width:1140px;margin:0 auto;padding:0 24px;}
+.static-logos .logoloop__item{margin:0!important;flex:0 0 auto;width:128px;height:58px;border-radius:12px;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box;}
+.static-logos .logoloop__item--dark{background:#0F172A;border-color:#0F172A;}
+.static-logos .logoloop__item--sage{background:#52946B;border-color:#52946B;}
+.static-logos .logoloop__item--brand{background:#C82333;border-color:#C82333;}
+.static-logos .logoloop__item img{max-width:100%;max-height:38px;width:auto;height:auto;object-fit:contain;display:block;}
+.spot-card{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 22px 54px rgba(15,23,42,.09),0 2px 8px rgba(15,23,42,.03);}
+.spot-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--pale);border-bottom:1px solid var(--border);gap:10px;}
+.spot-dots{display:flex;gap:6px;}
+.spot-dots i{width:9px;height:9px;border-radius:50%;display:block;}
+.spot-tabs{display:flex;gap:5px;flex-wrap:wrap;}
+.spot-tab{border:1px solid transparent;background:transparent;padding:5px 10px;border-radius:100px;font-family:var(--fd);font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s;}
+.spot-tab.active{background:var(--violet);color:#fff;box-shadow:0 3px 10px rgba(91,33,182,.25);}
+.spot-progress{height:2.5px;background:#EDE9FE;position:relative;overflow:hidden;}
+.spot-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#5B21B6,#0891B2);transition:none;}
+.spot-progress-fill.running{width:100%;transition:width 3.8s linear;}
+.spot-stage{padding:20px;min-height:224px;display:flex;flex-direction:column;justify-content:center;}
+.spot-pane{display:none;animation:spotIn .35s ease;}
+.spot-pane.active{display:block;}
+@keyframes spotIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.chat-b{max-width:85%;padding:10px 13px;border-radius:13px;font-size:.8rem;line-height:1.45;margin-bottom:9px;}
+.chat-u{background:var(--pale);border:1px solid var(--border);color:var(--ink);border-bottom-left-radius:4px;}
+.chat-a{background:#5B21B6;color:#fff;margin-left:auto;border-bottom-right-radius:4px;box-shadow:0 6px 18px rgba(91,33,182,.22);}
+.spot-meta{font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.rev-stars{color:#F59E0B;font-size:1.1rem;letter-spacing:3px;margin-bottom:8px;}
+.bill-row{display:flex;justify-content:space-between;font-size:.8rem;padding:7px 0;border-bottom:1px dashed var(--border);color:var(--body);}
+.bill-row strong{color:var(--ink);}
+@media(prefers-reduced-motion:reduce){.spot-progress-fill.running{transition:none;}}
 @media(max-width:960px){
   .hero{padding:calc(var(--nav-h) + 48px) 0 56px;}
   .hero__inner{grid-template-columns:1fr;gap:32px;}
@@ -130,9 +147,6 @@ img{max-width:100%;}
   .hero__h1{font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-1.2px;text-align:center;}
   .hero__p{text-align:center;max-width:520px;margin-left:auto;margin-right:auto;}
   .hero__actions{justify-content:center;}
-}
-@media(max-width:520px){
-  .hero__suite-grid{grid-template-columns:1fr;}
 }
 
 /* ── SECTION COMMONS ── */
@@ -295,7 +309,7 @@ img{max-width:100%;}
           <a href="nexusrevu.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusrevu-icon.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024"></div><div><span class="drop-title">NexusRevu</span><span class="drop-desc">Human reviews, different each time</span></div></a>
           <a href="nexusbusiness.html" class="drop-item"><div class="drop-icon"><img src="assets/nexus-business-suite-icon.webp" alt="" loading="lazy" decoding="async" width="229" height="217"></div><div><span class="drop-title">NexusBusiness Suite</span><span class="drop-desc">Reviews &amp; social media</span></div></a>
           <a href="nexusseo.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusseo-icon.svg" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusSEO+</span><span class="drop-desc">SEO, AEO, GEO &amp; social media</span></div></a>
-          <a href="nexusplay.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async" width="675" height="609"></div><div><span class="drop-title">NexusPlay</span><span class="drop-desc">Turf booking, zero commission</span></div></a>
+          <!-- <a href="nexusplay.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async" width="675" height="609"></div><div><span class="drop-title">NexusPlay</span><span class="drop-desc">Turf booking, zero commission</span></div></a> -->
         </div>
       </li>
       <li><a href="about.html">About</a></li>
@@ -321,7 +335,7 @@ img{max-width:100%;}
     <a href="nexusrevu.html"><img src="assets/nexusrevu-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="1024" height="1024"> NexusRevu</a>
     <a href="nexusbusiness.html"><img src="assets/nexus-business-suite-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="229" height="217"> NexusBusiness Suite</a>
     <a href="nexusseo.html"><img src="assets/nexusseo-icon.svg" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusSEO+</a>
-    <a href="nexusplay.html"><img src="assets/nexusplay-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="675" height="609"> NexusPlay</a>
+    <!-- <a href="nexusplay.html"><img src="assets/nexusplay-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="675" height="609"> NexusPlay</a> -->
     <div class="nav__mob-sec">Company</div>
     <a href="about.html">About Us</a>
     <a href="pricing.html">Pricing</a>
@@ -335,7 +349,6 @@ img{max-width:100%;}
   <div class="wrap">
     <div class="hero__inner">
       <div class="hero__content">
-        <div class="hero__eyebrow"><span class="hero__dot"></span>8 specialized products · Built for growing businesses</div>
         <h1 class="hero__h1"><span class="hero__h1-main">You grow the business.</span><span class="hero__h1-sub">We handle the rest.</span></h1>
         <p class="hero__p">Smart software that automates the everyday work, saves your team time, and keeps your business moving.</p>
         <div class="hero__actions">
@@ -344,20 +357,42 @@ img{max-width:100%;}
         </div>
       </div>
       <div class="hero__visual">
-        <div class="hero__suite" aria-label="Product suite overview">
-          <div class="hero__suite-head">
-            <span class="hero__suite-title">AM Technexus Suite</span>
-            <span class="hero__suite-badge">8 Products</span>
+        <div class="spot-card" id="spotCard" aria-label="Live product spotlight">
+          <div class="spot-bar">
+            <div class="spot-dots"><i style="background:#FCA5A5;"></i><i style="background:#FCD34D;"></i><i style="background:#6EE7B7;"></i></div>
+            <div class="spot-tabs" role="tablist">
+              <button type="button" class="spot-tab active" data-idx="0">NexusAI</button>
+              <button type="button" class="spot-tab" data-idx="1">NexusRevu</button>
+              <button type="button" class="spot-tab" data-idx="2">NexusPOS</button>
+              <button type="button" class="spot-tab" data-idx="3">NexusBilling</button>
+            </div>
           </div>
-          <div class="hero__suite-grid">
-            <a href="nexuspos.html" class="hero__tile"><img src="assets/nexuspos-icon.webp" alt="" decoding="async" width="232" height="217"><div><div class="hero__tile-name">NexusPOS</div><div class="hero__tile-sub">Food carts &amp; kiosks</div></div></a>
-            <a href="nexusai.html" class="hero__tile"><img src="assets/nexusai-icon.webp" alt="" decoding="async" width="223" height="214"><div><div class="hero__tile-name">NexusAI</div><div class="hero__tile-sub">Web &amp; WhatsApp bot</div></div></a>
-            <a href="nexusbilling.html" class="hero__tile"><img src="assets/nexusbilling-icon.webp" alt="" decoding="async" width="227" height="216"><div><div class="hero__tile-name">NexusBilling</div><div class="hero__tile-sub">Auto workshops</div></div></a>
-            <a href="nexusapartments.html" class="hero__tile"><img src="assets/nexusapartments-icon.webp" alt="" decoding="async" width="227" height="219"><div><div class="hero__tile-name">NexusApartments</div><div class="hero__tile-sub">Society management</div></div></a>
-            <a href="nexusrevu.html" class="hero__tile"><img src="assets/nexusrevu-icon.webp" alt="" decoding="async" width="1024" height="1024"><div><div class="hero__tile-name">NexusRevu</div><div class="hero__tile-sub">QR Google reviews</div></div></a>
-            <a href="nexusbusiness.html" class="hero__tile"><img src="assets/nexus-business-suite-icon.webp" alt="" decoding="async" width="229" height="217"><div><div class="hero__tile-name">Business Suite</div><div class="hero__tile-sub">Reviews &amp; social</div></div></a>
-            <a href="nexusseo.html" class="hero__tile"><img src="assets/nexusseo-icon.svg" alt="" decoding="async"><div><div class="hero__tile-name">NexusSEO+</div><div class="hero__tile-sub">SEO, AEO &amp; GEO</div></div></a>
-            <a href="nexusplay.html" class="hero__tile"><img src="assets/nexusplay-icon.webp" alt="" decoding="async" width="675" height="609"><div><div class="hero__tile-name">NexusPlay</div><div class="hero__tile-sub">Zero-fee turf booking</div></div></a>
+          <div class="spot-progress"><div class="spot-progress-fill" id="spotFill"></div></div>
+          <div class="spot-stage">
+            <div class="spot-pane active" data-pane="0">
+              <div class="chat-b chat-u">Hi! Do you have weekend slots available for car servicing?</div>
+              <div class="chat-b chat-a">Yes! Saturday 10:30 AM &amp; 2:00 PM are open. Shall I confirm your booking on WhatsApp?</div>
+              <div class="spot-meta"><span>Auto-replied in 1.8s</span><strong style="color:#5B21B6;">WhatsApp + Web</strong></div>
+            </div>
+            <div class="spot-pane" data-pane="1">
+              <div class="rev-stars">★★★★★</div>
+              <div style="font-size:.88rem;color:var(--ink);font-weight:600;line-height:1.55;margin-bottom:10px;">"Super smooth counter experience and zero wait time. Best service in town!"</div>
+              <div style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#059669;background:#ECFDF5;padding:4px 10px;border-radius:100px;">✓ Published to Google via QR · Unique draft</div>
+              <div class="spot-meta"><span>Negative ratings route to WhatsApp</span><strong style="color:#9333EA;">NexusRevu</strong></div>
+            </div>
+            <div class="spot-pane" data-pane="2">
+              <div class="bill-row"><span>2× Masala Dosa Combo</span><strong>₹320</strong></div>
+              <div class="bill-row"><span>3× Filter Coffee</span><strong>₹180</strong></div>
+              <div class="bill-row"><span>CGST + SGST (5%)</span><strong>₹25</strong></div>
+              <div class="bill-row" style="border:none;font-size:.88rem;"><strong>Total Paid (UPI)</strong><strong style="color:#1D4ED8;">₹525 · KOT Sent</strong></div>
+              <div class="spot-meta"><span>Synced offline → Branch #1 &amp; #2</span><strong style="color:#1D4ED8;">NexusPOS</strong></div>
+            </div>
+            <div class="spot-pane" data-pane="3">
+              <div class="bill-row"><span>Job Card #JC-814 · TN 09 CK 4421</span><strong style="color:#059669;">Ready</strong></div>
+              <div class="bill-row"><span>Synthetic Oil + Brake Pads</span><strong>₹3,450</strong></div>
+              <div class="bill-row" style="border:none;"><span>Customer WhatsApp Alert</span><strong style="color:#DC2626;">✓ Sent</strong></div>
+              <div class="spot-meta"><span>Parts inventory auto-deducted</span><strong style="color:#DC2626;">NexusBilling</strong></div>
+            </div>
           </div>
         </div>
       </div>
@@ -369,18 +404,7 @@ img{max-width:100%;}
 <section class="home-logo-strip">
   <p class="home-logo-strip__label">Trusted by growing businesses</p>
   <div class="home-logo-strip__host">
-    <div
-      class="logoloop logoloop--horizontal logoloop--fade logoloop--scale-hover"
-      data-logo-loop
-      data-speed="55"
-      data-direction="left"
-      data-hover-speed="0"
-      style="--logoloop-logoHeight:48px;--logoloop-fadeColor:#ffffff;"
-      role="region"
-      aria-label="Trusted customers"
-    >
-      <div class="logoloop__track">
-        <ul class="logoloop__list" data-logo-seq role="list">
+    <ul class="static-logos" role="list" aria-label="Trusted customers">
           <li class="logoloop__item" role="listitem"><img src="assets/customer-abhi-restaurant.webp" alt="Abhi Restaurant" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
           <li class="logoloop__item" role="listitem"><img src="assets/customer-baskin-robbins.webp" alt="Baskin-Robbins" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
           <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px"><img src="assets/customer-suzuki.webp" alt="Suzuki" width="152" height="40" loading="lazy" decoding="async" draggable="false"></li>
@@ -394,8 +418,6 @@ img{max-width:100%;}
           <li class="logoloop__item logoloop__item--blue" role="listitem"><img src="assets/customer-goodyear.webp" alt="Goodyear" width="152" height="43" loading="lazy" decoding="async" draggable="false"></li>
           <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px"><img src="assets/customer-aravind-tyres.webp" alt="Aravind Tyres" width="152" height="55" loading="lazy" decoding="async" draggable="false"></li>
         </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -465,14 +487,14 @@ img{max-width:100%;}
         <div class="prod-chips"><span class="prod-chip">Local SEO</span><span class="prod-chip">AI Search (GEO)</span><span class="prod-chip">Monthly Reports</span></div>
         <div class="prod-link" style="color:#059669;">Explore NexusSEO+ <span>→</span></div>
       </a>
-      <a href="nexusplay.html" class="prod-card" style="--prod-col:#DB2777;text-decoration:none;">
+      <!-- <a href="nexusplay.html" class="prod-card" style="--prod-col:#DB2777;text-decoration:none;">
         <div class="prod-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async" width="675" height="609"></div>
         <div class="prod-tag">Turf &amp; Sports Arena Booking</div>
         <div class="prod-name">NexusPlay</div>
         <div class="prod-desc">Players book turf slots online. Venue owners take bookings with zero commission. Reviews and ratings included.</div>
         <div class="prod-chips"><span class="prod-chip">0% Commission</span><span class="prod-chip">Slot Booking</span><span class="prod-chip">Owner Analytics</span></div>
         <div class="prod-link" style="color:#DB2777;">Explore NexusPlay <span>→</span></div>
-      </a>
+      </a> -->
     </div>
   </div>
 </section>
@@ -573,7 +595,7 @@ img{max-width:100%;}
 <!-- ══ FOOTER ══ -->
 <div id="site-footer"></div>
 <script src="assets/footer.js"></script>
-<script src="assets/logo-loop.js" defer></script>
+
 
 <script>
 // Nav scroll
@@ -596,6 +618,37 @@ const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
 },{threshold:.08});
 document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('.spot-tab')];
+  const panes=[...document.querySelectorAll('.spot-pane')];
+  const fill=document.getElementById('spotFill');
+  const card=document.getElementById('spotCard');
+  if(!tabs.length||!fill||!card)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0, timer=null, paused=false;
+  function show(i){
+    cur=i;
+    tabs.forEach((t,idx)=>t.classList.toggle('active',idx===i));
+    panes.forEach((p,idx)=>p.classList.toggle('active',idx===i));
+    fill.classList.remove('running');
+    void fill.offsetWidth;
+    if(!paused&&!reduced) fill.classList.add('running');
+  }
+  function start(){
+    clearInterval(timer);
+    if(reduced)return;
+    fill.classList.remove('running');
+    void fill.offsetWidth;
+    fill.classList.add('running');
+    timer=setInterval(()=>{ if(!paused) show((cur+1)%tabs.length); }, 3800);
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{ show(i); start(); }));
+  card.addEventListener('mouseenter',()=>{ paused=true; fill.classList.remove('running'); });
+  card.addEventListener('mouseleave',()=>{ paused=false; start(); });
+  start();
+})();
 </script>
 </body>
 </html>

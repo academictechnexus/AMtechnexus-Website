@@ -13,7 +13,7 @@
       ".sf__inner{max-width:1280px;margin:0 auto;}" +
       ".sf__grid{display:grid;grid-template-columns:1fr;gap:40px;}" +
       "@media(min-width:768px){.sf__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}" +
-      "@media(min-width:1024px){.sf__grid{grid-template-columns:repeat(6,minmax(0,1fr));}.sf__brand{grid-column:span 2 / span 2;}}" +
+      "@media(min-width:1024px){.sf__grid{grid-template-columns:1.6fr 1fr .85fr 1.15fr 1.4fr;gap:32px;}}" +
       ".sf__logo-link{display:inline-block;text-decoration:none;}" +
       ".sf__logo{height:36px;width:auto;display:block;filter:brightness(0) invert(1);}" +
       ".sf__tagline{margin:16px 0 0;max-width:24rem;font-size:.875rem;line-height:1.65;color:#a1a1aa;}" +
@@ -26,7 +26,7 @@
       ".sf__link{display:block;padding:4px 0;font-size:.875rem;color:#a1a1aa;text-decoration:none;transition:color .15s;}" +
       ".sf__link:hover{color:#fff;}" +
       ".sf__contact{margin-top:16px;display:flex;flex-direction:column;gap:8px;}" +
-      ".sf__contact-item{display:flex;align-items:center;gap:8px;font-size:.875rem;color:#a1a1aa;text-decoration:none;margin:0;transition:color .15s;}" +
+      ".sf__contact-item{display:flex;align-items:center;gap:8px;font-size:.875rem;color:#a1a1aa;text-decoration:none;margin:0;transition:color .15s;overflow-wrap:anywhere;}" +
       "a.sf__contact-item:hover{color:#fff;}" +
       ".sf__bottom{margin-top:48px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:32px;font-size:.75rem;color:#71717a;}" +
       "@media(min-width:640px){.sf__bottom{flex-direction:row;}}" +
@@ -92,7 +92,7 @@
     '<a href="nexusrevu.html" class="sf__link">NexusRevu</a>' +
     '<a href="nexusbusiness.html" class="sf__link">NexusBusiness Suite</a>' +
     '<a href="nexusseo.html" class="sf__link">NexusSEO+</a>' +
-    '<a href="nexusplay.html" class="sf__link">NexusPlay</a>' +
+    /* '<a href="nexusplay.html" class="sf__link">NexusPlay</a>' + */
     "</nav></div>" +
     '<div><h2 class="sf__heading">Company</h2>' +
     '<nav class="sf__nav" aria-label="Company">' +
