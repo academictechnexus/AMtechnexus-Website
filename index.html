@@ -120,28 +120,33 @@ img{max-width:100%;}
 .static-logos .logoloop__item--blue{background:#14457e;border-color:#14457e;padding:4px 8px;}
 .static-logos .logoloop__item--cream{background:#fbf9f5;border-color:#E7E5DF;padding:4px 8px;}
 .static-logos .logoloop__item img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;}
-.spot-card{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 22px 54px rgba(15,23,42,.09),0 2px 8px rgba(15,23,42,.03);}
-.spot-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--pale);border-bottom:1px solid var(--border);gap:10px;}
-.spot-dots{display:flex;gap:6px;}
-.spot-dots i{width:9px;height:9px;border-radius:50%;display:block;}
-.spot-tabs{display:flex;gap:5px;flex-wrap:wrap;}
-.spot-tab{border:1px solid transparent;background:transparent;padding:5px 10px;border-radius:100px;font-family:var(--fd);font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s;}
-.spot-tab.active{background:var(--violet);color:#fff;box-shadow:0 3px 10px rgba(91,33,182,.25);}
-.spot-progress{height:2.5px;background:#EDE9FE;position:relative;overflow:hidden;}
-.spot-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#5B21B6,#0891B2);transition:none;}
-.spot-progress-fill.running{width:100%;transition:width 3.8s linear;}
-.spot-stage{padding:20px;min-height:224px;display:flex;flex-direction:column;justify-content:center;}
-.spot-pane{display:none;animation:spotIn .35s ease;}
-.spot-pane.active{display:block;}
-@keyframes spotIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-.chat-b{max-width:85%;padding:10px 13px;border-radius:13px;font-size:.8rem;line-height:1.45;margin-bottom:9px;}
-.chat-u{background:var(--pale);border:1px solid var(--border);color:var(--ink);border-bottom-left-radius:4px;}
-.chat-a{background:#5B21B6;color:#fff;margin-left:auto;border-bottom-right-radius:4px;box-shadow:0 6px 18px rgba(91,33,182,.22);}
-.spot-meta{font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
-.rev-stars{color:#F59E0B;font-size:1.1rem;letter-spacing:3px;margin-bottom:8px;}
-.bill-row{display:flex;justify-content:space-between;font-size:.8rem;padding:7px 0;border-bottom:1px dashed var(--border);color:var(--body);}
-.bill-row strong{color:var(--ink);}
-@media(prefers-reduced-motion:reduce){.spot-progress-fill.running{transition:none;}}
+.orbit-card{position:relative;background:#fff;border:1px solid var(--border);border-radius:22px;padding:20px 20px 16px;box-shadow:0 22px 54px rgba(15,23,42,.09),0 2px 8px rgba(15,23,42,.03);overflow:hidden;}
+.orbit-stage{position:relative;width:100%;max-width:390px;aspect-ratio:1/1;margin:0 auto;--r-in:105px;--r-out:170px;}
+.orbit-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1.5px dashed rgba(91,33,182,.18);transform:translate(-50%,-50%);}
+.orbit-ring--inner{width:54%;height:54%;}
+.orbit-ring--outer{width:88%;height:88%;border-color:rgba(8,145,178,.2);}
+.orbit-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#4C1D95 0%,#5B21B6 55%,#7C3AED 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 36px rgba(91,33,182,.35);z-index:4;padding:8px;}
+.orbit-core strong{font-family:var(--fd);font-size:.76rem;font-weight:800;letter-spacing:-.2px;line-height:1.15;}
+.orbit-core span{font-size:.58rem;opacity:.82;font-weight:600;margin-top:3px;letter-spacing:.3px;text-transform:uppercase;}
+.orbit-spin{position:absolute;inset:0;animation:orbitCW 28s linear infinite;}
+.orbit-spin--outer{animation:orbitCCW 40s linear infinite;}
+.orbit-card:hover .orbit-spin,.orbit-card:hover .orbit-node-in{animation-play-state:paused;}
+@keyframes orbitCW{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes orbitCCW{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
+.orbit-arm{position:absolute;top:50%;left:50%;width:0;height:0;}
+.orbit-node{position:absolute;top:0;left:0;transform:translate(-50%,-50%);text-decoration:none;z-index:5;}
+.orbit-node-in{width:52px;height:52px;border-radius:15px;background:#fff;border:1.5px solid var(--border);box-shadow:0 8px 20px rgba(15,23,42,.1);display:flex;align-items:center;justify-content:center;padding:8px;transition:transform .2s,border-color .2s,box-shadow .2s;animation:orbitCCW 28s linear infinite;}
+.orbit-spin--outer .orbit-node-in{animation:orbitCW 40s linear infinite;}
+.orbit-node:hover .orbit-node-in{transform:scale(1.16);border-color:var(--violet);box-shadow:0 12px 28px rgba(91,33,182,.24);}
+.orbit-node-in img{width:100%;height:100%;object-fit:contain;display:block;}
+.orbit-cap{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--pale);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--body);}
+.orbit-cap strong{font-family:var(--fd);color:var(--ink);font-weight:700;}
+@media(prefers-reduced-motion:reduce){.orbit-spin,.orbit-node-in{animation:none!important;}}
+@media(max-width:480px){
+  .orbit-stage{--r-in:82px;--r-out:136px;}
+  .orbit-core{width:80px;height:80px;border-radius:20px;}
+  .orbit-node-in{width:44px;height:44px;border-radius:12px;padding:6px;}
+}
 @media(max-width:960px){
   .hero{padding:calc(var(--nav-h) + 48px) 0 56px;}
   .hero__inner{grid-template-columns:1fr;gap:32px;}
@@ -359,42 +364,31 @@ img{max-width:100%;}
         </div>
       </div>
       <div class="hero__visual">
-        <div class="spot-card" id="spotCard" aria-label="Live product spotlight">
-          <div class="spot-bar">
-            <div class="spot-dots"><i style="background:#FCA5A5;"></i><i style="background:#FCD34D;"></i><i style="background:#6EE7B7;"></i></div>
-            <div class="spot-tabs" role="tablist">
-              <button type="button" class="spot-tab active" data-idx="0">NexusAI</button>
-              <button type="button" class="spot-tab" data-idx="1">NexusRevu</button>
-              <button type="button" class="spot-tab" data-idx="2">NexusPOS</button>
-              <button type="button" class="spot-tab" data-idx="3">NexusBilling</button>
+        <div class="orbit-card" aria-label="AM Technexus product ecosystem">
+          <div class="orbit-stage">
+            <div class="orbit-ring orbit-ring--inner"></div>
+            <div class="orbit-ring orbit-ring--outer"></div>
+            <div class="orbit-core">
+              <strong>AM Technexus</strong>
+              <span>7 Products</span>
+            </div>
+            <!-- Inner ring: 3 products -->
+            <div class="orbit-spin">
+              <div class="orbit-arm" style="transform:rotate(0deg) translateX(var(--r-in)) rotate(0deg);"><a href="nexusai.html" class="orbit-node" data-name="NexusAI" data-desc="24/7 AI WhatsApp & web receptionist"><div class="orbit-node-in"><img src="assets/nexusai-icon.webp" alt="NexusAI" width="223" height="214"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(120deg) translateX(var(--r-in)) rotate(-120deg);"><a href="nexusrevu.html" class="orbit-node" data-name="NexusRevu" data-desc="QR to Google review in under a minute"><div class="orbit-node-in"><img src="assets/nexusrevu-icon.webp" alt="NexusRevu" width="1024" height="1024"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(240deg) translateX(var(--r-in)) rotate(-240deg);"><a href="nexuspos.html" class="orbit-node" data-name="NexusPOS" data-desc="Offline-first GST billing & KOT for food stalls"><div class="orbit-node-in"><img src="assets/nexuspos-icon.webp" alt="NexusPOS" width="232" height="217"></div></a></div>
+            </div>
+            <!-- Outer ring: 4 products -->
+            <div class="orbit-spin orbit-spin--outer">
+              <div class="orbit-arm" style="transform:rotate(45deg) translateX(var(--r-out)) rotate(-45deg);"><a href="nexusbilling.html" class="orbit-node" data-name="NexusBilling" data-desc="Auto workshop job cards, parts & GST invoicing"><div class="orbit-node-in"><img src="assets/nexusbilling-icon.webp" alt="NexusBilling" width="227" height="216"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(135deg) translateX(var(--r-out)) rotate(-135deg);"><a href="nexusapartments.html" class="orbit-node" data-name="NexusApartments" data-desc="Society maintenance, visitors & accounting"><div class="orbit-node-in"><img src="assets/nexusapartments-icon.webp" alt="NexusApartments" width="227" height="219"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(225deg) translateX(var(--r-out)) rotate(-225deg);"><a href="nexusbusiness.html" class="orbit-node" data-name="NexusBusiness Suite" data-desc="Complete multi-branch business operations"><div class="orbit-node-in"><img src="assets/nexus-business-suite-icon.webp" alt="NexusBusiness Suite" width="229" height="217"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(315deg) translateX(var(--r-out)) rotate(-315deg);"><a href="nexusseo.html" class="orbit-node" data-name="NexusSEO+" data-desc="Local Google & AI search visibility"><div class="orbit-node-in"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+"></div></a></div>
             </div>
           </div>
-          <div class="spot-progress"><div class="spot-progress-fill" id="spotFill"></div></div>
-          <div class="spot-stage">
-            <div class="spot-pane active" data-pane="0">
-              <div class="chat-b chat-u">Hi! Do you have weekend slots available for car servicing?</div>
-              <div class="chat-b chat-a">Yes! Saturday 10:30 AM &amp; 2:00 PM are open. Shall I confirm your booking on WhatsApp?</div>
-              <div class="spot-meta"><span>Auto-replied in 1.8s</span><strong style="color:#5B21B6;">WhatsApp + Web</strong></div>
-            </div>
-            <div class="spot-pane" data-pane="1">
-              <div class="rev-stars">★★★★★</div>
-              <div style="font-size:.88rem;color:var(--ink);font-weight:600;line-height:1.55;margin-bottom:10px;">"Super smooth counter experience and zero wait time. Best service in town!"</div>
-              <div style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#059669;background:#ECFDF5;padding:4px 10px;border-radius:100px;">✓ Published to Google via QR · Unique draft</div>
-              <div class="spot-meta"><span>Negative ratings route to WhatsApp</span><strong style="color:#9333EA;">NexusRevu</strong></div>
-            </div>
-            <div class="spot-pane" data-pane="2">
-              <div class="bill-row"><span>2× Masala Dosa Combo</span><strong>₹320</strong></div>
-              <div class="bill-row"><span>3× Filter Coffee</span><strong>₹180</strong></div>
-              <div class="bill-row"><span>CGST + SGST (5%)</span><strong>₹25</strong></div>
-              <div class="bill-row" style="border:none;font-size:.88rem;"><strong>Total Paid (UPI)</strong><strong style="color:#1D4ED8;">₹525 · KOT Sent</strong></div>
-              <div class="spot-meta"><span>Synced offline → Branch #1 &amp; #2</span><strong style="color:#1D4ED8;">NexusPOS</strong></div>
-            </div>
-            <div class="spot-pane" data-pane="3">
-              <div class="bill-row"><span>Job Card #JC-814 · TN 09 CK 4421</span><strong style="color:#059669;">Ready</strong></div>
-              <div class="bill-row"><span>Synthetic Oil + Brake Pads</span><strong>₹3,450</strong></div>
-              <div class="bill-row" style="border:none;"><span>Customer WhatsApp Alert</span><strong style="color:#DC2626;">✓ Sent</strong></div>
-              <div class="spot-meta"><span>Parts inventory auto-deducted</span><strong style="color:#DC2626;">NexusBilling</strong></div>
-            </div>
+          <div class="orbit-cap">
+            <strong id="orbitName">One Ecosystem</strong>
+            <span id="orbitDesc">Hover any product to inspect · Click to explore</span>
           </div>
         </div>
       </div>
@@ -623,33 +617,19 @@ document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
 </script>
 <script>
 (function(){
-  const tabs=[...document.querySelectorAll('.spot-tab')];
-  const panes=[...document.querySelectorAll('.spot-pane')];
-  const fill=document.getElementById('spotFill');
-  const card=document.getElementById('spotCard');
-  if(!tabs.length||!fill||!card)return;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur=0, timer=null, paused=false;
-  function show(i){
-    cur=i;
-    tabs.forEach((t,idx)=>t.classList.toggle('active',idx===i));
-    panes.forEach((p,idx)=>p.classList.toggle('active',idx===i));
-    fill.classList.remove('running');
-    void fill.offsetWidth;
-    if(!paused&&!reduced) fill.classList.add('running');
-  }
-  function start(){
-    clearInterval(timer);
-    if(reduced)return;
-    fill.classList.remove('running');
-    void fill.offsetWidth;
-    fill.classList.add('running');
-    timer=setInterval(()=>{ if(!paused) show((cur+1)%tabs.length); }, 3800);
-  }
-  tabs.forEach((t,i)=>t.addEventListener('click',()=>{ show(i); start(); }));
-  card.addEventListener('mouseenter',()=>{ paused=true; fill.classList.remove('running'); });
-  card.addEventListener('mouseleave',()=>{ paused=false; start(); });
-  start();
+  const nameEl=document.getElementById('orbitName');
+  const descEl=document.getElementById('orbitDesc');
+  if(!nameEl||!descEl)return;
+  document.querySelectorAll('.orbit-node').forEach(n=>{
+    n.addEventListener('mouseenter',()=>{
+      nameEl.textContent=n.dataset.name;
+      descEl.textContent=n.dataset.desc;
+    });
+    n.addEventListener('focus',()=>{
+      nameEl.textContent=n.dataset.name;
+      descEl.textContent=n.dataset.desc;
+    });
+  });
 })();
 </script>
 </body>
