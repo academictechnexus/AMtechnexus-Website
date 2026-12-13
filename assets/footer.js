@@ -4,10 +4,45 @@
   var mount = document.getElementById("site-footer");
   if (!mount) return;
 
+  if (!document.getElementById("site-footer-styles")) {
+    var style = document.createElement("style");
+    style.id = "site-footer-styles";
+    style.textContent =
+      ".sf{border-top:1px solid rgba(255,255,255,.1);background:#0a0a0f;padding:64px 24px;color:#f4f4f5;font-family:'Inter',system-ui,sans-serif;}" +
+      ".sf *{box-sizing:border-box;}" +
+      ".sf__inner{max-width:1280px;margin:0 auto;}" +
+      ".sf__grid{display:grid;grid-template-columns:1fr;gap:40px;}" +
+      "@media(min-width:768px){.sf__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}" +
+      "@media(min-width:1024px){.sf__grid{grid-template-columns:repeat(6,minmax(0,1fr));}.sf__brand{grid-column:span 2 / span 2;}}" +
+      ".sf__logo-link{display:inline-block;text-decoration:none;}" +
+      ".sf__logo{height:36px;width:auto;display:block;filter:brightness(0) invert(1);}" +
+      ".sf__tagline{margin:16px 0 0;max-width:24rem;font-size:.875rem;line-height:1.65;color:#a1a1aa;}" +
+      ".sf__socials{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;}" +
+      ".sf__social{display:flex;height:36px;width:36px;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#a1a1aa;text-decoration:none;transition:border-color .2s,background-color .2s,color .2s;}" +
+      ".sf__social:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;}" +
+      ".sf__social--wa:hover{color:#34d399;}" +
+      ".sf__heading{margin:0;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#d4d4d8;}" +
+      ".sf__nav{margin-top:16px;display:flex;flex-direction:column;}" +
+      ".sf__link{display:block;padding:4px 0;font-size:.875rem;color:#a1a1aa;text-decoration:none;transition:color .15s;}" +
+      ".sf__link:hover{color:#fff;}" +
+      ".sf__contact{margin-top:16px;display:flex;flex-direction:column;gap:8px;}" +
+      ".sf__contact-item{display:flex;align-items:center;gap:8px;font-size:.875rem;color:#a1a1aa;text-decoration:none;margin:0;transition:color .15s;}" +
+      "a.sf__contact-item:hover{color:#fff;}" +
+      ".sf__bottom{margin-top:48px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:32px;font-size:.75rem;color:#71717a;}" +
+      "@media(min-width:640px){.sf__bottom{flex-direction:row;}}" +
+      ".sf__bottom p{margin:0;}" +
+      ".sf__legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;}" +
+      ".sf__legal a{color:inherit;text-decoration:none;transition:color .15s;}" +
+      ".sf__legal a:hover{color:#d4d4d8;}" +
+      ".sf__sep{margin:0 8px;color:#52525b;}";
+    document.head.appendChild(style);
+  }
+
   var year = new Date().getFullYear();
 
   var icons = {
-    mail: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;width:16px;height:16px;flex-shrink:0;"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>',
+    mail:
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;width:16px;height:16px;flex-shrink:0;"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>',
     phone:
       '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;width:16px;height:16px;flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>',
     mapPin:
@@ -22,121 +57,83 @@
       '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>',
   };
 
-  var socialClass =
-    "flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-200 hover:border-white/20 hover:bg-white/10 hover:text-white";
-
-  var rendered = false;
-
-  function renderFooter() {
-    if (rendered || !mount) return;
-    rendered = true;
-    mount.outerHTML =
-    '<footer class="border-t border-white/10 bg-[#0a0a0f] px-6 py-16 text-zinc-100" role="contentinfo">' +
-    '<div class="mx-auto max-w-7xl">' +
-    '<div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6">' +
-    '<div class="lg:col-span-2">' +
-    '<a href="index.html" class="inline-block">' +
-    '<img src="assets/amtechnexus-labs-logo.png" alt="AM Technexus Labs" class="h-9 w-auto brightness-0 invert" width="160" height="36">' +
+  mount.outerHTML =
+    '<footer class="sf" role="contentinfo">' +
+    '<div class="sf__inner">' +
+    '<div class="sf__grid">' +
+    '<div class="sf__brand">' +
+    '<a href="index.html" class="sf__logo-link">' +
+    '<img src="assets/amtechnexus-labs-logo.webp" alt="AM Technexus Labs" class="sf__logo" width="160" height="36" loading="lazy">' +
     "</a>" +
-    '<p class="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">Modern billing and management software built for restaurants, workshops, and societies.</p>' +
-    '<div class="mt-6 flex flex-wrap gap-2">' +
-    '<a href="https://wa.me/918807810394" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="' +
-    socialClass +
-    ' hover:text-emerald-400">' +
+    '<p class="sf__tagline">Modern billing and management software built for restaurants, workshops, and societies.</p>' +
+    '<div class="sf__socials">' +
+    '<a href="https://wa.me/918807810394" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="sf__social sf__social--wa">' +
     icons.whatsapp +
     "</a>" +
-    '<a href="mailto:support@amtechnexus.com" aria-label="Email" class="' +
-    socialClass +
-    '">' +
+    '<a href="mailto:support@amtechnexus.com" aria-label="Email" class="sf__social">' +
     icons.mail +
     "</a>" +
-    '<a href="https://www.instagram.com/amtechnexus/" target="_blank" rel="noreferrer" aria-label="Instagram" class="' +
-    socialClass +
-    '">' +
+    '<a href="https://www.instagram.com/amtechnexus/" target="_blank" rel="noreferrer" aria-label="Instagram" class="sf__social">' +
     icons.instagram +
     "</a>" +
-    '<a href="https://www.facebook.com/profile.php?id=100073104771786" target="_blank" rel="noreferrer" aria-label="Facebook" class="' +
-    socialClass +
-    '">' +
+    '<a href="https://www.facebook.com/profile.php?id=100073104771786" target="_blank" rel="noreferrer" aria-label="Facebook" class="sf__social">' +
     icons.facebook +
     "</a>" +
-    '<a href="https://x.com/AMtechnexus" target="_blank" rel="noreferrer" aria-label="X (Twitter)" class="' +
-    socialClass +
-    '">' +
+    '<a href="https://x.com/AMtechnexus" target="_blank" rel="noreferrer" aria-label="X (Twitter)" class="sf__social">' +
     icons.twitter +
     "</a>" +
     "</div></div>" +
-    '<div><h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Products</h2>' +
-    '<nav class="mt-4 flex flex-col" aria-label="Products">' +
-    '<a href="nexuspos.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusPOS</a>' +
-    '<a href="nexusai.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusAI</a>' +
-    '<a href="nexusbilling.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusBilling</a>' +
-    '<a href="nexusapartments.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusApartments</a>' +
-    '<a href="nexusrevu.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusRevu</a>' +
-    '<a href="nexusbusiness.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusBusiness Suite</a>' +
-    '<a href="nexusseo.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusSEO+</a>' +
-    '<a href="nexusplay.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">NexusPlay</a>' +
+    '<div><h2 class="sf__heading">Products</h2>' +
+    '<nav class="sf__nav" aria-label="Products">' +
+    '<a href="nexuspos.html" class="sf__link">NexusPOS</a>' +
+    '<a href="nexusai.html" class="sf__link">NexusAI</a>' +
+    '<a href="nexusbilling.html" class="sf__link">NexusBilling</a>' +
+    '<a href="nexusapartments.html" class="sf__link">NexusApartments</a>' +
+    '<a href="nexusrevu.html" class="sf__link">NexusRevu</a>' +
+    '<a href="nexusbusiness.html" class="sf__link">NexusBusiness Suite</a>' +
+    '<a href="nexusseo.html" class="sf__link">NexusSEO+</a>' +
+    '<a href="nexusplay.html" class="sf__link">NexusPlay</a>' +
     "</nav></div>" +
-    '<div><h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Company</h2>' +
-    '<nav class="mt-4 flex flex-col" aria-label="Company">' +
-    '<a href="about.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">About Us</a>' +
-    '<a href="pricing.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">Pricing</a>' +
-    '<a href="contact.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">Contact</a>' +
+    '<div><h2 class="sf__heading">Company</h2>' +
+    '<nav class="sf__nav" aria-label="Company">' +
+    '<a href="about.html" class="sf__link">About Us</a>' +
+    '<a href="pricing.html" class="sf__link">Pricing</a>' +
+    '<a href="contact.html" class="sf__link">Contact</a>' +
     "</nav></div>" +
-    '<div><h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Blogs</h2>' +
-    '<nav class="mt-4 flex flex-col" aria-label="Blogs">' +
-    '<a href="how-to-get-more-google-reviews.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">How to get more Google reviews</a>' +
-    '<a href="how-to-ask-customers-for-google-reviews.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">How to ask for Google reviews</a>' +
-    '<a href="google-review-qr-code-ideas.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">Google review QR code ideas</a>' +
-    '<a href="handle-negative-google-reviews.html" class="block py-1 text-sm text-zinc-400 transition-colors hover:text-white">Handle negative Google reviews</a>' +
+    '<div><h2 class="sf__heading">Blogs</h2>' +
+    '<nav class="sf__nav" aria-label="Blogs">' +
+    '<a href="how-to-get-more-google-reviews.html" class="sf__link">How to get more Google reviews</a>' +
+    '<a href="how-to-ask-customers-for-google-reviews.html" class="sf__link">How to ask for Google reviews</a>' +
+    '<a href="google-review-qr-code-ideas.html" class="sf__link">Google review QR code ideas</a>' +
+    '<a href="handle-negative-google-reviews.html" class="sf__link">Handle negative Google reviews</a>' +
     "</nav></div>" +
-    '<div><h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Contact</h2>' +
-    '<div class="mt-4 flex flex-col gap-2">' +
-    '<a href="mailto:support@amtechnexus.com" style="display:flex;align-items:center;gap:8px;" class="text-sm text-zinc-400 transition-colors hover:text-white">' +
+    '<div><h2 class="sf__heading">Contact</h2>' +
+    '<div class="sf__contact">' +
+    '<a href="mailto:support@amtechnexus.com" class="sf__contact-item">' +
     icons.mail +
     "<span>support@amtechnexus.com</span></a>" +
-    '<a href="tel:+918807810394" style="display:flex;align-items:center;gap:8px;" class="text-sm text-zinc-400 transition-colors hover:text-white">' +
+    '<a href="tel:+918807810394" class="sf__contact-item">' +
     icons.phone +
     "<span>+91 88078 10394</span></a>" +
-    '<a href="tel:+917010762956" style="display:flex;align-items:center;gap:8px;" class="text-sm text-zinc-400 transition-colors hover:text-white">' +
+    '<a href="tel:+917010762956" class="sf__contact-item">' +
     icons.phone +
     "<span>+91 70107 62956</span></a>" +
-    '<a href="tel:+918072263675" style="display:flex;align-items:center;gap:8px;" class="text-sm text-zinc-400 transition-colors hover:text-white">' +
+    '<a href="tel:+918072263675" class="sf__contact-item">' +
     icons.phone +
     "<span>+91 80722 63675</span></a>" +
-    '<p style="display:flex;align-items:center;gap:8px;" class="text-sm text-zinc-400">' +
+    '<p class="sf__contact-item">' +
     icons.mapPin +
     "<span>Tamil Nadu, India</span></p>" +
     "</div></div></div>" +
-    '<div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-500 sm:flex-row">' +
+    '<div class="sf__bottom">' +
     "<p>© " +
     year +
     " AM Technexus Labs. All rights reserved.</p>" +
-    '<nav class="flex flex-wrap items-center justify-center gap-x-1 gap-y-1" aria-label="Legal">' +
-    '<a href="privacy.html" class="transition-colors hover:text-zinc-300">Privacy Policy</a>' +
-    '<span class="mx-2 text-zinc-600" aria-hidden="true">·</span>' +
-    '<a href="terms.html" class="transition-colors hover:text-zinc-300">Terms of Service</a>' +
-    '<span class="mx-2 text-zinc-600" aria-hidden="true">·</span>' +
-    '<a href="cookies.html" class="transition-colors hover:text-zinc-300">Cookie Policy</a>' +
+    '<nav class="sf__legal" aria-label="Legal">' +
+    '<a href="privacy.html">Privacy Policy</a>' +
+    '<span class="sf__sep" aria-hidden="true">·</span>' +
+    '<a href="terms.html">Terms of Service</a>' +
+    '<span class="sf__sep" aria-hidden="true">·</span>' +
+    '<a href="cookies.html">Cookie Policy</a>' +
     "</nav></div></div></footer>";
-    if (window.tailwind && typeof window.tailwind.refresh === "function") {
-      window.tailwind.refresh();
-    }
-  }
-
-  if (window.__tailwindFooterLoaded) {
-    renderFooter();
-    return;
-  }
-
-  window.__tailwindFooterLoaded = true;
-  var cfg = document.createElement("script");
-  cfg.textContent = "tailwind.config = { corePlugins: { preflight: false } }";
-  var tw = document.createElement("script");
-  tw.id = "tailwind-cdn";
-  tw.src = "https://cdn.tailwindcss.com";
-  tw.onload = renderFooter;
-  document.head.appendChild(cfg);
-  document.head.appendChild(tw);
-  setTimeout(renderFooter, 800);
 })();
