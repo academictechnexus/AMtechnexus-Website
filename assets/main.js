@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Highlight active nav link across all pages
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const isProductPage = page === 'products.html' || page.startsWith('nexus');
+  const isProductPage = page === 'products.html' || page === 'websites.html' || page.startsWith('nexus');
   document.querySelectorAll('.nav__links > li > a').forEach(a => {
     const href = (a.getAttribute('href') || '').toLowerCase();
     if (href === page || (isProductPage && href === 'products.html')) {
