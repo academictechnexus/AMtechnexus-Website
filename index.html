@@ -134,13 +134,17 @@ img{max-width:100%;}
 @keyframes orbitCW{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 @keyframes orbitCCW{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
 .orbit-arm{position:absolute;top:50%;left:50%;width:0;height:0;}
-.orbit-node{position:absolute;top:0;left:0;transform:translate(-50%,-50%);text-decoration:none;z-index:5;}
+.orbit-node{position:absolute;top:0;left:0;transform:translate(-50%,-50%);background:none;border:none;padding:0;cursor:pointer;z-index:5;}
 .orbit-node-in{width:52px;height:52px;border-radius:15px;background:#fff;border:1.5px solid var(--border);box-shadow:0 8px 20px rgba(15,23,42,.1);display:flex;align-items:center;justify-content:center;padding:8px;transition:transform .2s,border-color .2s,box-shadow .2s;animation:orbitCCW 28s linear infinite;}
 .orbit-spin--outer .orbit-node-in{animation:orbitCW 40s linear infinite;}
-.orbit-node:hover .orbit-node-in{transform:scale(1.16);border-color:var(--violet);box-shadow:0 12px 28px rgba(91,33,182,.24);}
+.orbit-node:hover .orbit-node-in,.orbit-node.is-active .orbit-node-in{transform:scale(1.16);border-color:var(--violet);box-shadow:0 12px 28px rgba(91,33,182,.26);}
 .orbit-node-in img{width:100%;height:100%;object-fit:contain;display:block;}
-.orbit-cap{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--pale);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--body);}
-.orbit-cap strong{font-family:var(--fd);color:var(--ink);font-weight:700;}
+.orbit-cap{margin-top:8px;padding:11px 14px;border-radius:12px;background:var(--pale);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--body);}
+.orbit-cap__text{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.orbit-cap strong{font-family:var(--fd);color:var(--ink);font-weight:700;font-size:.82rem;}
+.orbit-cap__link{flex-shrink:0;display:none;align-items:center;gap:4px;font-family:var(--fd);font-size:.76rem;font-weight:700;color:var(--violet);text-decoration:none;white-space:nowrap;padding:5px 10px;border-radius:8px;background:#EDE9FE;transition:background-color .15s;}
+.orbit-cap__link:hover{background:#DDD6FE;}
+.orbit-cap__link.is-visible{display:inline-flex;}
 @media(prefers-reduced-motion:reduce){.orbit-spin,.orbit-node-in{animation:none!important;}}
 @media(max-width:640px){
   .static-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px;}
@@ -156,7 +160,7 @@ img{max-width:100%;}
   .orbit-core strong{font-size:.68rem;}
   .orbit-core span{font-size:.52rem;}
   .orbit-node-in{width:42px;height:42px;border-radius:11px;padding:6px;}
-  .orbit-cap{flex-direction:column;text-align:center;gap:2px;padding:8px 12px;font-size:.74rem;}
+  .orbit-cap{flex-direction:column;text-align:center;gap:8px;padding:10px 12px;font-size:.75rem;}
 }
 @media(max-width:960px){
   .hero{padding:calc(var(--nav-h) + 28px) 0 36px;}
@@ -386,21 +390,24 @@ img{max-width:100%;}
             </div>
             <!-- Inner ring: 3 products -->
             <div class="orbit-spin">
-              <div class="orbit-arm" style="transform:rotate(0deg) translateX(var(--r-in)) rotate(0deg);"><a href="nexusai.html" class="orbit-node" data-name="NexusAI" data-desc="24/7 AI WhatsApp & web receptionist"><div class="orbit-node-in"><img src="assets/nexusai-icon.webp" alt="NexusAI" width="223" height="214"></div></a></div>
-              <div class="orbit-arm" style="transform:rotate(120deg) translateX(var(--r-in)) rotate(-120deg);"><a href="nexusrevu.html" class="orbit-node" data-name="NexusRevu" data-desc="QR to Google review in under a minute"><div class="orbit-node-in"><img src="assets/nexusrevu-icon.webp" alt="NexusRevu" width="1024" height="1024"></div></a></div>
-              <div class="orbit-arm" style="transform:rotate(240deg) translateX(var(--r-in)) rotate(-240deg);"><a href="nexuspos.html" class="orbit-node" data-name="NexusPOS" data-desc="Offline-first GST billing & KOT for food stalls"><div class="orbit-node-in"><img src="assets/nexuspos-icon.webp" alt="NexusPOS" width="232" height="217"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(0deg) translateX(var(--r-in)) rotate(0deg);"><button type="button" class="orbit-node" data-href="nexusai.html" data-name="NexusAI" data-desc="24/7 AI WhatsApp & web receptionist" aria-label="Inspect NexusAI"><div class="orbit-node-in"><img src="assets/nexusai-icon.webp" alt="NexusAI" width="223" height="214"></div></button></div>
+              <div class="orbit-arm" style="transform:rotate(120deg) translateX(var(--r-in)) rotate(-120deg);"><button type="button" class="orbit-node" data-href="nexusrevu.html" data-name="NexusRevu" data-desc="QR to Google review in under a minute" aria-label="Inspect NexusRevu"><div class="orbit-node-in"><img src="assets/nexusrevu-icon.webp" alt="NexusRevu" width="1024" height="1024"></div></button></div>
+              <div class="orbit-arm" style="transform:rotate(240deg) translateX(var(--r-in)) rotate(-240deg);"><button type="button" class="orbit-node" data-href="nexuspos.html" data-name="NexusPOS" data-desc="Offline-first GST billing & KOT for food stalls" aria-label="Inspect NexusPOS"><div class="orbit-node-in"><img src="assets/nexuspos-icon.webp" alt="NexusPOS" width="232" height="217"></div></button></div>
             </div>
             <!-- Outer ring: 4 products -->
             <div class="orbit-spin orbit-spin--outer">
-              <div class="orbit-arm" style="transform:rotate(45deg) translateX(var(--r-out)) rotate(-45deg);"><a href="nexusbilling.html" class="orbit-node" data-name="NexusBilling" data-desc="Auto workshop job cards, parts & GST invoicing"><div class="orbit-node-in"><img src="assets/nexusbilling-icon.webp" alt="NexusBilling" width="227" height="216"></div></a></div>
-              <div class="orbit-arm" style="transform:rotate(135deg) translateX(var(--r-out)) rotate(-135deg);"><a href="nexusapartments.html" class="orbit-node" data-name="NexusApartments" data-desc="Society maintenance, visitors & accounting"><div class="orbit-node-in"><img src="assets/nexusapartments-icon.webp" alt="NexusApartments" width="227" height="219"></div></a></div>
-              <div class="orbit-arm" style="transform:rotate(225deg) translateX(var(--r-out)) rotate(-225deg);"><a href="nexusbusiness.html" class="orbit-node" data-name="NexusBusiness Suite" data-desc="Complete multi-branch business operations"><div class="orbit-node-in"><img src="assets/nexus-business-suite-icon.webp" alt="NexusBusiness Suite" width="229" height="217"></div></a></div>
-              <div class="orbit-arm" style="transform:rotate(315deg) translateX(var(--r-out)) rotate(-315deg);"><a href="nexusseo.html" class="orbit-node" data-name="NexusSEO+" data-desc="Local Google & AI search visibility"><div class="orbit-node-in"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+"></div></a></div>
+              <div class="orbit-arm" style="transform:rotate(45deg) translateX(var(--r-out)) rotate(-45deg);"><button type="button" class="orbit-node" data-href="nexusbilling.html" data-name="NexusBilling" data-desc="Auto workshop job cards, parts & GST invoicing" aria-label="Inspect NexusBilling"><div class="orbit-node-in"><img src="assets/nexusbilling-icon.webp" alt="NexusBilling" width="227" height="216"></div></button></div>
+              <div class="orbit-arm" style="transform:rotate(135deg) translateX(var(--r-out)) rotate(-135deg);"><button type="button" class="orbit-node" data-href="nexusapartments.html" data-name="NexusApartments" data-desc="Society maintenance, visitors & accounting" aria-label="Inspect NexusApartments"><div class="orbit-node-in"><img src="assets/nexusapartments-icon.webp" alt="NexusApartments" width="227" height="219"></div></button></div>
+              <div class="orbit-arm" style="transform:rotate(225deg) translateX(var(--r-out)) rotate(-225deg);"><button type="button" class="orbit-node" data-href="nexusbusiness.html" data-name="NexusBusiness Suite" data-desc="Complete multi-branch business operations" aria-label="Inspect NexusBusiness Suite"><div class="orbit-node-in"><img src="assets/nexus-business-suite-icon.webp" alt="NexusBusiness Suite" width="229" height="217"></div></button></div>
+              <div class="orbit-arm" style="transform:rotate(315deg) translateX(var(--r-out)) rotate(-315deg);"><button type="button" class="orbit-node" data-href="nexusseo.html" data-name="NexusSEO+" data-desc="Local Google & AI search visibility" aria-label="Inspect NexusSEO+"><div class="orbit-node-in"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+"></div></button></div>
             </div>
           </div>
           <div class="orbit-cap">
-            <strong id="orbitName">One Ecosystem</strong>
-            <span id="orbitDesc">Select any product to explore</span>
+            <div class="orbit-cap__text">
+              <strong id="orbitName">One Ecosystem</strong>
+              <span id="orbitDesc">Click any product to see what it does</span>
+            </div>
+            <a id="orbitLink" class="orbit-cap__link" href="products.html">Learn more →</a>
           </div>
         </div>
       </div>
@@ -631,16 +638,20 @@ document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
 (function(){
   const nameEl=document.getElementById('orbitName');
   const descEl=document.getElementById('orbitDesc');
-  if(!nameEl||!descEl)return;
-  document.querySelectorAll('.orbit-node').forEach(n=>{
-    n.addEventListener('mouseenter',()=>{
-      nameEl.textContent=n.dataset.name;
-      descEl.textContent=n.dataset.desc;
-    });
-    n.addEventListener('focus',()=>{
-      nameEl.textContent=n.dataset.name;
-      descEl.textContent=n.dataset.desc;
-    });
+  const linkEl=document.getElementById('orbitLink');
+  const nodes=[...document.querySelectorAll('.orbit-node')];
+  if(!nameEl||!descEl||!linkEl||!nodes.length)return;
+  function selectNode(n){
+    nodes.forEach(el=>el.classList.toggle('is-active',el===n));
+    nameEl.textContent=n.dataset.name;
+    descEl.textContent=n.dataset.desc;
+    linkEl.href=n.dataset.href;
+    linkEl.classList.add('is-visible');
+  }
+  nodes.forEach(n=>{
+    n.addEventListener('click',()=>selectNode(n));
+    n.addEventListener('mouseenter',()=>selectNode(n));
+    n.addEventListener('focus',()=>selectNode(n));
   });
 })();
 </script>
