@@ -224,12 +224,35 @@
 .revu-incl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
 .revu-incl{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E2E8F0;border-left:3px solid #7C3AED;border-radius:12px;padding:15px 18px;box-shadow:0 1px 4px rgba(15,23,42,.03);}
 @media(max-width:960px){
-  .revu-hero__grid{grid-template-columns:1fr;gap:32px;}
+  .revu-hero__grid{grid-template-columns:1fr;gap:24px;}
 }
 @media(max-width:900px){
-  .revu-hero{padding:calc(var(--nav-h) + 28px) 0 40px;}
-  .revu-band{padding:48px 0;}
-  .revu-incl-grid{grid-template-columns:1fr;}
+  .revu-hero{padding:calc(var(--nav-h) + 22px) 0 32px;}
+  .revu-hero__back{margin-bottom:14px;}
+  .revu-hero__brand{margin-bottom:12px;}
+  .revu-hero .lead{font-size:.93rem;line-height:1.62;margin-bottom:20px;}
+  .revu-band{padding:38px 0;}
+  .revu-h2{font-size:1.35rem;}
+  .revu-sub{font-size:.88rem;margin-bottom:20px;}
+  .revu-incl-grid{grid-template-columns:1fr;gap:10px;}
+}
+@media(max-width:640px){
+  .revu-hero__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;}
+  .revu-btn-p,.revu-btn-s{width:100%;justify-content:center;padding:12px 14px;font-size:.84rem;}
+  .revu-vidbox{padding:10px;border-radius:16px;}
+  .revu-vidbox__tab{padding:7px 6px;font-size:.7rem;line-height:1.25;}
+  .revu-vidbox__stage{height:330px;padding:8px;border-radius:12px;}
+  .revu-vidbox__cap{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 4px 2px;font-size:.74rem;}
+  .revu-logo-strip{padding:18px 0 22px;}
+  .static-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px;}
+  .static-logos .logoloop__item{width:100%;height:50px;padding:6px 8px;border-radius:10px;}
+  .static-logos .logoloop__item--dark,.static-logos .logoloop__item--brand,.static-logos .logoloop__item--blue,.static-logos .logoloop__item--cream{padding:3px 6px;}
+  .static-logos .logoloop__item--sage{padding:2px 4px;}
+  .revu-steps{gap:10px;}
+  .revu-step{padding:16px;}
+  .revu-incl{padding:12px 14px;}
+  .revu-cta{padding:32px 20px;border-radius:16px;}
+  .revu-cta h3{font-size:1.35rem!important;}
 }
 .revu-play{
   position:relative;display:block;width:100%;padding:0;border:none;background:#0f0f14;

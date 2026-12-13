@@ -142,17 +142,28 @@ img{max-width:100%;}
 .orbit-cap{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--pale);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--body);}
 .orbit-cap strong{font-family:var(--fd);color:var(--ink);font-weight:700;}
 @media(prefers-reduced-motion:reduce){.orbit-spin,.orbit-node-in{animation:none!important;}}
+@media(max-width:640px){
+  .static-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px;}
+  .static-logos .logoloop__item{width:100%;height:50px;padding:6px 8px;border-radius:10px;}
+  .static-logos .logoloop__item--dark,.static-logos .logoloop__item--brand,.static-logos .logoloop__item--blue,.static-logos .logoloop__item--cream{padding:3px 6px;}
+  .static-logos .logoloop__item--sage{padding:2px 4px;}
+  .home-logo-strip{padding:18px 0 22px;}
+}
 @media(max-width:480px){
-  .orbit-stage{--r-in:82px;--r-out:136px;}
-  .orbit-core{width:80px;height:80px;border-radius:20px;}
-  .orbit-node-in{width:44px;height:44px;border-radius:12px;padding:6px;}
+  .orbit-card{padding:14px 14px 12px;border-radius:18px;}
+  .orbit-stage{max-width:296px;--r-in:74px;--r-out:126px;}
+  .orbit-core{width:76px;height:76px;border-radius:18px;}
+  .orbit-core strong{font-size:.68rem;}
+  .orbit-core span{font-size:.52rem;}
+  .orbit-node-in{width:42px;height:42px;border-radius:11px;padding:6px;}
+  .orbit-cap{flex-direction:column;text-align:center;gap:2px;padding:8px 12px;font-size:.74rem;}
 }
 @media(max-width:960px){
-  .hero{padding:calc(var(--nav-h) + 48px) 0 56px;}
-  .hero__inner{grid-template-columns:1fr;gap:32px;}
+  .hero{padding:calc(var(--nav-h) + 28px) 0 36px;}
+  .hero__inner{grid-template-columns:1fr;gap:24px;}
   .hero__content{text-align:center;}
-  .hero__h1{font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-1.2px;text-align:center;}
-  .hero__p{text-align:center;max-width:520px;margin-left:auto;margin-right:auto;}
+  .hero__h1{font-size:clamp(1.9rem,7.8vw,2.6rem);letter-spacing:-1px;text-align:center;margin-bottom:14px;}
+  .hero__p{font-size:.94rem;line-height:1.62;text-align:center;max-width:460px;margin:0 auto 22px;}
   .hero__actions{justify-content:center;}
 }
 
@@ -160,9 +171,10 @@ img{max-width:100%;}
 .section{padding:88px 0;}
 .section--grey{background:var(--pale);}
 @media(max-width:768px){
-  .section{padding:56px 0;}
+  .section{padding:44px 0;}
   .wrap{padding:0 16px;}
-  .prod-card{padding:24px;}
+  .prod-card{padding:20px;}
+  .prod-grid{gap:14px;}
   .hero__slot{--slot-item:96px;}
   .hero__slot-item img{width:52px;height:52px;}
   .hero__slot-name{font-size:1rem;}
@@ -171,8 +183,8 @@ img{max-width:100%;}
 }
 @media(max-width:480px){
   .why-card{padding:18px;}
-  .btn-primary,.btn-outline{width:100%;justify-content:center;}
-  .hero__actions{width:100%;}
+  .hero__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;}
+  .btn-primary,.btn-outline{width:100%;justify-content:center;padding:12px 14px;font-size:.84rem;}
 }
 .sec-eyebrow{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet);margin-bottom:12px;}
 .sec-h2{font-family:var(--fd);font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:800;color:var(--ink);letter-spacing:-1px;line-height:1.12;margin-bottom:14px;}
@@ -388,7 +400,7 @@ img{max-width:100%;}
           </div>
           <div class="orbit-cap">
             <strong id="orbitName">One Ecosystem</strong>
-            <span id="orbitDesc">Hover any product to inspect · Click to explore</span>
+            <span id="orbitDesc">Select any product to explore</span>
           </div>
         </div>
       </div>
@@ -612,7 +624,7 @@ document.querySelectorAll('.nav__mob a').forEach(a=>a.addEventListener('click',(
 // Fade on scroll
 const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
-},{threshold:.08});
+},{threshold:.01,rootMargin:'0px 0px 80px 0px'});
 document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
 </script>
 <script>
