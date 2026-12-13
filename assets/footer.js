@@ -85,13 +85,14 @@
     "</div></div>" +
     '<div><h2 class="sf__heading">Products</h2>' +
     '<nav class="sf__nav" aria-label="Products">' +
+    '<a href="nexusrevu.html" class="sf__link">NexusRevu</a>' +
+    '<a href="websites.html" class="sf__link">Custom Website</a>' +
+    '<a href="nexusseo.html" class="sf__link">NexusSEO+</a>' +
+    '<a href="nexusbusiness.html" class="sf__link">NexusBusiness Suite</a>' +
     '<a href="nexuspos.html" class="sf__link">NexusPOS</a>' +
     '<a href="nexusai.html" class="sf__link">NexusAI</a>' +
     '<a href="nexusbilling.html" class="sf__link">NexusBilling</a>' +
     '<a href="nexusapartments.html" class="sf__link">NexusApartments</a>' +
-    '<a href="nexusrevu.html" class="sf__link">NexusRevu</a>' +
-    '<a href="nexusbusiness.html" class="sf__link">NexusBusiness Suite</a>' +
-    '<a href="nexusseo.html" class="sf__link">NexusSEO+</a>' +
     /* '<a href="nexusplay.html" class="sf__link">NexusPlay</a>' + */
     "</nav></div>" +
     '<div><h2 class="sf__heading">Company</h2>' +
