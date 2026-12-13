@@ -128,13 +128,13 @@ img{max-width:100%;}
 .orbit-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#4C1D95 0%,#5B21B6 55%,#7C3AED 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 36px rgba(91,33,182,.35);z-index:4;padding:8px;}
 .orbit-core strong{font-family:var(--fd);font-size:.76rem;font-weight:800;letter-spacing:-.2px;line-height:1.15;}
 .orbit-core span{font-size:.58rem;opacity:.82;font-weight:600;margin-top:3px;letter-spacing:.3px;text-transform:uppercase;}
-.orbit-spin{position:absolute;inset:0;animation:orbitCW 28s linear infinite;}
+.orbit-spin{position:absolute;inset:0;animation:orbitCW 28s linear infinite;pointer-events:none;}
 .orbit-spin--outer{animation:orbitCCW 40s linear infinite;}
 .orbit-card:hover .orbit-spin,.orbit-card:hover .orbit-node-in{animation-play-state:paused;}
 @keyframes orbitCW{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 @keyframes orbitCCW{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
-.orbit-arm{position:absolute;top:50%;left:50%;width:0;height:0;}
-.orbit-node{position:absolute;top:0;left:0;transform:translate(-50%,-50%);background:none;border:none;padding:0;cursor:pointer;z-index:5;}
+.orbit-arm{position:absolute;top:50%;left:50%;width:0;height:0;pointer-events:none;}
+.orbit-node{position:absolute;top:0;left:0;transform:translate(-50%,-50%);background:none;border:none;padding:0;cursor:pointer;z-index:5;pointer-events:auto;}
 .orbit-node-in{width:52px;height:52px;border-radius:15px;background:#fff;border:1.5px solid var(--border);box-shadow:0 8px 20px rgba(15,23,42,.1);display:flex;align-items:center;justify-content:center;padding:8px;transition:transform .2s,border-color .2s,box-shadow .2s;animation:orbitCCW 28s linear infinite;}
 .orbit-spin--outer .orbit-node-in{animation:orbitCW 40s linear infinite;}
 .orbit-node:hover .orbit-node-in,.orbit-node.is-active .orbit-node-in{transform:scale(1.16);border-color:var(--violet);box-shadow:0 12px 28px rgba(91,33,182,.26);}
