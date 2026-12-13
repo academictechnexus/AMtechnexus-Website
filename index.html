@@ -222,6 +222,30 @@ img{max-width:100%;}
   .prod-featured{flex-direction:column;padding:24px;}
 }
 
+/* ── CUSTOM WEBSITES SHOWCASE ── */
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.work-card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.05);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.work-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.1);border-color:#CBD5E1;}
+.work-card__img{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0F172A;border-bottom:1px solid var(--border);}
+.work-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+.work-card:hover .work-card__img img{transform:scale(1.03);}
+.work-card__body{padding:22px 24px;display:flex;flex-direction:column;flex:1;}
+.work-card__tag{font-size:.68rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--violet);margin-bottom:6px;}
+.work-card__name{font-family:var(--fd);font-size:1.15rem;font-weight:800;color:var(--ink);margin-bottom:8px;}
+.work-card__desc{font-size:.86rem;color:var(--muted);line-height:1.65;margin-bottom:16px;flex:1;}
+.work-card__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);}
+.work-card__chips{display:flex;gap:6px;flex-wrap:wrap;}
+.work-card__link{display:inline-flex;align-items:center;gap:5px;font-family:var(--fd);font-size:.82rem;font-weight:700;color:var(--violet);text-decoration:none;}
+.work-card__link:hover{color:#4C1D95;}
+.work-cta{margin-top:28px;padding:22px 26px;border-radius:16px;background:var(--pale);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.work-cta p{margin:0;font-size:.9rem;color:var(--body);}
+.work-cta strong{color:var(--ink);}
+@media(max-width:768px){
+  .work-grid{grid-template-columns:1fr;gap:16px;}
+  .work-card__body{padding:18px;}
+  .work-cta{padding:18px;flex-direction:column;align-items:flex-start;}
+}
+
 /* ── WHY US ── */
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .why-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 2px 8px rgba(15,23,42,.03);}
@@ -514,8 +538,53 @@ img{max-width:100%;}
   </div>
 </section>
 
+<!-- ══ CUSTOM WEBSITES ══ -->
+<section class="section" id="custom-websites">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="sec-eyebrow">Custom Web Development</div>
+      <h2 class="sec-h2">Websites we build—with direct booking built in.</h2>
+      <p class="sec-lead">Alongside our software products, we design and build fast, conversion-focused business websites with integrated direct booking so you keep more revenue without OTA commissions.</p>
+    </div>
+    <div class="work-grid">
+      <article class="work-card">
+        <a href="https://mapleviewresorts.com/" target="_blank" rel="noopener noreferrer" class="work-card__img" aria-label="Visit Maple View Resort website">
+          <img src="assets/work-mapleview.webp" alt="Maple View Resort Ooty website with direct room booking" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="work-card__body">
+          <div class="work-card__tag">Hospitality · Ooty, Nilgiris</div>
+          <div class="work-card__name">Maple View Resort</div>
+          <p class="work-card__desc">Custom resort website with live arrival/departure search and integrated direct room booking right on the site.</p>
+          <div class="work-card__foot">
+            <div class="work-card__chips"><span class="prod-chip">Custom Design</span><span class="prod-chip">Direct Booking</span></div>
+            <a href="https://mapleviewresorts.com/" target="_blank" rel="noopener noreferrer" class="work-card__link">Visit site ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="work-card">
+        <a href="https://goldencreeper.in/" target="_blank" rel="noopener noreferrer" class="work-card__img" aria-label="Visit Golden Creeper website">
+          <img src="assets/work-goldencreeper.webp" alt="Golden Creeper Kodaikanal luxury villa website with direct booking" width="960" height="600" loading="lazy" decoding="async">
+        </a>
+        <div class="work-card__body">
+          <div class="work-card__tag">Hospitality · Kodaikanal</div>
+          <div class="work-card__name">Golden Creeper</div>
+          <p class="work-card__desc">Bespoke private luxury villa website featuring live availability checks and a seamless commission-free booking flow.</p>
+          <div class="work-card__foot">
+            <div class="work-card__chips"><span class="prod-chip">Custom Design</span><span class="prod-chip">Direct Booking</span></div>
+            <a href="https://goldencreeper.in/" target="_blank" rel="noopener noreferrer" class="work-card__link">Visit site ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="work-cta">
+      <p><strong>Need a custom website for your hotel, resort, or business?</strong> We handle design, direct booking integration, and launch.</p>
+      <a href="contact.html?product=custom-website" class="btn-primary">Discuss your website →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ══ WHY US ══ -->
-<section class="section">
+<section class="section section--grey">
   <div class="wrap">
     <div class="sec-head center fade-up">
       <div class="sec-eyebrow">Why AM Technexus Labs</div>
@@ -557,7 +626,7 @@ img{max-width:100%;}
 </section>
 
 <!-- ══ TESTIMONIALS ══ -->
-<section class="section section--grey">
+<section class="section">
   <div class="wrap">
     <div class="sec-head center fade-up">
       <div class="sec-eyebrow">What customers say</div>
