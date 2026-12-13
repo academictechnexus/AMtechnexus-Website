@@ -16,7 +16,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/logo-loop.css">
 <style>
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;margin-right:16px;}
 .footer__heading{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:14px;}
@@ -145,31 +144,57 @@
   }
 }
 .revu-cta{
-  border:1px solid #FDE68A;
-  border-radius:16px;
-  padding:36px;
+  border-radius:20px;
+  padding:48px 32px;
   text-align:center;
-  margin-bottom:64px;
-  background:#FEF3C7;
+  background:linear-gradient(135deg,#3B0764 0%,#5B21B6 55%,#7C3AED 100%);
+  box-shadow:0 20px 50px rgba(91,33,182,.22);
+  color:#fff;
 }
 .revu-cta > *{position:relative;}
 .revu-hero{
-  background:linear-gradient(160deg,#F3E8FF 0%,#FFFBEB 50%,#F9FAFB 100%);
-  padding:calc(var(--nav-h) + 64px) 0 52px;
+  background:radial-gradient(ellipse 75% 55% at 15% 0%,rgba(147,51,234,.11),transparent 65%),radial-gradient(ellipse 60% 50% at 88% 15%,rgba(91,33,182,.07),transparent 60%),linear-gradient(180deg,#FAF5FF 0%,#FFFFFF 100%);
+  padding:calc(var(--nav-h) + 52px) 0 64px;
 }
+.revu-hero__grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;}
 .revu-hero__back{
-  display:inline-flex;align-items:center;gap:5px;color:#9333EA;
-  font-weight:600;font-size:.85rem;text-decoration:none;margin-bottom:22px;
+  display:inline-flex;align-items:center;gap:5px;color:#7C3AED;
+  font-weight:600;font-size:.84rem;text-decoration:none;margin-bottom:20px;
 }
-.revu-hero__icon{width:56px;height:56px;margin-bottom:18px;}
+.revu-hero__back:hover{color:#5B21B6;}
+.revu-hero__brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.revu-hero__icon{width:48px;height:48px;flex-shrink:0;}
 .revu-hero .h1{margin-bottom:14px;}
-.revu-hero .lead{max-width:560px;margin-bottom:28px;}
+.revu-hero .lead{max-width:540px;margin-bottom:28px;}
 .revu-hero__actions{display:flex;gap:12px;flex-wrap:wrap;}
+.revu-btn-p{display:inline-flex;align-items:center;gap:7px;padding:13px 26px;background:#7C3AED;color:#fff;border-radius:10px;font-family:var(--font-d);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(124,58,237,.28);transition:background-color .2s,transform .2s,box-shadow .2s;}
+.revu-btn-p:hover{background:#5B21B6;transform:translateY(-1px);box-shadow:0 10px 26px rgba(91,33,182,.35);}
+.revu-btn-s{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;background:#fff;color:#0F172A;border:1.5px solid #E2E8F0;border-radius:10px;font-family:var(--font-d);font-weight:600;font-size:.9rem;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s;}
+.revu-btn-s:hover{border-color:#7C3AED;color:#5B21B6;background:#FAF5FF;}
+/* Interactive phone demo in hero */
+.revu-demo{background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:18px;box-shadow:0 22px 54px rgba(15,23,42,.09),0 2px 8px rgba(15,23,42,.03);}
+.revu-demo__tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:11px;padding:4px;margin-bottom:14px;}
+.revu-demo__tab{border:none;background:transparent;padding:8px 10px;border-radius:8px;font-family:var(--font-d);font-size:.76rem;font-weight:700;color:#64748B;cursor:pointer;transition:all .18s;}
+.revu-demo__tab.is-pos{background:#7C3AED;color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.25);}
+.revu-demo__tab.is-neg{background:#0F172A;color:#fff;box-shadow:0 3px 10px rgba(15,23,42,.18);}
+.revu-demo__chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.revu-demo__chip{font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:100px;background:#F3E8FF;color:#6B21A8;border:1px solid #E9D5FF;}
+.revu-demo__chip--neg{background:#FFF1F2;color:#BE123C;border-color:#FECDD3;}
+.revu-demo__box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:14px;margin-bottom:12px;}
+.revu-demo__stars{color:#F59E0B;font-size:.95rem;letter-spacing:2px;margin-bottom:6px;}
+.revu-demo__draft{font-size:.82rem;color:#1E293B;line-height:1.58;margin:0;}
+.revu-demo__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.revu-demo__regen{display:inline-flex;align-items:center;gap:5px;border:1px solid #DDD6FE;background:#FAF5FF;color:#6D28D9;border-radius:8px;padding:6px 11px;font-size:.74rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background-color .15s;}
+.revu-demo__regen:hover{background:#EDE9FE;}
+.revu-demo__badge{font-size:.72rem;font-weight:700;padding:6px 12px;border-radius:8px;}
+.revu-demo__badge--google{background:#7C3AED;color:#fff;}
+.revu-demo__badge--wa{background:#059669;color:#fff;}
+/* Static logo strip */
 .revu-logo-strip{
   background:#fff;
-  border-top:1px solid #E5E7EB;
-  border-bottom:1px solid #E5E7EB;
-  padding:18px 0 22px;
+  border-top:1px solid #E2E8F0;
+  border-bottom:1px solid #E2E8F0;
+  padding:24px 0 28px;
 }
 .revu-logo-strip__label{
   text-align:center;
@@ -177,25 +202,40 @@
   font-weight:700;
   letter-spacing:1.2px;
   text-transform:uppercase;
-  color:#9CA3AF;
-  margin:0 0 10px;
+  color:#64748B;
+  margin:0 0 16px;
 }
-.revu-logo-strip__host{
-  height:88px;
-  position:relative;
-  overflow:hidden;
+.static-logos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;max-width:1140px;margin:0 auto;padding:0 24px;}
+.static-logos .logoloop__item{margin:0;flex:0 0 auto;width:128px;height:58px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box;}
+.static-logos .logoloop__item--dark{background:#0F172A;border-color:#0F172A;}
+.static-logos .logoloop__item--sage{background:#52946B;border-color:#52946B;}
+.static-logos .logoloop__item--brand{background:#C82333;border-color:#C82333;}
+.static-logos .logoloop__item img{max-width:100%;max-height:38px;width:auto;height:auto;object-fit:contain;display:block;}
+/* Section rhythm & cards */
+.revu-band{padding:64px 0;background:#fff;}
+.revu-band--tint{background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;}
+.revu-h2{font-family:var(--font-d);font-weight:800;font-size:1.55rem;color:#0F172A;margin-bottom:8px;letter-spacing:-.6px;}
+.revu-sub{font-size:.94rem;color:#64748B;line-height:1.7;max-width:560px;margin-bottom:28px;}
+.revu-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.revu-step{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:22px 20px;box-shadow:0 2px 10px rgba(15,23,42,.03);transition:transform .2s,box-shadow .2s,border-color .2s;}
+.revu-step:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(15,23,42,.07);border-color:#DDD6FE;}
+.revu-step__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.revu-step__ico{width:38px;height:38px;border-radius:10px;background:#F3E8FF;color:#7C3AED;display:flex;align-items:center;justify-content:center;}
+.revu-step__num{font-family:var(--font-d);font-weight:800;font-size:.7rem;color:#7C3AED;background:#FAF5FF;border:1px solid #E9D5FF;padding:3px 9px;border-radius:100px;letter-spacing:.6px;text-transform:uppercase;}
+.revu-step__h{font-family:var(--font-d);font-weight:700;font-size:1rem;color:#0F172A;margin-bottom:8px;}
+.revu-step__p{font-size:.84rem;color:#64748B;line-height:1.65;margin:0;}
+.revu-videos{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.revu-vcard{background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(15,23,42,.06);transition:transform .2s,box-shadow .2s;}
+.revu-vcard:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(15,23,42,.1);}
+.revu-incl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.revu-incl{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E2E8F0;border-left:3px solid #7C3AED;border-radius:12px;padding:15px 18px;box-shadow:0 1px 4px rgba(15,23,42,.03);}
+@media(max-width:960px){
+  .revu-hero__grid{grid-template-columns:1fr;gap:32px;}
 }
 @media(max-width:900px){
-  .revu-hero{padding:calc(var(--nav-h) + 16px) 0 28px;}
-  .revu-hero__back{margin-bottom:12px;}
-  .revu-hero__icon{width:48px;height:48px;margin-bottom:12px;}
-  .revu-hero .eyebrow{margin-bottom:8px;}
-  .revu-hero .h1{margin-bottom:10px;}
-  .revu-hero .lead{margin-bottom:18px;}
-  .revu-logo-strip{padding:12px 0 14px;}
-  .revu-logo-strip__label{margin-bottom:8px;}
-  .revu-logo-strip__host{height:76px;}
-  .revu-body{padding:24px 0 64px;}
+  .revu-hero{padding:calc(var(--nav-h) + 28px) 0 40px;}
+  .revu-band{padding:48px 0;}
+  .revu-incl-grid{grid-template-columns:1fr;}
 }
 .revu-play{
   position:relative;display:block;width:100%;padding:0;border:none;background:#0f0f14;
@@ -233,12 +273,13 @@
 }
 .revu-modal__frame video{display:block;width:100%;height:100%;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-.faq-item{border:1px solid #E5E7EB;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff;}
-.faq-q{padding:16px 20px;font-weight:600;font-size:.92rem;color:#111827;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.faq-a{display:none;padding:0 20px 16px;font-size:.88rem;color:#374151;line-height:1.75;}
+.faq-item{border:1px solid #E2E8F0;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.03);}
+.faq-q{width:100%;text-align:left;background:transparent;border:none;font-family:inherit;padding:16px 20px;font-weight:600;font-size:.92rem;color:#0F172A;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.faq-q:hover{background:#FAF5FF;}
+.faq-a{display:none;padding:0 20px 16px;font-size:.88rem;color:#475569;line-height:1.75;}
 .faq-item.open .faq-a{display:block;}
 .faq-item.open .faq-chev{transform:rotate(180deg);}
-.faq-chev{font-size:.75rem;color:#6B7280;transition:transform .25s;}
+.faq-chev{font-size:.75rem;color:#64748B;transition:transform .25s;flex-shrink:0;}
 </style>
 <script type="application/ld+json">
 {
@@ -349,108 +390,110 @@
 <section class="revu-hero">
   <div class="wrap">
     <a href="index.html" class="revu-hero__back">← Back to Home</a>
-    <div class="product-icon revu-hero__icon"><img src="assets/nexusrevu-icon.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024"></div>
-    <span class="eyebrow" style="color:#9333EA;">NEXUSREVU</span>
-    <h1 class="h1">From QR to Google review in under a minute</h1>
-    <p class="lead">Customers scan your QR, answer 3 of your questions, and get a review that feels human, different every time, ready to paste on Google. If the feedback is negative, WhatsApp to your business comes first so you can fix it privately.</p>
-    <div class="revu-hero__actions">
-      <a href="contact.html?product=nexusrevu" style="padding:13px 30px;background:#9333EA;color:white;border-radius:9px;font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 4px 18px rgba(147,51,234,.35);">Get in touch</a>
-      <a href="contact.html?product=nexusrevu" style="padding:12px 28px;background:white;color:#111827;border:1.5px solid #E5E7EB;border-radius:9px;font-weight:600;font-size:.92rem;text-decoration:none;">Book a Demo</a>
+    <div class="revu-hero__grid">
+      <div>
+        <div class="revu-hero__brand">
+          <div class="product-icon revu-hero__icon"><img src="assets/nexusrevu-icon.webp" alt="" decoding="async" width="1024" height="1024"></div>
+          <span class="eyebrow" style="color:#7C3AED;margin:0;">NEXUSREVU</span>
+        </div>
+        <h1 class="h1">From QR to Google review in under a minute</h1>
+        <p class="lead">Customers scan your QR, answer 3 quick questions, and get a review that feels human—different every time—ready to post on Google. If feedback is negative, WhatsApp to your business comes first so you can fix it privately.</p>
+        <div class="revu-hero__actions">
+          <a href="contact.html?product=nexusrevu" class="revu-btn-p">Book a Free Demo →</a>
+          <a href="#see-it-in-action" class="revu-btn-s">Watch 30s Demo</a>
+        </div>
+      </div>
+      <div class="revu-demo" aria-label="Interactive NexusRevu preview">
+        <div class="revu-demo__tabs" role="tablist" aria-label="Preview positive or negative review path">
+          <button type="button" class="revu-demo__tab is-pos" id="revuTabPos" role="tab" aria-selected="true">Happy Visit (5★)</button>
+          <button type="button" class="revu-demo__tab" id="revuTabNeg" role="tab" aria-selected="false">Unhappy Visit (Private)</button>
+        </div>
+        <div class="revu-demo__chips" id="revuDemoChips">
+          <span class="revu-demo__chip">✓ Quick service</span>
+          <span class="revu-demo__chip">✓ Friendly staff</span>
+          <span class="revu-demo__chip">✓ Fair pricing</span>
+        </div>
+        <div class="revu-demo__box">
+          <div class="revu-demo__stars" id="revuDemoStars">★★★★★</div>
+          <p class="revu-demo__draft" id="revuDemoDraft">"Stopped by today and was impressed by how quick the team was. Staff were super polite and pricing was completely transparent—will definitely come back!"</p>
+        </div>
+        <div class="revu-demo__foot">
+          <button type="button" class="revu-demo__regen" id="revuRegenBtn">↻ Generate another wording</button>
+          <span class="revu-demo__badge revu-demo__badge--google" id="revuDemoBadge">Opens Google to Post</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="revu-logo-strip">
   <p class="revu-logo-strip__label">Valued customers</p>
-  <div class="revu-logo-strip__host">
-    <div
-      class="logoloop logoloop--horizontal logoloop--fade logoloop--scale-hover"
-      data-logo-loop
-      data-speed="100"
-      data-direction="left"
-      data-hover-speed="0"
-        style="--logoloop-logoHeight:48px;--logoloop-fadeColor:#ffffff;"
-      role="region"
-      aria-label="Valued customers"
-    >
-      <div class="logoloop__track">
-        <ul class="logoloop__list" data-logo-seq role="list">
-          <li class="logoloop__item" role="listitem">
-            <img src="assets/customer-abhi-restaurant.webp" alt="Abhi Restaurant" width="140" height="80" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item" role="listitem">
-            <img src="assets/customer-baskin-robbins.webp" alt="Baskin-Robbins" width="140" height="80" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px">
-            <img src="assets/customer-suzuki.webp" alt="Suzuki" width="152" height="40" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--dark" role="listitem">
-            <img src="assets/customer-naturolls.webp?v=2" alt="Naturolls Live Ice Creams Cafe" width="160" height="48" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--sage" role="listitem">
-            <img src="assets/customer-golden-creeper.webp?v=2" alt="Golden Creeper" width="72" height="100" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--brand" role="listitem">
-            <img src="assets/customer-mimibooo.webp?v=2" alt="mimibooo" width="120" height="70" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--white" role="listitem">
-            <img src="assets/customer-bridgestone-select.webp" alt="Bridgestone Select" width="133" height="60" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--cream" role="listitem">
-            <img src="assets/customer-mapple-view.webp" alt="Mapple View Resort, Ooty" width="150" height="30" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--white" role="listitem">
-            <img src="assets/customer-michelin.webp" alt="Michelin" width="120" height="65" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px">
-            <img src="assets/customer-ss-trade.webp" alt="SS Trade" width="150" height="64" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--blue" role="listitem">
-            <img src="assets/customer-goodyear.webp" alt="Goodyear" width="152" height="43" loading="lazy" decoding="async" draggable="false">
-          </li>
-          <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px">
-            <img src="assets/customer-aravind-tyres.webp" alt="Aravind Tyres" width="152" height="55" loading="lazy" decoding="async" draggable="false">
-          </li>
-        </ul>
+  <ul class="static-logos" role="list" aria-label="Valued customers">
+    <li class="logoloop__item" role="listitem"><img src="assets/customer-abhi-restaurant.webp" alt="Abhi Restaurant" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item" role="listitem"><img src="assets/customer-baskin-robbins.webp" alt="Baskin-Robbins" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-suzuki.webp" alt="Suzuki" width="152" height="40" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--dark" role="listitem"><img src="assets/customer-naturolls.webp?v=2" alt="Naturolls Live Ice Creams Cafe" width="160" height="48" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--sage" role="listitem"><img src="assets/customer-golden-creeper.webp?v=2" alt="Golden Creeper" width="72" height="100" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--brand" role="listitem"><img src="assets/customer-mimibooo.webp?v=2" alt="mimibooo" width="120" height="70" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-bridgestone-select.webp" alt="Bridgestone Select" width="133" height="60" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--cream" role="listitem"><img src="assets/customer-mapple-view.webp" alt="Mapple View Resort, Ooty" width="150" height="30" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-michelin.webp" alt="Michelin" width="120" height="65" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-ss-trade.webp" alt="SS Trade" width="150" height="64" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--blue" role="listitem"><img src="assets/customer-goodyear.webp" alt="Goodyear" width="152" height="43" loading="lazy" decoding="async" draggable="false"></li>
+    <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-aravind-tyres.webp" alt="Aravind Tyres" width="152" height="55" loading="lazy" decoding="async" draggable="false"></li>
+  </ul>
+</section>
+
+<section class="revu-band revu-band--tint">
+  <div class="wrap">
+    <h2 class="revu-h2">How it works</h2>
+    <p class="revu-sub">Built for the counter. No app download. No complicated flow.</p>
+    <div class="revu-steps">
+      <div class="revu-step">
+        <div class="revu-step__top">
+          <span class="revu-step__ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg></span>
+          <span class="revu-step__num">Step 1</span>
+        </div>
+        <div class="revu-step__h">Scan the QR</div>
+        <p class="revu-step__p">Customer scans the QR at your counter or table. Opens instantly on their phone.</p>
+      </div>
+      <div class="revu-step">
+        <div class="revu-step__top">
+          <span class="revu-step__ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span class="revu-step__num">Step 2</span>
+        </div>
+        <div class="revu-step__h">Answer 3 questions</div>
+        <p class="revu-step__p">You set up to 10 questions. Each visit, they get a different set of 3, so no two reviews sound the same.</p>
+      </div>
+      <div class="revu-step">
+        <div class="revu-step__top">
+          <span class="revu-step__ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+          <span class="revu-step__num">Step 3</span>
+        </div>
+        <div class="revu-step__h">A human-sounding review</div>
+        <p class="revu-step__p">From their answers, NexusRevu drafts a natural review, not a copy-paste template. They tap Post, Google opens, they paste and publish.</p>
+      </div>
+      <div class="revu-step">
+        <div class="revu-step__top">
+          <span class="revu-step__ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="revu-step__num">Step 4</span>
+        </div>
+        <div class="revu-step__h">Negative? WhatsApp first</div>
+        <p class="revu-step__p">If the draft is negative, WhatsApp to your business is the main option so you can resolve it. They can still post online if they want.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="revu-body">
+<section class="revu-band" id="see-it-in-action">
   <div class="wrap">
-    <h2 style="font-family:var(--font-d);font-weight:800;font-size:1.5rem;color:#111827;margin-bottom:8px;letter-spacing:-.6px;">How it works</h2>
-    <p style="font-size:.92rem;color:#6B7280;line-height:1.7;max-width:560px;margin-bottom:28px;">Built for the counter. No app download. No complicated flow.</p>
-    <div class="revu-steps" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:56px;">
-      <div style="background:white;border:1px solid #E5E7EB;border-radius:14px;padding:22px 18px;">
-        <div style="font-family:var(--font-d);font-weight:800;font-size:.75rem;color:#9333EA;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Step 1</div>
-        <div style="font-family:var(--font-d);font-weight:700;font-size:1rem;color:#111827;margin-bottom:8px;">Scan the QR</div>
-        <p style="font-size:.84rem;color:#6B7280;line-height:1.65;margin:0;">Customer scans the QR at your counter or table. Opens instantly on their phone.</p>
-      </div>
-      <div style="background:white;border:1px solid #E5E7EB;border-radius:14px;padding:22px 18px;">
-        <div style="font-family:var(--font-d);font-weight:800;font-size:.75rem;color:#9333EA;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Step 2</div>
-        <div style="font-family:var(--font-d);font-weight:700;font-size:1rem;color:#111827;margin-bottom:8px;">Answer 3 questions</div>
-        <p style="font-size:.84rem;color:#6B7280;line-height:1.65;margin:0;">You set up to 10 questions. Each visit, they get a different set of 3, so no two reviews sound the same.</p>
-      </div>
-      <div style="background:white;border:1px solid #E5E7EB;border-radius:14px;padding:22px 18px;">
-        <div style="font-family:var(--font-d);font-weight:800;font-size:.75rem;color:#9333EA;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Step 3</div>
-        <div style="font-family:var(--font-d);font-weight:700;font-size:1rem;color:#111827;margin-bottom:8px;">A human-sounding review</div>
-        <p style="font-size:.84rem;color:#6B7280;line-height:1.65;margin:0;">From their answers, NexusRevu drafts a natural review, not a copy-paste template. They tap Post, Google opens, they paste and publish.</p>
-      </div>
-      <div style="background:white;border:1px solid #E5E7EB;border-radius:14px;padding:22px 18px;">
-        <div style="font-family:var(--font-d);font-weight:800;font-size:.75rem;color:#9333EA;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Step 4</div>
-        <div style="font-family:var(--font-d);font-weight:700;font-size:1rem;color:#111827;margin-bottom:8px;">Negative? WhatsApp first</div>
-        <p style="font-size:.84rem;color:#6B7280;line-height:1.65;margin:0;">If the draft is negative, WhatsApp to your business is the main option so you can resolve it. They can still post online if they want.</p>
-      </div>
-    </div>
-
-    <h2 style="font-family:var(--font-d);font-weight:800;font-size:1.5rem;color:#111827;margin-bottom:8px;letter-spacing:-.6px;">See it in action</h2>
-    <p style="font-size:.92rem;color:#6B7280;line-height:1.7;max-width:560px;margin-bottom:24px;">Watch both paths: a human-sounding Google review, and what happens when feedback turns negative.</p>
-    <div class="revu-videos" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px;">
-      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;">
-        <div style="padding:16px 18px 12px;border-bottom:1px solid #F3F4F6;">
+    <h2 class="revu-h2">See it in action</h2>
+    <p class="revu-sub">Watch both paths: a human-sounding Google review, and what happens when feedback turns negative.</p>
+    <div class="revu-videos">
+      <div class="revu-vcard">
+        <div style="padding:16px 20px 14px;border-bottom:1px solid #F1F5F9;">
           <div style="font-size:.7rem;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Positive path</div>
-          <div style="font-family:var(--font-d);font-weight:700;font-size:1rem;color:#111827;">Review generated &amp; ready to post</div>
+          <div style="font-family:var(--font-d);font-weight:700;font-size:1.02rem;color:#0F172A;">Review generated &amp; ready to post</div>
         </div>
         <button type="button" class="revu-play" data-revu-video="assets/nexusrevu-positive.mp4" data-revu-title="Positive review demo" aria-label="Play positive review demo">
           <img src="assets/nexusrevu-thumb-positive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
@@ -461,10 +504,10 @@
           </span>
         </button>
       </div>
-      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;">
-        <div style="padding:16px 18px 12px;border-bottom:1px solid #F3F4F6;">
+      <div class="revu-vcard">
+        <div style="padding:16px 20px 14px;border-bottom:1px solid #F1F5F9;">
           <div style="font-size:.7rem;font-weight:700;color:#DC2626;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Negative path</div>
-          <div style="font-family:var(--font-d);font-weight:700;font-size:1rem;color:#111827;">WhatsApp first, sort it privately</div>
+          <div style="font-family:var(--font-d);font-weight:700;font-size:1.02rem;color:#0F172A;">WhatsApp first, sort it privately</div>
         </div>
         <button type="button" class="revu-play" data-revu-video="assets/nexusrevu-negative.mp4" data-revu-title="Negative review WhatsApp demo" aria-label="Play negative review demo">
           <img src="assets/nexusrevu-thumb-negative.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
@@ -476,19 +519,28 @@
         </button>
       </div>
     </div>
+  </div>
+</section>
 
-    <h2 style="font-family:var(--font-d);font-weight:800;font-size:1.5rem;color:#111827;margin-bottom:24px;letter-spacing:-.6px;">What's included</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:48px;">
-      <div style="display:flex;align-items:center;gap:12px;background:white;border:1px solid #E5E7EB;border-left:3px solid #9333EA;border-radius:10px;padding:14px 18px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#9333EA" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#9333EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#374151;">Your own QR for the counter or table</span></div>
-      <div style="display:flex;align-items:center;gap:12px;background:white;border:1px solid #E5E7EB;border-left:3px solid #9333EA;border-radius:10px;padding:14px 18px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#9333EA" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#9333EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#374151;">Set up to 10 questions, customers get a different 3 each time</span></div>
-      <div style="display:flex;align-items:center;gap:12px;background:white;border:1px solid #E5E7EB;border-left:3px solid #9333EA;border-radius:10px;padding:14px 18px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#9333EA" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#9333EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#374151;">Reviews that feel human, never the same twice</span></div>
-      <div style="display:flex;align-items:center;gap:12px;background:white;border:1px solid #E5E7EB;border-left:3px solid #9333EA;border-radius:10px;padding:14px 18px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#9333EA" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#9333EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#374151;">Post opens Google so they can paste and publish</span></div>
-      <div style="display:flex;align-items:center;gap:12px;background:white;border:1px solid #E5E7EB;border-left:3px solid #9333EA;border-radius:10px;padding:14px 18px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#9333EA" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#9333EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#374151;">WhatsApp to your business when feedback is negative; customer can still choose to post online</span></div>
+<section class="revu-band revu-band--tint">
+  <div class="wrap">
+    <h2 class="revu-h2" style="margin-bottom:24px;">What's included</h2>
+    <div class="revu-incl-grid">
+      <div class="revu-incl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><circle cx="8" cy="8" r="8" fill="#7C3AED" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#334155;">Your own branded QR for the counter or table</span></div>
+      <div class="revu-incl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><circle cx="8" cy="8" r="8" fill="#7C3AED" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#334155;">Set up to 10 questions, customers get a different 3 each time</span></div>
+      <div class="revu-incl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><circle cx="8" cy="8" r="8" fill="#7C3AED" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#334155;">Reviews that feel human, never the same twice</span></div>
+      <div class="revu-incl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><circle cx="8" cy="8" r="8" fill="#7C3AED" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#334155;">Post opens Google directly so they can paste and publish</span></div>
+      <div class="revu-incl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><circle cx="8" cy="8" r="8" fill="#7C3AED" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#334155;">WhatsApp to your business when feedback is negative</span></div>
+      <div class="revu-incl"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><circle cx="8" cy="8" r="8" fill="#7C3AED" fill-opacity=".12"/><path d="M5 8l2 2 4-4" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:.88rem;font-weight:500;color:#334155;">Free setup, print-ready QR artwork &amp; WhatsApp support</span></div>
     </div>
+  </div>
+</section>
 
-    <h2 id="revu-guides" style="font-family:var(--font-d);font-weight:800;font-size:1.5rem;color:#111827;margin-bottom:8px;letter-spacing:-.6px;">The review growth path</h2>
-    <p style="font-size:.92rem;color:#6B7280;line-height:1.7;max-width:560px;margin-bottom:28px;">Four short guides that follow the NexusRevu system — from the ask to handling negatives.</p>
-    <nav class="revu-journey" aria-label="Google review guides">
+<section class="revu-band">
+  <div class="wrap">
+    <h2 id="revu-guides" class="revu-h2">The review growth path</h2>
+    <p class="revu-sub">Four short guides that follow the NexusRevu system — from the ask to handling negatives.</p>
+    <nav class="revu-journey" aria-label="Google review guides" style="margin-bottom:0;">
       <a class="revu-journey__step" href="how-to-ask-customers-for-google-reviews.html">
         <div class="revu-journey__track">
           <span class="revu-journey__num" aria-hidden="true">1</span>
@@ -530,34 +582,38 @@
         <span class="revu-journey__go">Read guide <span aria-hidden="true">→</span></span>
       </a>
     </nav>
+  </div>
+</section>
 
-    <h2 style="font-family:var(--font-d);font-weight:800;font-size:1.5rem;color:#111827;margin-bottom:8px;letter-spacing:-.6px;">Common questions</h2>
-    <p style="font-size:.92rem;color:#6B7280;line-height:1.7;max-width:560px;margin-bottom:20px;">Straight answers about getting more Google reviews with NexusRevu.</p>
-    <div style="max-width:720px;margin-bottom:48px;">
+<section class="revu-band revu-band--tint">
+  <div class="wrap">
+    <h2 class="revu-h2">Common questions</h2>
+    <p class="revu-sub">Straight answers about getting more Google reviews with NexusRevu.</p>
+    <div style="max-width:780px;margin-bottom:56px;">
       <div class="faq-item">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How to get more Google reviews with NexusRevu? <span class="faq-chev">▼</span></div>
+        <button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>How to get more Google reviews with NexusRevu?</span><span class="faq-chev" aria-hidden="true">▼</span></button>
         <div class="faq-a">Place your NexusRevu QR at the counter or table. Happy customers scan, answer 3 questions, get a natural review draft, and paste it on Google in under a minute.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Do customers need to download an app? <span class="faq-chev">▼</span></div>
+        <button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Do customers need to download an app?</span><span class="faq-chev" aria-hidden="true">▼</span></button>
         <div class="faq-a">No. They scan the QR and continue on their phone browser. No app download is required.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What happens if the feedback is negative? <span class="faq-chev">▼</span></div>
+        <button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>What happens if the feedback is negative?</span><span class="faq-chev" aria-hidden="true">▼</span></button>
         <div class="faq-a">WhatsApp to your business comes first so you can resolve it privately. The customer can still choose to post online if they want.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Will every review sound the same? <span class="faq-chev">▼</span></div>
+        <button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Will every review sound the same?</span><span class="faq-chev" aria-hidden="true">▼</span></button>
         <div class="faq-a">No. You set up to 10 questions. Each visit, customers get a different set of 3, so reviews stay human and varied.</div>
       </div>
     </div>
 
     <div class="revu-cta">
-      <h3 style="font-family:var(--font-d);font-weight:800;font-size:1.4rem;color:#111827;margin-bottom:10px;">Ready to try NexusRevu?</h3>
-      <p style="font-size:.9rem;color:#4B5563;margin-bottom:24px;">We set up your QR, questions, and WhatsApp path with you.</p>
+      <h3 style="font-family:var(--font-d);font-weight:800;font-size:1.65rem;color:#fff;margin-bottom:10px;letter-spacing:-.5px;">Ready to try NexusRevu?</h3>
+      <p style="font-size:.96rem;color:rgba(255,255,255,.82);margin-bottom:26px;">We set up your QR, custom questions, and WhatsApp feedback path with you.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="contact.html?product=nexusrevu" style="padding:12px 28px;background:#9333EA;color:#fff;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 4px 14px rgba(147,51,234,.28);">Get in touch</a>
-        <a href="https://wa.me/918807810394?text=Hi! I want to know more about NexusRevu." style="padding:11px 24px;background:#fff;color:#111827;border:1.5px solid #E5E7EB;border-radius:9px;font-weight:600;font-size:.9rem;text-decoration:none;" target="_blank" rel="noreferrer">WhatsApp Us</a>
+        <a href="contact.html?product=nexusrevu" style="padding:13px 28px;background:#fff;color:#5B21B6;border-radius:10px;font-family:var(--font-d);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);">Book a Free Demo →</a>
+        <a href="https://wa.me/918807810394?text=Hi! I want to know more about NexusRevu." style="padding:12px 24px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.32);border-radius:10px;font-family:var(--font-d);font-weight:600;font-size:.9rem;text-decoration:none;" target="_blank" rel="noreferrer">WhatsApp Us</a>
       </div>
     </div>
   </div>
@@ -580,7 +636,56 @@
 
 <script src="assets/footer.js"></script>
 <script src="assets/main.js"></script>
-<script src="assets/logo-loop.js"></script>
+<script>
+(function () {
+  var tabPos = document.getElementById("revuTabPos");
+  var tabNeg = document.getElementById("revuTabNeg");
+  var chips = document.getElementById("revuDemoChips");
+  var stars = document.getElementById("revuDemoStars");
+  var draft = document.getElementById("revuDemoDraft");
+  var regen = document.getElementById("revuRegenBtn");
+  var badge = document.getElementById("revuDemoBadge");
+  if (!tabPos || !tabNeg) return;
+  var posDrafts = [
+    '"Stopped by today and was impressed by how quick the team was. Staff were super polite and pricing was completely transparent—will definitely come back!"',
+    '"Really smooth experience from start to finish. No long waiting, clean setup, and the team explained everything clearly. Easily a 5-star visit."',
+    '"First time visiting and honestly loved the service. Fast turnaround, fair rates, and friendly people at the counter. Highly recommend."'
+  ];
+  var idx = 0;
+  function showPos() {
+    tabPos.className = "revu-demo__tab is-pos";
+    tabNeg.className = "revu-demo__tab";
+    tabPos.setAttribute("aria-selected", "true");
+    tabNeg.setAttribute("aria-selected", "false");
+    chips.innerHTML = '<span class="revu-demo__chip">✓ Quick service</span><span class="revu-demo__chip">✓ Friendly staff</span><span class="revu-demo__chip">✓ Fair pricing</span>';
+    stars.textContent = "★★★★★";
+    stars.style.color = "#F59E0B";
+    draft.textContent = posDrafts[idx];
+    regen.style.display = "inline-flex";
+    badge.className = "revu-demo__badge revu-demo__badge--google";
+    badge.textContent = "Opens Google to Post";
+  }
+  function showNeg() {
+    tabPos.className = "revu-demo__tab";
+    tabNeg.className = "revu-demo__tab is-neg";
+    tabPos.setAttribute("aria-selected", "false");
+    tabNeg.setAttribute("aria-selected", "true");
+    chips.innerHTML = '<span class="revu-demo__chip revu-demo__chip--neg">Long wait time</span><span class="revu-demo__chip revu-demo__chip--neg">Billing delay</span>';
+    stars.textContent = "Private feedback routed to owner";
+    stars.style.color = "#BE123C";
+    draft.textContent = '"Waited over 25 minutes at the counter today and the bill had to be corrected twice. Hoping this gets smoother next time."';
+    regen.style.display = "none";
+    badge.className = "revu-demo__badge revu-demo__badge--wa";
+    badge.textContent = "Sent to WhatsApp First";
+  }
+  tabPos.addEventListener("click", showPos);
+  tabNeg.addEventListener("click", showNeg);
+  regen.addEventListener("click", function () {
+    idx = (idx + 1) % posDrafts.length;
+    draft.textContent = posDrafts[idx];
+  });
+})();
+</script>
 <script>
 (function () {
   var modal = document.getElementById("revu-video-modal");
