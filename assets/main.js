@@ -14,7 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
     ham.addEventListener('click', () => {
       const open = mob.classList.toggle('open');
       ham.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mob.classList.contains('open')) {
+        mob.classList.remove('open');
+        ham.classList.remove('open');
+        ham.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
     });
   }
 
@@ -23,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     a.addEventListener('click', () => {
       mob?.classList.remove('open');
       ham?.classList.remove('open');
+      ham?.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     });
   });

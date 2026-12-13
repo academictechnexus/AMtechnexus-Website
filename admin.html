@@ -7,7 +7,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/android-chrome-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<title>AMTechnexus  |  Admin Panel</title>
+<title>AM Technexus Labs | Admin Panel</title>
+<meta name="description" content="AM Technexus Labs website administration panel.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -78,25 +80,75 @@ const { useState, useEffect, useCallback } = React;
 // React loaded from CDN
 
 /* ─────────────────────────────────────────────────
-   ⚠️  PASTE YOUR SUPABASE CREDENTIALS HERE
-   Get from: supabase.com → your project → Settings → API
+   Supabase project config (anon key is public;
+   writes require an authenticated Supabase Auth user
+   with Row Level Security policies enabled).
 ──────────────────────────────────────────────────── */
-const SUPABASE_URL  = "https://xmzavtksgfdcqyhqslta.supabase.co";   // ← paste your URL
-const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtemF2dGtzZ2ZkY3F5aHFzbHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5MjY1MDMsImV4cCI6MjA5ODUwMjUwM30.GSYloMHP-yFbYuW_cjVK5Z34qKiNihhRhTiNyvx2r7A";                  // ← paste your anon key
-const ADMIN_PASS    = "amtech2024";                             // ← change this password
+const SUPABASE_URL  = "https://xmzavtksgfdcqyhqslta.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtemF2dGtzZ2ZkY3F5aHFzbHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5MjY1MDMsImV4cCI6MjA5ODUwMjUwM30.GSYloMHP-yFbYuW_cjVK5Z34qKiNihhRhTiNyvx2r7A";
+const SESSION_KEY   = "amtech_admin_session";
 
-/* ─── Tiny Supabase client (no npm needed in artifact) ─── */
+function getStoredSession() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s?.access_token || (s.expires_at && Date.now() >= s.expires_at * 1000)) {
+      sessionStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+function authHeaders(extra = {}) {
+  const s = getStoredSession();
+  const token = s?.access_token || SUPABASE_ANON;
+  return { apikey: SUPABASE_ANON, Authorization: `Bearer ${token}`, ...extra };
+}
+
+/* ─── Tiny Supabase client (Auth + REST) ─── */
 const sb = {
+  async signIn(email, password) {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.access_token) {
+      throw new Error(data.error_description || data.msg || "Invalid email or password.");
+    }
+    const session = {
+      access_token: data.access_token,
+      expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+      user: data.user || { email },
+    };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    return session;
+  },
+  async signOut() {
+    const s = getStoredSession();
+    sessionStorage.removeItem(SESSION_KEY);
+    if (s?.access_token) {
+      await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${s.access_token}` },
+      }).catch(() => {});
+    }
+  },
   async get(table, opts = {}) {
     let url = `${SUPABASE_URL}/rest/v1/${table}?select=*`;
     if (opts.order) url += `&order=${opts.order}`;
-    const r = await fetch(url, { headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` } });
+    const r = await fetch(url, { headers: authHeaders() });
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   },
   async getSingle(table, key) {
     const url = `${SUPABASE_URL}/rest/v1/${table}?key=eq.${key}&select=*`;
-    const r = await fetch(url, { headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` } });
+    const r = await fetch(url, { headers: authHeaders() });
     if (!r.ok) throw new Error(await r.text());
     const rows = await r.json();
     return rows[0] || null;
@@ -105,7 +157,7 @@ const sb = {
     const url = `${SUPABASE_URL}/rest/v1/${table}`;
     const r = await fetch(url, {
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" },
+      headers: authHeaders({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }),
       body: JSON.stringify(Array.isArray(data) ? data : [data]),
     });
     if (!r.ok) throw new Error(await r.text());
@@ -116,7 +168,7 @@ const sb = {
     const url = `${SUPABASE_URL}/rest/v1/${table}?${col}=eq.${encodeURIComponent(val)}`;
     const r = await fetch(url, {
       method: "PATCH",
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json", Prefer: "return=representation" },
+      headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
       body: JSON.stringify(data),
     });
     if (!r.ok) throw new Error(await r.text());
@@ -126,7 +178,7 @@ const sb = {
     const url = `${SUPABASE_URL}/rest/v1/site_settings?key=eq.${key}`;
     const r = await fetch(url, {
       method: "PATCH",
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json", Prefer: "return=representation" },
+      headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
       body: JSON.stringify({ value, updated_at: new Date().toISOString() }),
     });
     if (!r.ok) throw new Error(await r.text());
@@ -137,7 +189,7 @@ const sb = {
     const url = `${SUPABASE_URL}/rest/v1/${table}?${col}=eq.${encodeURIComponent(val)}`;
     const r = await fetch(url, {
       method: "DELETE",
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` },
+      headers: authHeaders(),
     });
     if (!r.ok) throw new Error(await r.text());
   },
@@ -236,32 +288,48 @@ function ytId(url){ if(!url)return null; const m=url.match(/(?:youtube\.com\/wat
 
 /* ─── LOGIN ─── */
 function Login({onLogin}){
-  const [pw,setPw]=useState(""); const [err,setErr]=useState(false); const [show,setShow]=useState(false);
-  const go=()=>{ if(pw===ADMIN_PASS){onLogin();}else{setErr(true);setPw("");} };
-  const isDemo=SUPABASE_URL.includes("YOUR_PROJECT");
+  const [email,setEmail]=useState("");
+  const [pw,setPw]=useState("");
+  const [err,setErr]=useState("");
+  const [show,setShow]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const go=async(e)=>{
+    if(e) e.preventDefault();
+    if(!email.trim()||!pw){setErr("Enter both email and password.");return;}
+    setBusy(true); setErr("");
+    try{
+      await sb.signIn(email.trim(),pw);
+      onLogin();
+    }catch(ex){
+      setErr(ex.message||"Sign-in failed.");
+      setPw("");
+    }finally{
+      setBusy(false);
+    }
+  };
   return(
     <div style={{minHeight:"100vh",background:`linear-gradient(135deg,${C.lavender},#F5F3FF,#EEF2FF)`,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:Fs,padding:16}}>
-      <div style={{background:C.white,borderRadius:20,padding:"36px 32px",width:"100%",maxWidth:380,boxShadow:"0 20px 60px rgba(91,33,182,.12)"}}>
+      <form onSubmit={go} style={{background:C.white,borderRadius:20,padding:"36px 32px",width:"100%",maxWidth:380,boxShadow:"0 20px 60px rgba(91,33,182,.12)"}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:28}}>
           <OrbitIcon/>
-          <div><div style={{fontFamily:Fd,fontWeight:800,fontSize:16,color:C.ink}}>AMTechnexus <span style={{fontSize:9,background:C.lavender,color:C.violet,borderRadius:4,padding:"2px 6px",fontWeight:800}}>AI</span></div><div style={{fontSize:9,fontWeight:600,color:C.muted,letterSpacing:"1.5px",textTransform:"uppercase",marginTop:1}}>Admin Panel</div></div>
+          <div><div style={{fontFamily:Fd,fontWeight:800,fontSize:16,color:C.ink}}>AM Technexus Labs</div><div style={{fontSize:9,fontWeight:600,color:C.muted,letterSpacing:"1.5px",textTransform:"uppercase",marginTop:1}}>Admin Panel</div></div>
         </div>
-        {isDemo&&<Alert type="warn">⚠️ Supabase not connected yet. Enter password to preview the admin panel.</Alert>}
         <h2 style={{fontFamily:Fd,fontSize:21,fontWeight:800,color:C.ink,marginBottom:5,letterSpacing:"-.5px"}}>Welcome back</h2>
-        <p style={{fontSize:13,color:C.muted,marginBottom:24}}>Sign in to manage your website content.</p>
+        <p style={{fontSize:13,color:C.muted,marginBottom:24}}>Sign in with your Supabase admin account.</p>
         <div style={{marginBottom:14}}>
-          <label style={{fontSize:12,fontWeight:600,color:C.body,display:"block",marginBottom:5}}>Password</label>
+          <label htmlFor="admin-email" style={{fontSize:12,fontWeight:600,color:C.body,display:"block",marginBottom:5}}>Email</label>
+          <input id="admin-email" type="email" autoComplete="username" value={email} onChange={e=>{setEmail(e.target.value);setErr("");}} placeholder="admin@amtechnexus.com" style={{width:"100%",padding:"11px 13px",border:`1.5px solid ${err?C.rose:C.border}`,borderRadius:9,fontSize:14,fontFamily:Fs,outline:"none",color:C.ink,boxSizing:"border-box",background:err?"#FEF2F2":C.white}} onFocus={e=>{if(!err)e.target.style.borderColor=C.violet;}} onBlur={e=>{if(!err)e.target.style.borderColor=C.border;}}/>
+        </div>
+        <div style={{marginBottom:16}}>
+          <label htmlFor="admin-password" style={{fontSize:12,fontWeight:600,color:C.body,display:"block",marginBottom:5}}>Password</label>
           <div style={{position:"relative"}}>
-            <input type={show?"text":"password"} value={pw} onChange={e=>{setPw(e.target.value);setErr(false);}} onKeyDown={e=>e.key==="Enter"&&go()} placeholder="Enter admin password" style={{width:"100%",padding:"11px 44px 11px 13px",border:`1.5px solid ${err?C.rose:C.border}`,borderRadius:9,fontSize:14,fontFamily:Fs,outline:"none",color:C.ink,boxSizing:"border-box",background:err?"#FEF2F2":C.white}} onFocus={e=>{if(!err)e.target.style.borderColor=C.violet;}} onBlur={e=>{if(!err)e.target.style.borderColor=C.border;}}/>
-            <button onClick={()=>setShow(!show)} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",cursor:"pointer",fontSize:15,color:C.muted}}>{show?"🙈":"👁"}</button>
+            <input id="admin-password" type={show?"text":"password"} autoComplete="current-password" value={pw} onChange={e=>{setPw(e.target.value);setErr("");}} placeholder="Enter password" style={{width:"100%",padding:"11px 44px 11px 13px",border:`1.5px solid ${err?C.rose:C.border}`,borderRadius:9,fontSize:14,fontFamily:Fs,outline:"none",color:C.ink,boxSizing:"border-box",background:err?"#FEF2F2":C.white}} onFocus={e=>{if(!err)e.target.style.borderColor=C.violet;}} onBlur={e=>{if(!err)e.target.style.borderColor=C.border;}}/>
+            <button type="button" aria-label={show?"Hide password":"Show password"} onClick={()=>setShow(!show)} style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",cursor:"pointer",fontSize:13,color:C.muted}}>{show?"Hide":"Show"}</button>
           </div>
-          {err&&<div style={{fontSize:12,color:C.rose,marginTop:5,fontWeight:500}}>❌ Wrong password. Try again.</div>}
+          {err&&<div role="alert" style={{fontSize:12,color:C.rose,marginTop:6,fontWeight:500}}>{err}</div>}
         </div>
-        <Btn onClick={go} full size="lg">Sign In →</Btn>
-        <div style={{marginTop:16,padding:"11px 13px",background:C.pale,borderRadius:9,border:`1px solid ${C.border}`,fontSize:12,color:C.muted,lineHeight:1.6}}>
-          🔒 Password: <code style={{background:C.lavender,color:C.violet,padding:"1px 6px",borderRadius:4}}>{ADMIN_PASS}</code>, change <code>ADMIN_PASS</code> before going live.
-        </div>
-      </div>
+        <Btn onClick={go} full size="lg" disabled={busy}>{busy?"Signing in...":"Sign In →"}</Btn>
+      </form>
     </div>
   );
 }
@@ -642,13 +710,14 @@ function MobileHeader({section,onLogout}){
 /* ─── APP ─── */
 function App() {
   const w=useW(); const mob=w<900;
-  const [loggedIn,setLoggedIn]=useState(false);
+  const [loggedIn,setLoggedIn]=useState(()=>Boolean(getStoredSession()));
   const [section,setSection]=useState("overview");
   const [toast,setToast]=useState(null);
   const [overviewStats,setOverviewStats]=useState([]);
 
   const onToast=useCallback((msg,type="success")=>setToast({msg,type}),[]);
   const go=useCallback((s)=>{ setSection(s); window.scrollTo?.(0,0); },[]);
+  const handleLogout=useCallback(async()=>{ await sb.signOut(); setLoggedIn(false); },[]);
 
   // Load overview stats when logged in
   useEffect(()=>{
@@ -680,7 +749,7 @@ function App() {
 
   if(!mob) return(
     <div style={{display:"flex",minHeight:"100vh",background:C.pale,fontFamily:Fs}}>
-      <Sidebar active={section} go={go} onLogout={()=>setLoggedIn(false)}/>
+      <Sidebar active={section} go={go} onLogout={handleLogout}/>
       <div style={{flex:1,overflowY:"auto",padding:"28px 32px",maxHeight:"100vh"}}>
         <div style={{maxWidth:900,margin:"0 auto"}}><Page/></div>
       </div>
@@ -690,7 +759,7 @@ function App() {
 
   return(
     <div style={{minHeight:"100vh",background:C.pale,fontFamily:Fs,paddingBottom:72}}>
-      <MobileHeader section={section} onLogout={()=>setLoggedIn(false)}/>
+      <MobileHeader section={section} onLogout={handleLogout}/>
       <div style={{padding:"16px 14px",maxWidth:600,margin:"0 auto"}}><Page/></div>
       <BottomNav active={section} go={go}/>
       {toast&&<Toast key={toast.msg} msg={toast.msg} type={toast.type} onClose={()=>setToast(null)}/>}

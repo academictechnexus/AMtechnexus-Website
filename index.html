@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/logo-loop.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
@@ -51,10 +52,10 @@ img{max-width:100%;}
 /* Dropdown */
 .nav__drop{position:relative;align-self:stretch;}
 .nav__drop-chevron{width:13px;height:13px;transition:transform .2s;}
-.nav__drop:hover .nav__drop-chevron{transform:rotate(180deg);}
+.nav__drop:hover .nav__drop-chevron,.nav__drop:focus-within .nav__drop-chevron{transform:rotate(180deg);}
 .nav__drop-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:10px 0 8px;background:transparent;border:none;box-shadow:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility .15s ease;transition-delay:.12s;z-index:200;min-width:260px;}
 .nav__drop-menu::after{content:"";position:absolute;inset:10px 0 0;background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.12);z-index:-1;}
-.nav__drop:hover .nav__drop-menu{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s;}
+.nav__drop:hover .nav__drop-menu,.nav__drop:focus-within .nav__drop-menu{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s;}
 .drop-item{display:flex;align-items:center;gap:10px;padding:9px 11px;margin:0 8px;border-radius:8px;transition:background .12s;position:relative;z-index:1;}
 .drop-item:hover{background:var(--pale);}
 .drop-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;background:transparent;}
@@ -228,10 +229,64 @@ img{max-width:100%;}
 .logo--light .logo__name .badge{background:rgba(255,255,255,.12);color:#fff;}
 .logo--light .logo__sub{color:rgba(255,255,255,.35);}
 
+/* ── LOGO STRIP & CLOSING CTA ── */
+.home-logo-strip{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0 24px;}
+.home-logo-strip__label{text-align:center;font-size:.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+.home-logo-strip__host{height:88px;position:relative;overflow:hidden;}
+@media(max-width:900px){.home-logo-strip{padding:14px 0 16px;}.home-logo-strip__host{height:76px;}}
+.home-cta{padding:80px 0;background:linear-gradient(135deg,#1E1B4B 0%,#312E81 55%,#4C1D95 100%);color:var(--white);text-align:center;}
+.home-cta__h2{font-family:var(--fd);font-size:clamp(1.75rem,3vw,2.4rem);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:14px;color:var(--white);}
+.home-cta__p{font-size:1rem;color:rgba(255,255,255,.78);max-width:520px;margin:0 auto 28px;line-height:1.7;}
+.home-cta__actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-cta-white{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:var(--fd);font-size:.92rem;font-weight:700;color:var(--violet);background:var(--white);border-radius:9px;text-decoration:none;transition:transform .2s,box-shadow .2s;}
+.btn-cta-white:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.btn-cta-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-family:var(--fd);font-size:.92rem;font-weight:600;color:var(--white);background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);border-radius:9px;text-decoration:none;transition:background .2s,border-color .2s;}
+.btn-cta-ghost:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);}
+
 /* ── UTILITIES ── */
 .fade-up{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
 .fade-up.visible{opacity:1;transform:none;}
 </style>
+<link rel="canonical" href="https://amtechnexus.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AM Technexus Labs">
+<meta property="og:title" content="AM Technexus Labs | Software for Restaurants, Workshops &amp; Societies">
+<meta property="og:description" content="Billing and management software for restaurants, automobile workshops, apartment societies, and small businesses. Based in Tamil Nadu.">
+<meta property="og:url" content="https://amtechnexus.com/">
+<meta property="og:image" content="https://amtechnexus.com/assets/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AM Technexus Labs | Software for Restaurants, Workshops &amp; Societies">
+<meta name="twitter:description" content="Billing and management software for restaurants, automobile workshops, apartment societies, and small businesses. Based in Tamil Nadu.">
+<meta name="twitter:image" content="https://amtechnexus.com/assets/android-chrome-512x512.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AM Technexus Labs",
+    "url": "https://amtechnexus.com",
+    "logo": "https://amtechnexus.com/assets/android-chrome-512x512.png",
+    "email": "support@amtechnexus.com",
+    "telephone": "+91-88078-10394",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.instagram.com/amtechnexus/",
+      "https://www.facebook.com/profile.php?id=100073104771786",
+      "https://x.com/AMtechnexus"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AM Technexus Labs",
+    "url": "https://amtechnexus.com"
+  }
+]
+</script>
 </head>
 <body>
 
@@ -240,7 +295,7 @@ img{max-width:100%;}
   <div class="nav__inner">
     <!-- Logo -->
     <a href="index.html" class="logo">
-      <img src="assets/amtechnexus-labs-logo.png" alt="AMtechnexus Labs" style="height:38px;width:auto;display:block;">
+      <img src="assets/amtechnexus-labs-logo.webp" alt="AM Technexus Labs" style="height:38px;width:auto;display:block;" decoding="async" width="1133" height="245">
     </a>
     <!-- Links -->
     <ul class="nav__links">
@@ -248,14 +303,14 @@ img{max-width:100%;}
       <li class="nav__drop">
         <a href="products.html">Products <svg class="nav__drop-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></a>
         <div class="nav__drop-menu">
-          <a href="nexuspos.html" class="drop-item"><div class="drop-icon"><img src="assets/nexuspos-icon.png" alt=""></div><div><span class="drop-title">NexusPOS</span><span class="drop-desc">Food cart &amp; kiosk billing</span></div></a>
-          <a href="nexusai.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusai-icon.png" alt=""></div><div><span class="drop-title">NexusAI</span><span class="drop-desc">Website &amp; WhatsApp chatbot</span></div></a>
-          <a href="nexusbilling.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusbilling-icon.png" alt=""></div><div><span class="drop-title">NexusBilling</span><span class="drop-desc">Automobile workshop</span></div></a>
-          <a href="nexusapartments.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusapartments-icon.png" alt=""></div><div><span class="drop-title">NexusApartments</span><span class="drop-desc">Society management</span></div></a>
-          <a href="nexusrevu.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusrevu-icon.png" alt=""></div><div><span class="drop-title">NexusRevu</span><span class="drop-desc">Human reviews, different each time</span></div></a>
-          <a href="nexusbusiness.html" class="drop-item"><div class="drop-icon"><img src="assets/nexus-business-suite-icon.png" alt=""></div><div><span class="drop-title">NexusBusiness Suite</span><span class="drop-desc">Reviews &amp; social media</span></div></a>
-          <a href="nexusseo.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusseo-icon.svg" alt=""></div><div><span class="drop-title">NexusSEO+</span><span class="drop-desc">SEO, AEO, GEO &amp; social media</span></div></a>
-          <a href="nexusplay.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusplay-icon.png" alt=""></div><div><span class="drop-title">NexusPlay</span><span class="drop-desc">Turf booking, zero commission</span></div></a>
+          <a href="nexuspos.html" class="drop-item"><div class="drop-icon"><img src="assets/nexuspos-icon.webp" alt="" loading="lazy" decoding="async" width="232" height="217"></div><div><span class="drop-title">NexusPOS</span><span class="drop-desc">Food cart &amp; kiosk billing</span></div></a>
+          <a href="nexusai.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusai-icon.webp" alt="" loading="lazy" decoding="async" width="223" height="214"></div><div><span class="drop-title">NexusAI</span><span class="drop-desc">Website &amp; WhatsApp chatbot</span></div></a>
+          <a href="nexusbilling.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusbilling-icon.webp" alt="" loading="lazy" decoding="async" width="227" height="216"></div><div><span class="drop-title">NexusBilling</span><span class="drop-desc">Automobile workshop</span></div></a>
+          <a href="nexusapartments.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusapartments-icon.webp" alt="" loading="lazy" decoding="async" width="227" height="219"></div><div><span class="drop-title">NexusApartments</span><span class="drop-desc">Society management</span></div></a>
+          <a href="nexusrevu.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusrevu-icon.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024"></div><div><span class="drop-title">NexusRevu</span><span class="drop-desc">Human reviews, different each time</span></div></a>
+          <a href="nexusbusiness.html" class="drop-item"><div class="drop-icon"><img src="assets/nexus-business-suite-icon.webp" alt="" loading="lazy" decoding="async" width="229" height="217"></div><div><span class="drop-title">NexusBusiness Suite</span><span class="drop-desc">Reviews &amp; social media</span></div></a>
+          <a href="nexusseo.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusseo-icon.svg" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusSEO+</span><span class="drop-desc">SEO, AEO, GEO &amp; social media</span></div></a>
+          <a href="nexusplay.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async" width="675" height="609"></div><div><span class="drop-title">NexusPlay</span><span class="drop-desc">Turf booking, zero commission</span></div></a>
         </div>
       </li>
       <li><a href="about.html">About</a></li>
@@ -266,7 +321,7 @@ img{max-width:100%;}
       <a href="mailto:support@amtechnexus.com" class="btn-ghost">support@amtechnexus.com</a>
       <a href="contact.html" class="btn-nav">Get Demo →</a>
     </div>
-    <button class="nav__ham" id="ham"><span></span><span></span><span></span></button>
+    <button class="nav__ham" id="ham" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -274,14 +329,14 @@ img{max-width:100%;}
 <div class="nav__mob" id="mob">
   <div class="nav__mob-inner">
     <div class="nav__mob-sec">Products</div>
-    <a href="nexuspos.html"><img src="assets/nexuspos-icon.png" alt="" class="nav__mob-icon"> NexusPOS</a>
-    <a href="nexusai.html"><img src="assets/nexusai-icon.png" alt="" class="nav__mob-icon"> NexusAI</a>
-    <a href="nexusbilling.html"><img src="assets/nexusbilling-icon.png" alt="" class="nav__mob-icon"> NexusBilling</a>
-    <a href="nexusapartments.html"><img src="assets/nexusapartments-icon.png" alt="" class="nav__mob-icon"> NexusApartments</a>
-    <a href="nexusrevu.html"><img src="assets/nexusrevu-icon.png" alt="" class="nav__mob-icon"> NexusRevu</a>
-    <a href="nexusbusiness.html"><img src="assets/nexus-business-suite-icon.png" alt="" class="nav__mob-icon"> NexusBusiness Suite</a>
-    <a href="nexusseo.html"><img src="assets/nexusseo-icon.svg" alt="" class="nav__mob-icon"> NexusSEO+</a>
-    <a href="nexusplay.html"><img src="assets/nexusplay-icon.png" alt="" class="nav__mob-icon"> NexusPlay</a>
+    <a href="nexuspos.html"><img src="assets/nexuspos-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="232" height="217"> NexusPOS</a>
+    <a href="nexusai.html"><img src="assets/nexusai-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="223" height="214"> NexusAI</a>
+    <a href="nexusbilling.html"><img src="assets/nexusbilling-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="227" height="216"> NexusBilling</a>
+    <a href="nexusapartments.html"><img src="assets/nexusapartments-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="227" height="219"> NexusApartments</a>
+    <a href="nexusrevu.html"><img src="assets/nexusrevu-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="1024" height="1024"> NexusRevu</a>
+    <a href="nexusbusiness.html"><img src="assets/nexus-business-suite-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="229" height="217"> NexusBusiness Suite</a>
+    <a href="nexusseo.html"><img src="assets/nexusseo-icon.svg" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusSEO+</a>
+    <a href="nexusplay.html"><img src="assets/nexusplay-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="675" height="609"> NexusPlay</a>
     <div class="nav__mob-sec">Company</div>
     <a href="about.html">About Us</a>
     <a href="pricing.html">Pricing</a>
@@ -313,6 +368,40 @@ img{max-width:100%;}
   </div>
 </section>
 
+<!-- ══ VALUED CUSTOMERS ══ -->
+<section class="home-logo-strip">
+  <p class="home-logo-strip__label">Trusted by growing businesses</p>
+  <div class="home-logo-strip__host">
+    <div
+      class="logoloop logoloop--horizontal logoloop--fade logoloop--scale-hover"
+      data-logo-loop
+      data-speed="100"
+      data-direction="left"
+      data-hover-speed="0"
+      style="--logoloop-logoHeight:48px;--logoloop-fadeColor:#ffffff;"
+      role="region"
+      aria-label="Trusted customers"
+    >
+      <div class="logoloop__track">
+        <ul class="logoloop__list" data-logo-seq role="list">
+          <li class="logoloop__item" role="listitem"><img src="assets/customer-abhi-restaurant.webp" alt="Abhi Restaurant" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item" role="listitem"><img src="assets/customer-baskin-robbins.webp" alt="Baskin-Robbins" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px"><img src="assets/customer-suzuki.webp" alt="Suzuki" width="152" height="40" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--dark" role="listitem"><img src="assets/customer-naturolls.webp?v=2" alt="Naturolls Live Ice Creams Cafe" width="160" height="48" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--sage" role="listitem"><img src="assets/customer-golden-creeper.webp?v=2" alt="Golden Creeper" width="72" height="100" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--brand" role="listitem"><img src="assets/customer-mimibooo.webp?v=2" alt="mimibooo" width="120" height="70" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-bridgestone-select.webp" alt="Bridgestone Select" width="133" height="60" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--cream" role="listitem"><img src="assets/customer-mapple-view.webp" alt="Mapple View Resort, Ooty" width="150" height="30" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-michelin.webp" alt="Michelin" width="120" height="65" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px"><img src="assets/customer-ss-trade.webp" alt="SS Trade" width="150" height="64" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--blue" role="listitem"><img src="assets/customer-goodyear.webp" alt="Goodyear" width="152" height="43" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem" style="padding:4px 8px"><img src="assets/customer-aravind-tyres.webp" alt="Aravind Tyres" width="152" height="55" loading="lazy" decoding="async" draggable="false"></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ PRODUCTS ══ -->
 <section class="section section--grey">
   <div class="wrap">
@@ -324,56 +413,56 @@ img{max-width:100%;}
     <!-- 2×2 grid -->
     <div class="prods-grid fade-up">
       <a href="nexuspos.html" class="prod-card" style="--prod-col:#1D4ED8;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexuspos-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexuspos-icon.webp" alt="" loading="lazy" decoding="async" width="232" height="217"></div>
         <div class="prod-tag">Food Carts &amp; Kiosks</div>
         <div class="prod-name">NexusPOS</div>
         <div class="prod-desc">GST billing, kitchen order tickets, stock across branches, offline mode, and daily sales reports, for food carts and kiosks.</div>
         <div class="prod-link" style="color:#1D4ED8;">Explore NexusPOS <span>→</span></div>
       </a>
       <a href="nexusai.html" class="prod-card" style="--prod-col:#5B21B6;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexusai-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexusai-icon.webp" alt="" loading="lazy" decoding="async" width="223" height="214"></div>
         <div class="prod-tag">Website &amp; WhatsApp Chatbot</div>
         <div class="prod-name">NexusAI</div>
         <div class="prod-desc">A chatbot for your website, Shopify store, or WhatsApp. Handles common customer questions so you don't have to answer the same ones all day.</div>
         <div class="prod-link" style="color:#5B21B6;">Explore NexusAI <span>→</span></div>
       </a>
       <a href="nexusbilling.html" class="prod-card" style="--prod-col:#DC2626;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexusbilling-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexusbilling-icon.webp" alt="" loading="lazy" decoding="async" width="227" height="216"></div>
         <div class="prod-tag">Automobile Workshops</div>
         <div class="prod-name">NexusBilling</div>
         <div class="prod-desc">Job cards, spare parts inventory, vehicle history by plate number, GST billing, and WhatsApp updates to customers when work is done.</div>
         <div class="prod-link" style="color:#DC2626;">Explore NexusBilling <span>→</span></div>
       </a>
       <a href="nexusapartments.html" class="prod-card" style="--prod-col:#059669;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexusapartments-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexusapartments-icon.webp" alt="" loading="lazy" decoding="async" width="227" height="219"></div>
         <div class="prod-tag">Society Management</div>
         <div class="prod-name">NexusApartments</div>
         <div class="prod-desc">Maintenance billing with UPI, visitor logs, complaint tracking, and a simple app for residents and committee members.</div>
         <div class="prod-link" style="color:#059669;">Explore NexusApartments <span>→</span></div>
       </a>
       <a href="nexusrevu.html" class="prod-card" style="--prod-col:#9333EA;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexusrevu-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexusrevu-icon.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024"></div>
         <div class="prod-tag">QR to Google Review</div>
         <div class="prod-name">NexusRevu</div>
         <div class="prod-desc">Human-sounding Google reviews, different every time. Negative feedback goes to WhatsApp first.</div>
         <div class="prod-link" style="color:#9333EA;">Explore NexusRevu <span>→</span></div>
       </a>
       <a href="nexusbusiness.html" class="prod-card" style="--prod-col:#7C3AED;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexus-business-suite-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexus-business-suite-icon.webp" alt="" loading="lazy" decoding="async" width="229" height="217"></div>
         <div class="prod-tag">Reviews &amp; Social Media</div>
         <div class="prod-name">NexusBusiness Suite</div>
         <div class="prod-desc">Reply to Google reviews, schedule social posts, and handle Instagram DMs, without switching between five different apps.</div>
         <div class="prod-link" style="color:#7C3AED;">Explore NexusBusiness Suite <span>→</span></div>
       </a>
       <a href="nexusseo.html" class="prod-card" style="--prod-col:#059669;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexusseo-icon.svg" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexusseo-icon.svg" alt="" loading="lazy" decoding="async"></div>
         <div class="prod-tag">SEO, AEO, GEO &amp; Social Media</div>
         <div class="prod-name">NexusSEO+</div>
         <div class="prod-desc">Search Everywhere Optimization. One programme for SEO, AI-answer readiness, generative search visibility and social media.</div>
         <div class="prod-link" style="color:#059669;">Explore NexusSEO+ <span>→</span></div>
       </a>
       <a href="nexusplay.html" class="prod-card" style="--prod-col:#DB2777;text-decoration:none;">
-        <div class="prod-icon"><img src="assets/nexusplay-icon.png" alt=""></div>
+        <div class="prod-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async" width="675" height="609"></div>
         <div class="prod-tag">Turf &amp; Sports Arena Booking</div>
         <div class="prod-name">NexusPlay</div>
         <div class="prod-desc">Players book turf slots online. Venue owners take bookings with zero commission. Reviews and ratings included.</div>
@@ -455,9 +544,22 @@ img{max-width:100%;}
   </div>
 </section>
 
+<!-- ══ CLOSING CTA ══ -->
+<section class="home-cta">
+  <div class="wrap">
+    <h2 class="home-cta__h2">Ready to simplify how your business runs?</h2>
+    <p class="home-cta__p">Book a free 30-minute walkthrough. We'll show you the right product for your workflow and handle setup for your team.</p>
+    <div class="home-cta__actions">
+      <a href="contact.html" class="btn-cta-white">Book a Free Demo →</a>
+      <a href="https://wa.me/918807810394?text=Hi!%20I'd%20like%20a%20demo%20of%20AM%20Technexus%20Labs%20products." target="_blank" rel="noreferrer" class="btn-cta-ghost">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FOOTER ══ -->
 <div id="site-footer"></div>
 <script src="assets/footer.js"></script>
+<script src="assets/logo-loop.js" defer></script>
 
 <script>
 // Nav scroll
@@ -469,10 +571,11 @@ const ham=document.getElementById('ham'),mob=document.getElementById('mob');
 ham.addEventListener('click',()=>{
   const o=mob.classList.toggle('open');
   ham.classList.toggle('open',o);
+  ham.setAttribute('aria-expanded',String(o));
   document.body.style.overflow=o?'hidden':'';
 });
 document.querySelectorAll('.nav__mob a').forEach(a=>a.addEventListener('click',()=>{
-  mob.classList.remove('open');ham.classList.remove('open');document.body.style.overflow='';
+  mob.classList.remove('open');ham.classList.remove('open');ham.setAttribute('aria-expanded','false');document.body.style.overflow='';
 }));
 // Fade on scroll
 const io=new IntersectionObserver(entries=>{
@@ -483,19 +586,19 @@ document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
 // Hero product slot, continuous vertical scroll
 (function(){
   const products=[
-    {href:'nexuspos.html',icon:'assets/nexuspos-icon.png',name:'NexusPOS',desc:'Food carts & kiosks'},
-    {href:'nexusai.html',icon:'assets/nexusai-icon.png',name:'NexusAI',desc:'Website & WhatsApp chatbot'},
-    {href:'nexusbilling.html',icon:'assets/nexusbilling-icon.png',name:'NexusBilling',desc:'Automobile workshops'},
-    {href:'nexusapartments.html',icon:'assets/nexusapartments-icon.png',name:'NexusApartments',desc:'Society management'},
-    {href:'nexusbusiness.html',icon:'assets/nexus-business-suite-icon.png',name:'NexusBusiness Suite',desc:'Reviews, social media & messages'},
-    {href:'nexusrevu.html',icon:'assets/nexusrevu-icon.png',name:'NexusRevu',desc:'Human reviews, every time different'},
+    {href:'nexuspos.html',icon:'assets/nexuspos-icon.webp',name:'NexusPOS',desc:'Food carts & kiosks'},
+    {href:'nexusai.html',icon:'assets/nexusai-icon.webp',name:'NexusAI',desc:'Website & WhatsApp chatbot'},
+    {href:'nexusbilling.html',icon:'assets/nexusbilling-icon.webp',name:'NexusBilling',desc:'Automobile workshops'},
+    {href:'nexusapartments.html',icon:'assets/nexusapartments-icon.webp',name:'NexusApartments',desc:'Society management'},
+    {href:'nexusbusiness.html',icon:'assets/nexus-business-suite-icon.webp',name:'NexusBusiness Suite',desc:'Reviews, social media & messages'},
+    {href:'nexusrevu.html',icon:'assets/nexusrevu-icon.webp',name:'NexusRevu',desc:'Human reviews, every time different'},
     {href:'nexusseo.html',icon:'assets/nexusseo-icon.svg',name:'NexusSEO+',desc:'SEO, AEO, GEO & social media'},
-    {href:'nexusplay.html',icon:'assets/nexusplay-icon.png',name:'NexusPlay',desc:'Turf booking, zero commission'}
+    {href:'nexusplay.html',icon:'assets/nexusplay-icon.webp',name:'NexusPlay',desc:'Turf booking, zero commission'}
   ];
   const track=document.getElementById('heroSlotTrack');
   if(!track)return;
 
-  const itemHTML=p=>`<a href="${p.href}" class="hero__slot-item"><img src="${p.icon}" alt=""><div><div class="hero__slot-name">${p.name}</div><div class="hero__slot-desc">${p.desc}</div></div></a>`;
+  const itemHTML=p=>`<a href="${p.href}" class="hero__slot-item"><img src="${p.icon}" alt="" loading="lazy" decoding="async"><div><div class="hero__slot-name">${p.name}</div><div class="hero__slot-desc">${p.desc}</div></div></a>`;
   const loop=[products[products.length-1],...products,...products];
   track.innerHTML=loop.map(itemHTML).join('');
 

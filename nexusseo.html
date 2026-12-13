@@ -13,10 +13,11 @@
 <meta property="og:title" content="NexusSEO+ | Search Everywhere Optimization">
 <meta property="og:description" content="One programme for SEO, AEO, GEO and social media management. Get found on Google, AI answers and social media.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/nexusseo-icon.svg">
+<meta property="og:image" content="https://amtechnexus.com/assets/android-chrome-512x512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,49 +31,8 @@
 }
 </script>
 <style>
-/* ═══ RESET & BASE ═══ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
-body{font-family:'Inter',sans-serif;background:#FFFFFF;color:#374151;overflow-x:hidden;line-height:1.6;}
-a{text-decoration:none;color:inherit;}
-button{font-family:inherit;cursor:pointer;}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
-@media(max-width:600px){.wrap{padding:0 16px;}}
-
-/* ═══ NAV ═══ */
-.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:64px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #E5E7EB;}
-.nav__inner{max-width:1160px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;gap:8px;}
-.nlogo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;}
-.nlogo img{height:30px;width:auto;display:block;}
-.nlogo__name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:.95rem;line-height:1;white-space:nowrap;}
-.nlogo__name .nx{color:#111827;}
-.nlogo__name .seo{background:linear-gradient(135deg,#2563EB,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.nlogo__name .plus{color:#059669;}
-.nav__links{display:flex;align-items:center;list-style:none;flex:1;gap:2px;margin-left:14px;}
-.nav__links a{padding:7px 12px;font-size:.82rem;font-weight:500;color:#4B5563;border-radius:6px;transition:all .15s;}
-.nav__links a:hover{color:#111827;background:#F3F4F6;}
-.nav__right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;}
-.nav__ghost{padding:7px 14px;background:#F3F4F6;color:#374151;border:1px solid #E5E7EB;border-radius:7px;font-size:.8rem;font-weight:600;transition:all .18s;white-space:nowrap;}
-.nav__ghost:hover{background:#E5E7EB;color:#111827;}
-.nav__cta{padding:8px 16px;background:linear-gradient(135deg,#2563EB,#10B981);color:#fff;border-radius:7px;font-size:.8rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(37,99,235,.25);transition:all .2s;}
-.nav__cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(16,185,129,.35);}
-.nav__ham{display:none;flex-direction:column;gap:4px;width:34px;height:34px;align-items:center;justify-content:center;background:#F3F4F6;border:1px solid #E5E7EB;border-radius:7px;margin-left:8px;}
-.nav__ham span{display:block;width:15px;height:1.8px;background:#374151;border-radius:2px;transition:all .25s;}
-.nav__ham.open span:nth-child(1){transform:translateY(5.8px) rotate(45deg);}
-.nav__ham.open span:nth-child(2){opacity:0;}
-.nav__ham.open span:nth-child(3){transform:translateY(-5.8px) rotate(-45deg);}
-.nav__drawer{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:#fff;z-index:998;overflow-y:auto;border-top:1px solid #E5E7EB;}
-.nav__drawer.open{display:block;}
-.nav__drawer-inner{padding:16px;}
-.nav__drawer-sec{font-size:.65rem;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:1.2px;padding:14px 8px 6px;}
-.nav__drawer a{display:flex;align-items:center;gap:10px;padding:13px 8px;font-size:.9rem;color:#374151;border-bottom:1px solid #F3F4F6;}
-.nav__drawer a img{width:22px;height:22px;object-fit:contain;flex-shrink:0;}
-.nav__drawer a:hover{color:#111827;}
-.nav__drawer-cta{display:block;margin-top:16px;padding:14px;text-align:center;background:linear-gradient(135deg,#2563EB,#10B981);color:#fff;border-radius:10px;font-weight:700;font-size:.9rem;}
-@media(max-width:880px){.nav__links,.nav__ghost{display:none;}.nav__ham{display:flex;}}
-
 /* ═══ HERO ═══ */
-.hero{padding:calc(64px + 64px) 0 60px;background:linear-gradient(160deg,#EFF6FF 0%,#F5FBFF 45%,#ECFDF5 100%);position:relative;overflow:hidden;text-align:center;}
+.hero{padding:calc(var(--nav-h) + 64px) 0 60px;background:linear-gradient(160deg,#EFF6FF 0%,#F5FBFF 45%,#ECFDF5 100%);position:relative;overflow:hidden;text-align:center;}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(37,99,235,.08),transparent);pointer-events:none;}
 .hero__inner{position:relative;z-index:1;}
 .hero__icon{width:56px;height:56px;margin:0 auto 18px;}
@@ -236,51 +196,74 @@ button{font-family:inherit;cursor:pointer;}
   .btn-primary,.btn-ghost{width:100%;max-width:260px;justify-content:center;}
 }
 </style>
+<link rel="canonical" href="https://amtechnexus.com/nexusseo.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NexusSEO+ | Search Everywhere Optimization, SEO, AEO, GEO &amp; Social Media | AM Technexus Labs">
+<meta name="twitter:description" content="NexusSEO+ combines SEO, AEO (answer engine optimisation), GEO (AI/generative search optimisation) and social media management in one programme, so customers find your business on Google, AI answers and social media.">
+<meta name="twitter:image" content="https://amtechnexus.com/assets/android-chrome-512x512.png">
 </head>
 <body>
 
 <!-- ══ NAV ══ -->
 <nav class="nav" id="nav">
   <div class="nav__inner">
-    <a href="index.html" class="nlogo">
-      <img src="assets/nexusseo-icon.svg" alt="NexusSEO+">
-      <span class="nlogo__name"><span class="nx">Nexus</span><span class="seo">SEO</span><span class="plus">+</span></span>
+    <a href="index.html" class="logo">
+      <img src="assets/amtechnexus-labs-logo.webp" alt="AM Technexus Labs" style="height:38px;width:auto;display:block;" decoding="async">
     </a>
     <ul class="nav__links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="products.html">Products</a></li>
+      <li class="nav__drop">
+        <a href="products.html" class="active">Products <svg class="nav__drop-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></a>
+        <div class="nav__drop-menu">
+          <a href="nexuspos.html" class="drop-item"><div class="drop-icon"><img src="assets/nexuspos-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusPOS</span><span class="drop-desc">Food cart &amp; kiosk billing</span></div></a>
+          <a href="nexusai.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusai-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusAI</span><span class="drop-desc">Website &amp; WhatsApp chatbot</span></div></a>
+          <a href="nexusbilling.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusbilling-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusBilling</span><span class="drop-desc">Automobile workshop</span></div></a>
+          <a href="nexusapartments.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusapartments-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusApartments</span><span class="drop-desc">Society management</span></div></a>
+          <a href="nexusrevu.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusrevu-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusRevu</span><span class="drop-desc">Human reviews, different each time</span></div></a>
+          <a href="nexusbusiness.html" class="drop-item"><div class="drop-icon"><img src="assets/nexus-business-suite-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusBusiness Suite</span><span class="drop-desc">Reviews &amp; social media</span></div></a>
+          <a href="nexusseo.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusseo-icon.svg" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusSEO+</span><span class="drop-desc">SEO, AEO, GEO &amp; social media</span></div></a>
+          <a href="nexusplay.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusPlay</span><span class="drop-desc">Turf booking, zero commission</span></div></a>
+        </div>
+      </li>
+      <li><a href="about.html">About</a></li>
       <li><a href="pricing.html">Pricing</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav__right">
-      <a href="https://wa.me/918807810394?text=Hi! I'd like a free SEO %26 AI visibility audit for my business." target="_blank" rel="noreferrer" class="nav__ghost">💬 WhatsApp</a>
-      <a href="contact.html" class="nav__cta">Get Free Audit →</a>
+      <a href="mailto:support@amtechnexus.com" class="btn-ghost">support@amtechnexus.com</a>
+      <a href="contact.html?product=nexusseo" class="btn-nav">Get Free Audit →</a>
     </div>
-    <button class="nav__ham" id="ham"><span></span><span></span><span></span></button>
+    <button class="nav__ham" id="ham" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<div class="nav__drawer" id="drawer">
-  <div class="nav__drawer-inner">
-    <div class="nav__drawer-sec">Navigation</div>
-    <a href="index.html">🏠 Home</a>
-    <a href="products.html">📦 All Products</a>
-    <a href="pricing.html">💰 Pricing</a>
-    <a href="contact.html">📞 Contact</a>
-    <a href="contact.html" class="nav__drawer-cta">Get Free Audit →</a>
-  </div>
+<div class="nav__mob" id="mob">
+  <div class="nav__mob-sec">Products</div>
+  <a href="nexuspos.html"><img src="assets/nexuspos-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusPOS</a>
+  <a href="nexusai.html"><img src="assets/nexusai-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusAI</a>
+  <a href="nexusbilling.html"><img src="assets/nexusbilling-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusBilling</a>
+  <a href="nexusapartments.html"><img src="assets/nexusapartments-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusApartments</a>
+  <a href="nexusrevu.html"><img src="assets/nexusrevu-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusRevu</a>
+  <a href="nexusbusiness.html"><img src="assets/nexus-business-suite-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusBusiness Suite</a>
+  <a href="nexusseo.html"><img src="assets/nexusseo-icon.svg" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusSEO+</a>
+  <a href="nexusplay.html"><img src="assets/nexusplay-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusPlay</a>
+  <div class="nav__mob-sec">Company</div>
+  <a href="about.html">About Us</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html?product=nexusseo" class="btn-nav">Get Free Audit →</a>
 </div>
 
 <!-- ══ HERO ══ -->
 <section class="hero">
   <div class="wrap">
     <div class="hero__inner">
-      <div class="hero__icon"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+"></div>
+      <div class="hero__icon"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+" loading="lazy" decoding="async"></div>
       <div class="hero__pill"><span class="dot"></span> New from AM Technexus Labs · Free website &amp; AI-visibility audit</div>
       <h1 class="hero__h1">Your customers search everywhere.<br/><span class="grad">Make sure you show up.</span></h1>
       <p class="hero__sub">NexusSEO+ handles SEO, AEO and GEO, plus your social media, as one programme instead of four separate bills. Built for how people actually look for a business now: Google, AI answers like ChatGPT, and their social feed.</p>
       <div class="hero__btns">
-        <a href="contact.html" class="btn-primary">Get Your Free Audit →</a>
+        <a href="contact.html?product=nexusseo" class="btn-primary">Get Your Free Audit →</a>
         <a href="https://wa.me/918807810394?text=Hi! I'd like to know more about NexusSEO%2B." target="_blank" rel="noreferrer" class="btn-ghost">💬 WhatsApp Us</a>
       </div>
       <div class="pillars">
@@ -469,11 +452,11 @@ button{font-family:inherit;cursor:pointer;}
     </div>
 
     <div class="get-pricing">
-      <div class="get-pricing__icon"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+"></div>
+      <div class="get-pricing__icon"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+" loading="lazy" decoding="async"></div>
       <h3 class="get-pricing__h">Get your free audit &amp; a custom quote</h3>
       <p class="get-pricing__p">Tell us about your business and we'll come back with a scoped programme, a timeline and a monthly investment, no obligation, no unrealistic promises.</p>
       <div class="get-pricing__btns">
-        <a href="contact.html" class="btn-primary">Get Your Free Audit &amp; Quote →</a>
+        <a href="contact.html?product=nexusseo" class="btn-primary">Get Your Free Audit &amp; Quote →</a>
         <a href="https://wa.me/918807810394?text=Hi! I'd like a quote for NexusSEO%2B." target="_blank" rel="noreferrer" class="btn-ghost">💬 WhatsApp Us</a>
       </div>
     </div>
@@ -531,11 +514,11 @@ button{font-family:inherit;cursor:pointer;}
 <section class="cta-bottom">
   <div class="wrap">
     <div class="cta-bottom__inner">
-      <div class="cta-bottom__icon"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+"></div>
+      <div class="cta-bottom__icon"><img src="assets/nexusseo-icon.svg" alt="NexusSEO+" loading="lazy" decoding="async"></div>
       <h2 class="cta-bottom__h">More visibility. Everywhere it matters.</h2>
       <p class="cta-bottom__p">Start with a free website, SEO and AI-visibility audit. No obligation, no unrealistic promises, just a clear picture of where you stand today.</p>
       <div class="cta-bottom__btns">
-        <a href="contact.html" class="btn-primary">Get Your Free Audit →</a>
+        <a href="contact.html?product=nexusseo" class="btn-primary">Get Your Free Audit →</a>
         <a href="https://wa.me/918807810394?text=Hi! I want to know more about NexusSEO%2B." target="_blank" rel="noreferrer" class="btn-ghost">💬 WhatsApp Us</a>
       </div>
       <div class="cta-bottom__note">Free audit · Transparent monthly reporting · Cancel anytime · Complimentary Nexus Revu on Growth+</div>
@@ -544,80 +527,8 @@ button{font-family:inherit;cursor:pointer;}
 </section>
 
 <!-- ══ FOOTER ══ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div>
-        <div class="footer__logo-wrap">
-          <a href="index.html" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;margin-bottom:8px;">
-            <img src="assets/nexusseo-icon.svg" alt="NexusSEO+" style="height:30px;width:auto;display:block;">
-            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:.95rem;color:#fff;">NexusSEO<span style="color:#34D399;">+</span></span>
-          </a>
-        </div>
-        <p class="footer__desc">Search Everywhere Optimization, SEO, AEO, GEO and social media, from AM Technexus Labs.</p>
-        <div class="footer__social">
-          <a href="https://wa.me/918807810394" target="_blank" rel="noreferrer" title="WhatsApp">💬</a>
-          <a href="mailto:support@amtechnexus.com" title="Email">✉</a>
-          <a href="https://www.instagram.com/amtechnexus/" target="_blank" rel="noreferrer" title="Instagram">📸</a>
-          <a href="https://www.facebook.com/profile.php?id=100073104771786" target="_blank" rel="noreferrer" title="Facebook">fb</a>
-          <a href="https://x.com/AMtechnexus" target="_blank" rel="noreferrer" title="X">𝕏</a>
-        </div>
-      </div>
-      <div class="footer__col">
-        <div class="footer__col-title">Products</div>
-        <a href="nexuspos.html">NexusPOS</a>
-        <a href="nexusai.html">NexusAI</a>
-        <a href="nexusbilling.html">NexusBilling</a>
-        <a href="nexusapartments.html">NexusApartments</a>
-        <a href="nexusbusiness.html">NexusBusiness Suite</a>
-        <a href="nexusseo.html">NexusSEO+</a>
-        <a href="nexusplay.html">NexusPlay</a>
-      </div>
-      <div class="footer__col">
-        <div class="footer__col-title">NexusSEO+</div>
-        <a href="nexusseo.html#">SEO</a>
-        <a href="nexusseo.html#">AEO</a>
-        <a href="nexusseo.html#">GEO</a>
-        <a href="nexusseo.html#">Social Media</a>
-        <a href="pricing.html">Pricing</a>
-      </div>
-      <div class="footer__col">
-        <div class="footer__col-title">Company</div>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="pricing.html">All Pricing</a>
-      </div>
-      <div class="footer__col">
-        <div class="footer__col-title">Contact</div>
-        <a href="mailto:support@amtechnexus.com" style="display:flex;align-items:center;gap:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>support@amtechnexus.com</span></a>
-        <a href="https://wa.me/918807810394">💬 +91 88078 10394</a>
-        <a href="https://wa.me/917010762956">💬 +91 70107 62956</a>
-        <a href="https://wa.me/918072263675">💬 +91 80722 63675</a>
-        <span>Tamil Nadu, India 🇮🇳</span>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span class="footer__copy">© 2024 AM Technexus Labs · Made with ❤️ in India 🇮🇳</span>
-      <div class="footer__legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Policy</a></div>
-    </div>
-  </div>
-</footer>
-
-<script>
-window.addEventListener('scroll',()=>{
-  document.getElementById('nav').style.boxShadow=window.scrollY>8?'0 2px 20px rgba(15,23,42,.08)':'none';
-},{passive:true});
-const ham=document.getElementById('ham'),drawer=document.getElementById('drawer');
-ham.addEventListener('click',()=>{
-  const o=drawer.classList.toggle('open');
-  ham.classList.toggle('open',o);
-  document.body.style.overflow=o?'hidden':'';
-});
-document.querySelectorAll('.nav__drawer a').forEach(a=>a.addEventListener('click',()=>{
-  drawer.classList.remove('open');
-  ham.classList.remove('open');
-  document.body.style.overflow='';
-}));
-</script>
+<div id="site-footer"></div>
+<script src="assets/footer.js"></script>
+<script src="assets/main.js"></script>
 </body>
 </html>
