@@ -67,7 +67,7 @@
     "</a>" +
     '<p class="sf__tagline">Modern billing and management software built for restaurants, workshops, and societies.</p>' +
     '<div class="sf__socials">' +
-    '<a href="https://wa.me/918807810394" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="sf__social sf__social--wa">' +
+    '<a href="https://wa.me/918072263675" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="sf__social sf__social--wa">' +
     icons.whatsapp +
     "</a>" +
     '<a href="mailto:support@amtechnexus.com" aria-label="Email" class="sf__social">' +
@@ -113,15 +113,12 @@
     '<a href="mailto:support@amtechnexus.com" class="sf__contact-item">' +
     icons.mail +
     "<span>support@amtechnexus.com</span></a>" +
-    '<a href="tel:+918807810394" class="sf__contact-item">' +
-    icons.phone +
-    "<span>+91 88078 10394</span></a>" +
-    '<a href="tel:+917010762956" class="sf__contact-item">' +
-    icons.phone +
-    "<span>+91 70107 62956</span></a>" +
     '<a href="tel:+918072263675" class="sf__contact-item">' +
     icons.phone +
     "<span>+91 80722 63675</span></a>" +
+    '<a href="tel:+917010762956" class="sf__contact-item">' +
+    icons.phone +
+    "<span>+91 70107 62956</span></a>" +
     '<p class="sf__contact-item">' +
     icons.mapPin +
     "<span>Tamil Nadu, India</span></p>" +
