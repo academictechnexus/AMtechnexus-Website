@@ -108,6 +108,10 @@
     '<a href="google-review-qr-code-ideas.html" class="sf__link">Google review QR code ideas</a>' +
     '<a href="handle-negative-google-reviews.html" class="sf__link">Handle negative Google reviews</a>' +
     '<a href="google-reviews-for-tyre-shops.html" class="sf__link">Google reviews for tyre shops</a>' +
+    '<a href="google-reviews-for-restaurants.html" class="sf__link">Google reviews for restaurants</a>' +
+    '<a href="google-reviews-for-salons.html" class="sf__link">Google reviews for salons</a>' +
+    '<a href="google-reviews-for-clinics.html" class="sf__link">Google reviews for clinics</a>' +
+    '<a href="google-reviews-for-hotels.html" class="sf__link">Google reviews for hotels</a>' +
     '<a href="free-google-review-qr-generator.html" class="sf__link">Free Google review QR generator</a>' +
     "</nav></div>" +
     '<div><h2 class="sf__heading">Contact</h2>' +
