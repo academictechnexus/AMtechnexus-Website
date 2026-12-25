@@ -113,6 +113,12 @@
     '<a href="google-reviews-for-clinics.html" class="sf__link">Google reviews for clinics</a>' +
     '<a href="google-reviews-for-hotels.html" class="sf__link">Google reviews for hotels</a>' +
     '<a href="free-google-review-qr-generator.html" class="sf__link">Free Google review QR generator</a>' +
+    '<a href="ask-maps-google-reviews.html" class="sf__link">Ask Maps: reviews, not just stars</a>' +
+    '<a href="why-customers-dont-leave-reviews.html" class="sf__link">Why customers do not leave reviews</a>' +
+    '<a href="how-to-reply-to-negative-google-reviews.html" class="sf__link">Reply to negative Google reviews</a>' +
+    '<a href="best-google-review-tools-india.html" class="sf__link">Best Google review tools in India</a>' +
+    '<a href="nexusrevu-vs-birdeye.html" class="sf__link">NexusRevu vs Birdeye</a>' +
+    '<a href="nexusrevu-vs-podium.html" class="sf__link">NexusRevu vs Podium</a>' +
     "</nav></div>" +
     '<div><h2 class="sf__heading">Contact</h2>' +
     '<div class="sf__contact">' +
