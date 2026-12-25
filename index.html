@@ -246,6 +246,12 @@ img{max-width:100%;}
   .work-cta{padding:18px;flex-direction:column;align-items:flex-start;}
 }
 
+.home-testimonial-excerpt{margin-top:18px;background:linear-gradient(135deg,#FFFBEB,#FFFFFF 60%,#F0FDFA);border:1px solid var(--border);border-radius:16px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;}
+.home-testimonial-excerpt__stars{color:#F59E0B;letter-spacing:3px;margin-bottom:8px;}
+.home-testimonial-excerpt blockquote{margin:0;font-size:1rem;line-height:1.65;color:var(--ink);max-width:760px;}
+.home-testimonial-excerpt__attr{font-size:.82rem;color:var(--muted);margin-top:10px;}
+@media(max-width:768px){.home-testimonial-excerpt{padding:20px;}}
+
 /* ── WHY US ── */
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .why-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 2px 8px rgba(15,23,42,.03);}
@@ -586,6 +592,15 @@ img{max-width:100%;}
           </div>
         </div>
       </article>
+    </div>
+
+    <div class="home-testimonial-excerpt">
+      <div>
+        <div class="home-testimonial-excerpt__stars" role="img" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+        <blockquote>“It is rare to find a team that is genuinely invested in ensuring their clients are happy with the final outcome.”</blockquote>
+        <div class="home-testimonial-excerpt__attr"><strong>Golden Creeper, Kodaikanal</strong> · Luxury villa website client</div>
+      </div>
+      <a href="websites.html#golden-creeper-testimonial" class="btn-outline">Read the full testimonial →</a>
     </div>
     <div class="work-cta">
       <p><strong>Need a custom website for your hotel, resort, or business?</strong> We handle design, direct booking integration, and launch.</p>
