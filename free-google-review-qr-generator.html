@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<title>Free Google Review QR Code Generator | AM Technexus Labs</title>
+<meta name="description" content="Create a free Google review QR code in seconds. Paste your Google review link or Place ID, download a print-ready PNG. No signup — everything runs in your browser.">
+<link rel="canonical" href="https://amtechnexus.com/free-google-review-qr-generator">
+<meta property="og:title" content="Free Google Review QR Code Generator">
+<meta property="og:description" content="Create a free Google review QR code in seconds. Paste your Google review link or Place ID, download a print-ready PNG. No signup — everything runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amtechnexus.com/free-google-review-qr-generator">
+<meta property="og:image" content="https://amtechnexus.com/assets/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Google Review QR Code Generator | AM Technexus Labs">
+<meta name="twitter:description" content="Create a free Google review QR code in seconds. Paste your Google review link or Place ID, download a print-ready PNG. No signup — everything runs in your browser.">
+<meta name="twitter:image" content="https://amtechnexus.com/assets/android-chrome-512x512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.revu-hero{background:radial-gradient(ellipse 75% 55% at 15% 0%,rgba(147,51,234,.11),transparent 65%),radial-gradient(ellipse 60% 50% at 88% 15%,rgba(91,33,182,.07),transparent 60%),linear-gradient(180deg,#FAF5FF 0%,#FFFFFF 100%);padding:calc(var(--nav-h) + 52px) 0 64px;}
+.revu-hero__back{display:inline-flex;align-items:center;gap:5px;color:#7C3AED;font-weight:600;font-size:.84rem;text-decoration:none;margin-bottom:20px;}
+.revu-hero__brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.revu-hero__icon{width:48px;height:48px;flex-shrink:0;}
+.revu-hero .h1{margin-bottom:14px;max-width:760px;}
+.revu-hero .lead{max-width:640px;margin-bottom:28px;}
+.revu-hero__actions{display:flex;gap:12px;flex-wrap:wrap;}
+.revu-btn-p{display:inline-flex;align-items:center;gap:7px;padding:13px 26px;background:#7C3AED;color:#fff;border-radius:10px;font-family:var(--font-d);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(124,58,237,.28);transition:background-color .2s,transform .2s;border:none;cursor:pointer;}
+.revu-btn-p:hover{background:#5B21B6;transform:translateY(-1px);}
+.revu-btn-s{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;background:#fff;color:#0F172A;border:1.5px solid #E2E8F0;border-radius:10px;font-family:var(--font-d);font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer;}
+.revu-btn-s:hover{border-color:#7C3AED;color:#5B21B6;background:#FAF5FF;}
+.revu-band{padding:64px 0;background:#fff;}
+.revu-band--tint{background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;}
+.revu-h2{font-family:var(--font-d);font-weight:800;font-size:1.55rem;color:#0F172A;margin-bottom:8px;letter-spacing:-.6px;}
+.revu-sub{font-size:.94rem;color:#64748B;line-height:1.7;max-width:640px;margin-bottom:28px;}
+.revu-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.revu-step{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:22px 20px;box-shadow:0 2px 10px rgba(15,23,42,.03);}
+.revu-step__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.revu-step__num{font-family:var(--font-d);font-weight:800;font-size:.7rem;color:#7C3AED;background:#FAF5FF;border:1px solid #E9D5FF;padding:3px 9px;border-radius:100px;letter-spacing:.6px;text-transform:uppercase;}
+.revu-step__h{font-family:var(--font-d);font-weight:700;font-size:1rem;color:#0F172A;margin-bottom:8px;}
+.revu-step__p{font-size:.88rem;color:#475569;line-height:1.7;margin:0;}
+.revu-cta{border-radius:20px;padding:48px 32px;text-align:center;background:linear-gradient(135deg,#3B0764 0%,#5B21B6 55%,#7C3AED 100%);box-shadow:0 20px 50px rgba(91,33,182,.22);color:#fff;}
+.faq-item{border:1px solid #E2E8F0;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff;}
+.faq-q{width:100%;text-align:left;background:transparent;border:none;font-family:inherit;padding:16px 20px;font-weight:600;font-size:.92rem;color:#0F172A;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.faq-q:hover{background:#FAF5FF;}
+.faq-a{display:none;padding:0 20px 16px;font-size:.88rem;color:#475569;line-height:1.75;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-chev{transform:rotate(180deg);}
+.faq-chev{font-size:.75rem;color:#64748B;transition:transform .25s;flex-shrink:0;}
+.revu-logo-strip{background:#fff;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;padding:24px 0 28px;}
+.revu-logo-strip__label{text-align:center;font-size:.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748B;margin:0 0 16px;}
+.static-logos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;max-width:1140px;margin:0 auto;padding:0 24px;}
+.static-logos .logoloop__item{margin:0;flex:0 0 auto;width:154px;height:68px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box;overflow:hidden;}
+.static-logos .logoloop__item--blue{background:#14457e;border-color:#14457e;padding:4px 8px;}
+.static-logos .logoloop__item img{width:100%;height:100%;object-fit:contain;display:block;}
+.price-card{background:#fff;border:1.5px solid #E9D5FF;border-radius:20px;padding:36px 32px;box-shadow:0 12px 32px rgba(124,58,237,.08);max-width:520px;margin:0 auto;text-align:center;}
+.price-big{font-family:var(--font-d);font-size:3rem;font-weight:800;color:#0F172A;letter-spacing:-1.5px;line-height:1;}
+.check-list{list-style:none;margin:0 0 28px;padding:0;text-align:left;display:grid;gap:12px;font-size:.95rem;color:#334155;}
+.check-list li span{color:#7C3AED;font-weight:800;margin-right:10px;}
+@media(max-width:900px){.revu-steps{grid-template-columns:1fr;}.revu-band{padding:38px 0;}.revu-hero{padding:calc(var(--nav-h) + 22px) 0 32px;}}
+@media(max-width:640px){.static-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px;}.static-logos .logoloop__item{width:100%;height:50px;}}
+
+.tool-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start;}
+.tool-card{background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:28px;box-shadow:0 12px 32px rgba(15,23,42,.06);}
+.tool-label{font-family:var(--font-d);font-weight:700;font-size:.9rem;color:#0F172A;display:block;margin-bottom:8px;}
+.tool-input{width:100%;padding:13px 14px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:.95rem;font-family:inherit;color:#0F172A;background:#F8FAFC;}
+.tool-input:focus{outline:2px solid #7C3AED;outline-offset:1px;background:#fff;}
+.tool-hint{font-size:.82rem;color:#64748B;line-height:1.65;margin-top:8px;}
+.tool-error{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:.86rem;line-height:1.6;}
+.tool-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+.qr-preview{text-align:center;}
+.print-card{border:2px dashed #DDD6FE;border-radius:18px;padding:26px 20px;background:#FAF5FF;}
+.print-card__title{font-family:var(--font-d);font-weight:800;font-size:1.15rem;color:#0F172A;margin-bottom:4px;}
+.print-card__sub{font-size:.86rem;color:#64748B;margin-bottom:16px;}
+#qrBox{display:flex;justify-content:center;align-items:center;min-height:220px;}
+#qrBox img,#qrBox canvas{max-width:220px;height:auto;}
+.qr-placeholder{color:#94A3B8;font-size:.88rem;line-height:1.6;padding:24px;}
+@media(max-width:900px){.tool-grid{grid-template-columns:1fr;}}
+@media print{body *{visibility:hidden;}.print-card,.print-card *{visibility:visible;}.print-card{position:absolute;inset:24px auto auto 24px;border-style:solid;}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this Google review QR generator really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste your Google review link (or Place ID), generate the QR, and download the PNG. No signup, no watermark, and nothing you enter leaves your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find my Google review link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open your Google Business Profile, tap 'Ask for reviews', and copy the short link Google gives you. Paste that link into the generator above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my Google Place ID instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you know your Place ID, enter it and the tool builds the standard Google write-a-review link for you before generating the QR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will a plain QR code get me many reviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It helps, but the customer still has to type the whole review themselves \u2014 and most won't. That is the gap NexusRevu fills: 3 tap-to-answer questions and a ready draft they copy and post."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I place the QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the billing counter, on tables, on bills and receipts, and anywhere customers wait. See our QR placement guide for ideas by business type."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="logo">
+      <img src="assets/amtechnexus-labs-logo.webp" alt="AM Technexus Labs" style="height:38px;width:auto;display:block;" decoding="async" width="1133" height="245">
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav__drop">
+        <a href="products.html">Products <svg class="nav__drop-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></a>
+        <div class="nav__drop-menu">
+          <a href="nexusrevu.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusrevu-icon.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024"></div><div><span class="drop-title">NexusRevu</span><span class="drop-desc">Human reviews, different each time</span></div></a>
+          <a href="websites.html" class="drop-item"><div class="drop-icon"><img src="assets/custom-website-icon.svg" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">Custom Website</span><span class="drop-desc">Business sites &amp; direct booking</span></div></a>
+          <a href="nexusseo.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusseo-icon.svg" alt="" loading="lazy" decoding="async"></div><div><span class="drop-title">NexusSEO+</span><span class="drop-desc">SEO, AEO, GEO &amp; social media</span></div></a>
+          <a href="nexusbusiness.html" class="drop-item"><div class="drop-icon"><img src="assets/nexus-business-suite-icon.webp" alt="" loading="lazy" decoding="async" width="229" height="217"></div><div><span class="drop-title">NexusBusiness Suite</span><span class="drop-desc">Reviews &amp; social media AI</span></div></a>
+          <a href="nexuspos.html" class="drop-item"><div class="drop-icon"><img src="assets/nexuspos-icon.webp" alt="" loading="lazy" decoding="async" width="232" height="217"></div><div><span class="drop-title">NexusPOS</span><span class="drop-desc">Food cart &amp; kiosk billing</span></div></a>
+          <a href="nexusai.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusai-icon.webp" alt="" loading="lazy" decoding="async" width="223" height="214"></div><div><span class="drop-title">NexusAI</span><span class="drop-desc">AI chatbot &amp; automation</span></div></a>
+          <a href="nexusbilling.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusbilling-icon.webp" alt="" loading="lazy" decoding="async" width="227" height="216"></div><div><span class="drop-title">NexusBilling</span><span class="drop-desc">Automobile workshop</span></div></a>
+          <a href="nexusapartments.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusapartments-icon.webp" alt="" loading="lazy" decoding="async" width="227" height="219"></div><div><span class="drop-title">NexusApartments</span><span class="drop-desc">Society management</span></div></a>
+          <!-- <a href="nexusplay.html" class="drop-item"><div class="drop-icon"><img src="assets/nexusplay-icon.webp" alt="" loading="lazy" decoding="async" width="675" height="609"></div><div><span class="drop-title">NexusPlay</span><span class="drop-desc">Turf booking, zero commission</span></div></a> -->
+        </div>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav__right">
+      <a href="mailto:support@amtechnexus.com" class="btn-ghost">support@amtechnexus.com</a>
+      <a href="contact.html?product=nexusrevu" class="btn-nav">Get Demo →</a>
+    </div>
+    <button class="nav__ham" id="ham" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav__mob" id="mob">
+  <div class="nav__mob-sec">Products</div>
+  <a href="nexusrevu.html"><img src="assets/nexusrevu-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="1024" height="1024"> NexusRevu</a>
+  <a href="websites.html"><img src="assets/custom-website-icon.svg" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> Custom Website</a>
+  <a href="nexusseo.html"><img src="assets/nexusseo-icon.svg" alt="" class="nav__mob-icon" loading="lazy" decoding="async"> NexusSEO+</a>
+  <a href="nexusbusiness.html"><img src="assets/nexus-business-suite-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="229" height="217"> NexusBusiness Suite</a>
+  <a href="nexuspos.html"><img src="assets/nexuspos-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="232" height="217"> NexusPOS</a>
+  <a href="nexusai.html"><img src="assets/nexusai-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="223" height="214"> NexusAI</a>
+  <a href="nexusbilling.html"><img src="assets/nexusbilling-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="227" height="216"> NexusBilling</a>
+  <a href="nexusapartments.html"><img src="assets/nexusapartments-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="227" height="219"> NexusApartments</a>
+  <!-- <a href="nexusplay.html"><img src="assets/nexusplay-icon.webp" alt="" class="nav__mob-icon" loading="lazy" decoding="async" width="675" height="609"> NexusPlay</a> -->
+  <div class="nav__mob-sec">Company</div>
+  <a href="about.html">About Us</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html?product=nexusrevu" class="btn-nav">Get a free demo →</a>
+</div>
+
+
+<section class="revu-hero">
+  <div class="wrap">
+    <a href="nexusrevu.html" class="revu-hero__back">← NexusRevu</a>
+    <span class="eyebrow" style="color:#7C3AED;">FREE TOOL</span>
+    <h1 class="h1">Free Google Review QR Code Generator</h1>
+    <p class="lead">Paste your Google review link, generate a QR code, download it, and print it for your counter. No signup, no watermark — and nothing you enter leaves your browser.</p>
+  </div>
+</section>
+
+<section class="revu-band revu-band--tint" style="padding-top:48px;">
+  <div class="wrap">
+    <div class="tool-grid">
+      <div class="tool-card">
+        <label class="tool-label" for="reviewLink">Your Google review link</label>
+        <input class="tool-input" id="reviewLink" type="url" inputmode="url" placeholder="https://g.page/r/…  or  https://search.google.com/local/writereview?placeid=…" autocomplete="off">
+        <p class="tool-hint"><strong>How to get your link:</strong> open your <strong>Google Business Profile</strong> → tap <strong>&ldquo;Ask for reviews&rdquo;</strong> → copy the short link Google gives you → paste it here.</p>
+        <label class="tool-label" for="placeId" style="margin-top:20px;">…or your Google Place ID</label>
+        <input class="tool-input" id="placeId" type="text" placeholder="e.g. ChIJN1t_tDeuEmsRUsoyG83frY4" autocomplete="off">
+        <p class="tool-hint">If you enter a Place ID, we build the standard Google write-a-review link for you. The review link above takes priority if both are filled.</p>
+        <label class="tool-label" for="bizName" style="margin-top:20px;">Business name (for the print card, optional)</label>
+        <input class="tool-input" id="bizName" type="text" placeholder="e.g. Aravind Tyres" autocomplete="off">
+        <div class="tool-error" id="toolError" role="alert"></div>
+        <div class="tool-actions">
+          <button type="button" class="revu-btn-p" id="genBtn">Generate QR Code</button>
+          <button type="button" class="revu-btn-s" id="dlBtn" disabled style="opacity:.5;">Download PNG</button>
+          <button type="button" class="revu-btn-s" id="printBtn" disabled style="opacity:.5;">Print Card</button>
+        </div>
+        <p class="tool-hint" style="margin-top:16px;">🔒 Private by design: the QR is generated entirely in your browser. We never see or store your link.</p>
+      </div>
+      <div class="tool-card qr-preview">
+        <div class="print-card" id="printCard">
+          <div class="print-card__title" id="cardTitle">Review us on Google</div>
+          <div class="print-card__sub">Scan the QR code with your phone camera</div>
+          <div id="qrBox"><div class="qr-placeholder">Your QR code will appear here.<br>Paste your review link and tap Generate.</div></div>
+          <div style="color:#F59E0B;font-size:1.05rem;letter-spacing:3px;margin-top:14px;" aria-hidden="true">★★★★★</div>
+        </div>
+        <p class="tool-hint" style="margin-top:14px;">Tip: print at A5 or larger, laminate it, and place it where customers wait or pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="revu-band">
+  <div class="wrap">
+    <h2 class="revu-h2">How it works</h2>
+    <p class="revu-sub">Three steps, under a minute.</p>
+    <div class="revu-steps">
+      <div class="revu-step"><div class="revu-step__top"><span class="revu-step__num">Step 1</span></div><div class="revu-step__h">Copy your review link</div><p class="revu-step__p">Google Business Profile → &ldquo;Ask for reviews&rdquo; → copy the link. No link handy? Use your Place ID instead.</p></div>
+      <div class="revu-step"><div class="revu-step__top"><span class="revu-step__num">Step 2</span></div><div class="revu-step__h">Generate &amp; download</div><p class="revu-step__p">We turn the link into a high-resolution QR PNG, right in your browser. Add your business name for a ready-to-print card.</p></div>
+      <div class="revu-step"><div class="revu-step__top"><span class="revu-step__num">Step 3</span></div><div class="revu-step__h">Print &amp; place it</div><p class="revu-step__p">Counter, tables, bills, waiting area. For placement ideas by business type, see our <a href="google-review-qr-code-ideas.html" style="color:#7C3AED;font-weight:600;">QR code ideas guide</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="revu-band revu-band--tint">
+  <div class="wrap">
+    <h2 class="revu-h2">The catch with a plain QR code</h2>
+    <p class="revu-sub" style="max-width:760px;">A plain QR only opens Google's review box. Your customer still has to think of what to write and type it out — and most happy customers simply won't. That is why so many shops have a QR on the counter and still get &ldquo;good service&rdquo; one-liners, or nothing at all. Google and AI search increasingly read <em>what</em> reviews say, so short generic reviews help far less than detailed ones mentioning your services.</p>
+    <div class="price-card" style="text-align:left;max-width:760px;margin:0;">
+      <div class="revu-step__h" style="font-size:1.15rem;">NexusRevu removes the typing</div>
+      <p class="revu-step__p" style="margin-bottom:16px;">Customers scan, answer 3 quick tap-to-answer questions on one screen, and get a natural review draft in their own words to copy and post on Google. Negative feedback comes to your WhatsApp first. Questions rotate, so no two reviews sound the same.</p>
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:20px;"><span class="price-big" style="font-size:2.2rem;">₹2,500</span><span style="color:#64748B;font-size:.92rem;">per store / year · India · branded QR card, setup &amp; support included</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="contact.html?product=nexusrevu" class="revu-btn-p">Book a Free Demo →</a>
+        <a href="nexusrevu.html" class="revu-btn-s">See how NexusRevu works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="revu-band">
+  <div class="wrap">
+    <h2 class="revu-h2">Common questions</h2>
+    <p class="revu-sub">About the free generator — and what comes after it.</p>
+    <div style="max-width:780px;margin-bottom:56px;">
+<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Is this Google review QR generator really free?</span><span class="faq-chev" aria-hidden="true">▼</span></button><div class="faq-a">Yes. Paste your Google review link (or Place ID), generate the QR, and download the PNG. No signup, no watermark, and nothing you enter leaves your browser.</div></div>
+<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Where do I find my Google review link?</span><span class="faq-chev" aria-hidden="true">▼</span></button><div class="faq-a">Open your Google Business Profile, tap 'Ask for reviews', and copy the short link Google gives you. Paste that link into the generator above.</div></div>
+<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Can I use my Google Place ID instead?</span><span class="faq-chev" aria-hidden="true">▼</span></button><div class="faq-a">Yes. If you know your Place ID, enter it and the tool builds the standard Google write-a-review link for you before generating the QR.</div></div>
+<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Will a plain QR code get me many reviews?</span><span class="faq-chev" aria-hidden="true">▼</span></button><div class="faq-a">It helps, but the customer still has to type the whole review themselves — and most won't. That is the gap NexusRevu fills: 3 tap-to-answer questions and a ready draft they copy and post.</div></div>
+<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',String(o));"><span>Where should I place the QR code?</span><span class="faq-chev" aria-hidden="true">▼</span></button><div class="faq-a">At the billing counter, on tables, on bills and receipts, and anywhere customers wait. See our QR placement guide for ideas by business type.</div></div>
+    </div>
+    <div class="revu-cta">
+      <h3 style="font-family:var(--font-d);font-weight:800;font-size:1.65rem;color:#fff;margin-bottom:10px;letter-spacing:-.5px;">Want reviews customers actually finish?</h3>
+      <p style="font-size:.96rem;color:rgba(255,255,255,.82);margin-bottom:26px;">See NexusRevu with your own shop's questions in a free demo.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html?product=nexusrevu" style="padding:13px 28px;background:#fff;color:#5B21B6;border-radius:10px;font-family:var(--font-d);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);">Book a Free Demo →</a>
+        <a href="https://wa.me/918072263675?text=Hi! I tried the free QR generator and want to know more about NexusRevu." style="padding:12px 24px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.32);border-radius:10px;font-family:var(--font-d);font-weight:600;font-size:.9rem;text-decoration:none;" target="_blank" rel="noreferrer">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  var linkInput = document.getElementById("reviewLink");
+  var placeInput = document.getElementById("placeId");
+  var nameInput = document.getElementById("bizName");
+  var genBtn = document.getElementById("genBtn");
+  var dlBtn = document.getElementById("dlBtn");
+  var printBtn = document.getElementById("printBtn");
+  var qrBox = document.getElementById("qrBox");
+  var errorBox = document.getElementById("toolError");
+  var cardTitle = document.getElementById("cardTitle");
+  var currentUrl = "";
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = "block";
+  }
+  function clearError() {
+    errorBox.textContent = "";
+    errorBox.style.display = "none";
+  }
+  function setReady(ready) {
+    dlBtn.disabled = !ready;
+    printBtn.disabled = !ready;
+    dlBtn.style.opacity = ready ? "1" : ".5";
+    printBtn.style.opacity = ready ? "1" : ".5";
+  }
+  function resolveUrl() {
+    var link = linkInput.value.trim();
+    var place = placeInput.value.trim();
+    if (link) {
+      if (!/^https?:\/\//i.test(link)) link = "https://" + link;
+      try {
+        var u = new URL(link);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+        return u.href;
+      } catch (e) {
+        return null;
+      }
+    }
+    if (place) {
+      return "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(place);
+    }
+    return "";
+  }
+  function generate() {
+    clearError();
+    var url = resolveUrl();
+    if (!url) {
+      showError("Please paste your Google review link, or enter your Place ID. You can find the link in Google Business Profile under \u201CAsk for reviews\u201D.");
+      setReady(false);
+      return;
+    }
+    if (typeof QRCode === "undefined") {
+      showError("The QR library could not load (network or ad-blocker). Please check your connection, disable blockers for this page, and try again. Your link was not sent anywhere.");
+      setReady(false);
+      return;
+    }
+    currentUrl = url;
+    qrBox.innerHTML = "";
+    try {
+      new QRCode(qrBox, {
+        text: url,
+        width: 440,
+        height: 440,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } catch (e) {
+      showError("That link looks too long or invalid for a QR code. Please check it and try again.");
+      setReady(false);
+      return;
+    }
+    var name = nameInput.value.trim();
+    cardTitle.textContent = name ? "Review " + name + " on Google" : "Review us on Google";
+    setReady(true);
+  }
+  function download() {
+    var img = qrBox.querySelector("img");
+    var canvas = qrBox.querySelector("canvas");
+    var href = "";
+    if (canvas && canvas.toDataURL) {
+      href = canvas.toDataURL("image/png");
+    } else if (img && img.src) {
+      href = img.src;
+    }
+    if (!href) {
+      showError("Generate the QR code first, then download it.");
+      return;
+    }
+    var a = document.createElement("a");
+    a.href = href;
+    a.download = "google-review-qr.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  genBtn.addEventListener("click", generate);
+  dlBtn.addEventListener("click", download);
+  printBtn.addEventListener("click", function () { window.print(); });
+  [linkInput, placeInput].forEach(function (el) {
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); generate(); }
+    });
+  });
+  nameInput.addEventListener("input", function () {
+    var name = nameInput.value.trim();
+    cardTitle.textContent = name ? "Review " + name + " on Google" : "Review us on Google";
+  });
+})();
+</script>
+<div id="site-footer"></div>
+<script src="assets/footer.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
