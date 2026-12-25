@@ -107,6 +107,8 @@
     '<a href="how-to-ask-customers-for-google-reviews.html" class="sf__link">How to ask for Google reviews</a>' +
     '<a href="google-review-qr-code-ideas.html" class="sf__link">Google review QR code ideas</a>' +
     '<a href="handle-negative-google-reviews.html" class="sf__link">Handle negative Google reviews</a>' +
+    '<a href="google-reviews-for-tyre-shops.html" class="sf__link">Google reviews for tyre shops</a>' +
+    '<a href="free-google-review-qr-generator.html" class="sf__link">Free Google review QR generator</a>' +
     "</nav></div>" +
     '<div><h2 class="sf__heading">Contact</h2>' +
     '<div class="sf__contact">' +
