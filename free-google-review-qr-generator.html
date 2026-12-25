@@ -225,6 +225,40 @@
   </div>
 </section>
 
+
+<section class="revu-band" id="revuPush" hidden>
+  <div class="wrap">
+    <h2 class="revu-h2">Your QR is ready. But will customers type?</h2>
+    <p class="revu-sub" style="max-width:760px;">Your free QR opens Google's review box — then your customer still has to think of what to write and type it all out. Most happy customers mean well, then put the phone away. And the ones who do type often leave “good service” and nothing more, which tells Google and Ask Maps almost nothing about what you actually do.</p>
+    <div style="overflow-x:auto;max-width:860px;margin-bottom:28px;">
+    <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;font-size:.92rem;">
+      <thead><tr style="background:#FAF5FF;text-align:left;"><th style="padding:14px 16px;color:#0F172A;"> </th><th style="padding:14px 16px;color:#64748B;">Plain QR (this free tool)</th><th style="padding:14px 16px;color:#5B21B6;">NexusRevu</th></tr></thead>
+      <tbody style="color:#334155;">
+      <tr style="border-top:1px solid #E2E8F0;"><td style="padding:12px 16px;font-weight:600;">Customer effort</td><td style="padding:12px 16px;">Type the whole review themselves</td><td style="padding:12px 16px;"><strong>3 taps, no typing</strong> — answer 3 questions on one screen</td></tr>
+      <tr style="border-top:1px solid #E2E8F0;"><td style="padding:12px 16px;font-weight:600;">Review quality</td><td style="padding:12px 16px;">Often generic: “good service”</td><td style="padding:12px 16px;">Detailed drafts <strong>mentioning your services</strong>, different every time</td></tr>
+      <tr style="border-top:1px solid #E2E8F0;"><td style="padding:12px 16px;font-weight:600;">Unhappy customer</td><td style="padding:12px 16px;">Goes straight to a public Google review</td><td style="padding:12px 16px;"><strong>WhatsApp to you first</strong>, so you can fix it privately</td></tr>
+      <tr style="border-top:1px solid #E2E8F0;"><td style="padding:12px 16px;font-weight:600;">Price</td><td style="padding:12px 16px;">Free, forever</td><td style="padding:12px 16px;"><strong>₹2,500 per store / year</strong> in India, setup included</td></tr>
+      </tbody>
+    </table></div>
+    <div class="revu-step" style="max-width:760px;margin-bottom:28px;">
+      <div style="color:#F59E0B;font-size:.95rem;letter-spacing:2px;margin-bottom:10px;" aria-label="5 stars">★★★★★</div>
+      <p class="revu-step__p" style="font-size:.95rem;color:#334155;">&ldquo;Got wheel alignment and balancing done here after changing two tyres. They showed the alignment report before and after, and the steering vibration is completely gone. Fair price, finished in about 40 minutes.&rdquo;</p>
+      <div class="revu-step__num" style="display:inline-block;margin-top:14px;">Sample NexusRevu draft — example only</div>
+      <p class="revu-step__p" style="margin-top:12px;">That is the kind of review 3 taps produces — specific, credible, and exactly what the next customer searching for that service needs to read.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="contact.html?product=nexusrevu" class="revu-btn-p">Book a Free Demo →</a>
+      <a href="https://wa.me/918072263675?text=Hi! I made a free QR and want to see how NexusRevu works." class="revu-btn-s" target="_blank" rel="noreferrer">WhatsApp Us</a>
+    </div>
+    <p class="tool-hint" style="margin-top:14px;">Keep using the free QR as long as you like — no signup, no catch. NexusRevu is simply the version customers actually finish.</p>
+  </div>
+</section>
+<div id="stickyCta" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#3B0764;color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 32px rgba(59,7,100,.35);">
+  <span style="font-size:.88rem;font-weight:600;line-height:1.35;">Plain QR = customers must type.<br><span style="font-weight:400;opacity:.85;">NexusRevu: 3 taps, no typing.</span></span>
+  <a href="contact.html?product=nexusrevu" style="flex-shrink:0;padding:10px 18px;background:#fff;color:#5B21B6;border-radius:9px;font-family:var(--font-d);font-weight:700;font-size:.86rem;text-decoration:none;">Free Demo →</a>
+</div>
+<style>@media(min-width:901px){#stickyCta{left:auto;right:24px;bottom:24px;max-width:420px;}} @media print{#stickyCta,#revuPush{display:none !important;}}</style>
+
 <section class="revu-band">
   <div class="wrap">
     <h2 class="revu-h2">How it works</h2>
@@ -351,6 +385,7 @@
     var name = nameInput.value.trim();
     cardTitle.textContent = name ? "Review " + name + " on Google" : "Review us on Google";
     setReady(true);
+    var push=document.getElementById("revuPush"); if(push){push.hidden=false;}
   }
   function download() {
     var img = qrBox.querySelector("img");
@@ -371,6 +406,7 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    var push=document.getElementById("revuPush"); if(push){push.hidden=false; push.scrollIntoView({behavior:"smooth",block:"start"});}
   }
   genBtn.addEventListener("click", generate);
   dlBtn.addEventListener("click", download);
