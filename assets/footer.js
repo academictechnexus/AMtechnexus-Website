@@ -114,6 +114,11 @@
     '<a href="google-reviews-for-hotels.html" class="sf__link">Google reviews for hotels</a>' +
     '<a href="google-reviews-for-dental-clinics.html" class="sf__link">Google reviews for dental clinics</a>' +
     '<a href="google-reviews-for-cafes.html" class="sf__link">Google reviews for cafes</a>' +
+    '<a href="hotel-direct-bookings-without-ota-commission.html" class="sf__link">Hotel direct bookings without OTA commission</a>' +
+    '<a href="small-business-website-cost-india.html" class="sf__link">Small business website cost in India</a>' +
+    '<a href="website-vs-instagram-page-local-business.html" class="sf__link">Website vs Instagram page</a>' +
+    '<a href="restaurant-cafe-website-essentials.html" class="sf__link">Restaurant and cafe website essentials</a>' +
+    '<a href="whatsapp-enquiries-from-website.html" class="sf__link">WhatsApp enquiries from your website</a>' +
     '<a href="free-google-review-qr-generator.html" class="sf__link">Free Google review QR generator</a>' +
     '<a href="ask-maps-google-reviews.html" class="sf__link">Ask Maps: reviews, not just stars</a>' +
     '<a href="why-customers-dont-leave-reviews.html" class="sf__link">Why customers do not leave reviews</a>' +
