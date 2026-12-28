@@ -112,6 +112,8 @@
     '<a href="google-reviews-for-salons.html" class="sf__link">Google reviews for salons</a>' +
     '<a href="google-reviews-for-clinics.html" class="sf__link">Google reviews for clinics</a>' +
     '<a href="google-reviews-for-hotels.html" class="sf__link">Google reviews for hotels</a>' +
+    '<a href="google-reviews-for-dental-clinics.html" class="sf__link">Google reviews for dental clinics</a>' +
+    '<a href="google-reviews-for-cafes.html" class="sf__link">Google reviews for cafes</a>' +
     '<a href="free-google-review-qr-generator.html" class="sf__link">Free Google review QR generator</a>' +
     '<a href="ask-maps-google-reviews.html" class="sf__link">Ask Maps: reviews, not just stars</a>' +
     '<a href="why-customers-dont-leave-reviews.html" class="sf__link">Why customers do not leave reviews</a>' +
