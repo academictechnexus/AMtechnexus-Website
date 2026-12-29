@@ -409,6 +409,28 @@ img{max-width:100%;}
 .proof-strip .proof-stats span{display:block;margin-top:4px;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:#5B21B6;font-weight:800}
 @media(max-width:768px){.proof-strip{padding:22px 18px!important}.proof-strip .proof-stats strong{font-size:1.18rem}.proof-strip p{font-size:1rem!important;line-height:1.55!important}}
 </style>
+
+<style id="mobile-v3-preview">
+.m-logo-strip,.door-visual{display:none}
+@media(max-width:768px){
+ .hero{padding:calc(var(--nav-h) + 34px) 0 30px!important}
+ .hero__h1{font-size:2.15rem!important;margin-bottom:14px!important}
+ .hero__p{margin-bottom:22px!important}
+ .m-logo-strip{display:block;padding:22px 0 8px}
+ .home-logo-strip:not(.m-logo-strip){display:none!important}
+ .home-doors{padding:28px 0 26px!important}
+ .home-doors__track{gap:14px!important;padding:2px 20px 10px!important}
+ .home-door{padding:20px!important}
+ .door-visual{display:flex;align-items:center;justify-content:center;gap:10px;height:92px;border-radius:12px;margin-bottom:16px;overflow:hidden}
+ .door-visual--revu{background:linear-gradient(135deg,#3B0764,#7C3AED);color:#FBBF24;font-size:1.25rem;letter-spacing:3px}
+ .door-visual--revu img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:12px;padding:5px}
+ .door-visual--web img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+ .door-visual--tools{background:#EFF6FF}
+ .door-visual--tools img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;box-shadow:0 4px 12px rgba(15,23,42,.10)}
+ .home-door p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5!important}
+ .proof-section{padding:30px 20px 14px!important}
+}
+</style>
 </head>
 <body>
 
@@ -514,27 +536,45 @@ img{max-width:100%;}
     </div>
   </div>
 </section>
-
-
+<section class="home-logo-strip m-logo-strip" aria-hidden="true">
+  <p class="home-logo-strip__label">Trusted by leading brands and local favourites</p>
+  <div class="home-logo-strip__host">
+    <ul class="static-logos" role="list" aria-label="Trusted customers">
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-suzuki.webp" alt="Suzuki" width="152" height="40" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item" role="listitem"><img src="assets/customer-baskin-robbins.webp" alt="Baskin-Robbins" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-bridgestone-select.webp" alt="Bridgestone Select" width="133" height="60" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-michelin.webp" alt="Michelin" width="120" height="65" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-yokohama.webp" alt="Yokohama" width="152" height="32" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--blue" role="listitem"><img src="assets/customer-goodyear.webp" alt="Goodyear" width="152" height="43" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--sage" role="listitem"><img src="assets/customer-golden-creeper.webp?v=2" alt="Golden Creeper" width="72" height="100" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--cream" role="listitem"><img src="assets/customer-mapple-view.webp" alt="Maple View Resort, Ooty" width="150" height="30" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item" role="listitem"><img src="assets/customer-abhi-restaurant.webp" alt="Abhi Restaurant" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--dark" role="listitem"><img src="assets/customer-naturolls.webp?v=2" alt="Naturolls Live Ice Creams Cafe" width="160" height="48" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--brand" role="listitem"><img src="assets/customer-mimibooo.webp?v=2" alt="mimibooo" width="120" height="70" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-ss-trade.webp" alt="SS Trade" width="150" height="64" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-aravind-tyres.webp" alt="Aravind Tyres" width="152" height="55" loading="lazy" decoding="async" draggable="false"></li>
+        </ul>
+  </div>
+</section>
 <!-- THREE DOORS -->
 <section class="home-doors" style="padding:8px 20px 36px;background:#fff;">
  <div class="home-doors__track" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
   <a class="home-door" href="nexusrevu.html" style="text-decoration:none;border:2px solid #9333EA;border-radius:18px;padding:22px;background:#FAF5FF;display:block;">
-   <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#9333EA;">FEATURED · NEXUSREVU</div>
+   <div class="door-visual door-visual--revu" aria-hidden="true"><img src="assets/nexusrevu-icon.webp" alt=""><span>★★★★★</span></div><div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#9333EA;">FEATURED · NEXUSREVU</div>
    <div style="font-size:24px;font-weight:800;color:#111827;margin:8px 0;">Google reviews in 3 taps</div>
    <p style="color:#374151;line-height:1.6;margin:0 0 12px;">Happy customers answer 3 questions, no typing. Arun Motors moved 4.5 to 4.6 stars with over 175 new reviews in about 6 weeks.</p>
    <strong style="color:#111827;">₹2,500 per store per year in India</strong>
    <div style="color:#9333EA;font-weight:700;margin-top:12px;">Explore NexusRevu →</div>
   </a>
   <a class="home-door" href="websites.html" style="text-decoration:none;border:1px solid #E5E7EB;border-radius:18px;padding:22px;background:#fff;display:block;">
-   <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0F766E;">CUSTOM WEBSITES</div>
+   <div class="door-visual door-visual--web" aria-hidden="true"><img src="assets/work-goldencreeper.webp" alt=""></div><div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0F766E;">CUSTOM WEBSITES</div>
    <div style="font-size:24px;font-weight:800;color:#111827;margin:8px 0;">Websites that bring bookings</div>
    <p style="color:#374151;line-height:1.6;margin:0 0 12px;">For hotels, resorts, villas and local businesses. Direct booking with zero OTA commission, WhatsApp enquiries built in.</p>
    <strong style="color:#111827;">Golden Creeper · Maple View Resort</strong>
    <div style="color:#0F766E;font-weight:700;margin-top:12px;">See Custom Websites →</div>
   </a>
   <a class="home-door" href="products.html" style="text-decoration:none;border:1px solid #E5E7EB;border-radius:18px;padding:22px;background:#fff;display:block;">
-   <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1D4ED8;">MORE TOOLS</div>
+   <div class="door-visual door-visual--tools" aria-hidden="true"><img src="assets/nexuspos-icon.webp" alt=""><img src="assets/nexusbilling-icon.webp" alt=""><img src="assets/nexusai-icon.webp" alt=""></div><div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1D4ED8;">MORE TOOLS</div>
    <div style="font-size:24px;font-weight:800;color:#111827;margin:8px 0;">Run the everyday work</div>
    <p style="color:#374151;line-height:1.6;margin:0 0 12px;">NexusPOS for food carts, NexusBilling for workshops, plus NexusAI and NexusSEO+.</p>
    <strong style="color:#111827;">One team for setup and support</strong>
