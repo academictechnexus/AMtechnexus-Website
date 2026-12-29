@@ -398,8 +398,16 @@
 .map-proof__name{font-size:28px;font-weight:800;color:#202124;line-height:1.15}.map-proof__sub{font-size:15px;color:#5F6368;margin-top:4px}
 .map-proof__rating{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:#5F6368;font-size:15px}.map-proof__rating strong{color:#202124;font-size:18px}.map-proof__stars{color:#F9AB00;letter-spacing:2px;font-size:18px}
 .map-proof__divider{height:1px;background:#E8EAED;margin:20px 0}.map-proof p{margin:0!important;font-size:18px!important;line-height:1.55!important;color:#202124!important}
-.map-proof__chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.map-proof__chips div{background:#F8F9FA;border:1px solid #E8EAED;border-radius:12px;padding:12px 8px;text-align:center}.map-proof__chips strong{display:block;font-size:20px;color:#202124}.map-proof__chips span{display:block;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5F6368}
-@media(max-width:768px){.proof-strip.map-proof{padding:22px 18px!important}.map-proof__name{font-size:24px}.map-proof p{font-size:16px!important}.map-proof__chips strong{font-size:16px}}
+.map-proof__metrics{display:grid;grid-template-columns:1.25fr 1.25fr .8fr;gap:10px;margin-top:20px}
+.map-proof__metric{background:#F8F9FA;border:1px solid #E8EAED;border-radius:14px;padding:16px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:104px}
+.map-proof__metric--hero{background:#E8F0FE;border-color:#D2E3FC}
+.map-proof__big{font-size:44px;font-weight:900;line-height:1;color:#1A73E8;letter-spacing:-1px}
+.map-proof__jump{display:flex;align-items:center;justify-content:center;gap:8px;font-size:30px;font-weight:900;line-height:1}
+.map-proof__jump .from{color:#9AA0A6}.map-proof__jump .arrow{color:#34A853;font-size:24px}.map-proof__jump .to{color:#202124}
+.map-proof__jumpstars{color:#F9AB00;letter-spacing:2px;font-size:16px;margin-top:7px}
+.map-proof__weeks{font-size:30px;font-weight:900;line-height:1;color:#202124}
+.map-proof__label{display:block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5F6368;line-height:1.35}
+@media(max-width:768px){.proof-strip.map-proof{padding:22px 18px!important}.map-proof__name{font-size:24px}.map-proof p{font-size:16px!important}.map-proof__metrics{grid-template-columns:1fr 1fr}.map-proof__metric--hero{grid-column:1/-1;min-height:96px}.map-proof__big{font-size:52px}.map-proof__jump{font-size:26px}.map-proof__weeks{font-size:26px}.map-proof__metric{min-height:92px}}
 </style></head>
 <body>
 <nav class="nav" id="nav">
@@ -509,8 +517,12 @@
 <div class="map-proof__eyebrow">What using NexusRevu looks like</div>
 <div class="map-proof__head"><svg class="map-proof__pin" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 44s15-13.2 15-25A15 15 0 1 0 9 19c0 11.8 15 25 15 25z"/><circle cx="24" cy="19" r="6.5" fill="#fff"/></svg><div><div class="map-proof__name">Arun Motors</div><div class="map-proof__sub">Suzuki motorcycle dealer · Madurai</div><div class="map-proof__rating"><strong>4.6</strong><span class="map-proof__stars" aria-hidden="true">★★★★★</span><span>over 175 new reviews</span></div></div></div>
 <div class="map-proof__divider"></div>
-<p>Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in about 6 weeks.</p>
-<div class="map-proof__chips" aria-hidden="true"><div><strong>4.5</strong><span>Before</span></div><div><strong>4.6</strong><span>Now</span></div><div><strong>6 weeks</strong><span>About</span></div></div>
+<p>Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in 6 weeks.</p>
+<div class="map-proof__metrics">
+<div class="map-proof__metric map-proof__metric--hero"><span class="map-proof__big">175+</span><span class="map-proof__label">New Google reviews</span></div>
+<div class="map-proof__metric"><span class="map-proof__jump"><span class="from">4.5</span><span class="arrow" aria-hidden="true">➜</span><span class="to">4.6</span></span><span class="map-proof__jumpstars" aria-hidden="true">★★★★★</span><span class="map-proof__label">Rating jump</span></div>
+<div class="map-proof__metric"><span class="map-proof__weeks">6 weeks</span><span class="map-proof__label">Time taken</span></div>
+</div>
 </div>
 </section>
 
