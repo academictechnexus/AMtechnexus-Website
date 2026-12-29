@@ -199,20 +199,42 @@
     '<span class="wa-chat-label">Chat with us</span>';
   document.body.appendChild(a);
   function syncWithSticky() {
+    // Hide the floating button whenever any fixed bottom CTA bar is on
+    // screen, whatever its id or class. Earlier code only matched ids
+    // ending in "Sticky", which missed mobileDemoCta (NexusRevu, Pricing),
+    // cw-sticky (Websites), hosp-sticky (Hospitality), stickyCta (QR tool)
+    // and .mobile-action-bar (homepage), so the green button overlapped
+    // those bars on mobile.
     var hide = false;
-    if (window.innerWidth <= 768) {
-      var bars = document.querySelectorAll('[id$="Sticky"]');
-      for (var i = 0; i < bars.length; i++) {
-        var el = bars[i];
-        if (el.offsetParent !== null || window.getComputedStyle(el).display !== "none") {
-          if (window.getComputedStyle(el).display !== "none") { hide = true; break; }
-        }
-      }
+    var vw = window.innerWidth, vh = window.innerHeight;
+    // Hypothetical button box: bottom-right, 16px inset.
+    var btnW = vw <= 768 ? 56 : 190, btnH = vw <= 768 ? 56 : 52;
+    var btn = { left: vw - 16 - btnW, right: vw - 16, top: vh - 16 - btnH, bottom: vh - 16 };
+    var known = document.querySelectorAll(
+      '#mobileDemoCta,#cw-sticky,#hosp-sticky,#stickyCta,.mobile-action-bar,' +
+      '[id$="Sticky"],[id$="-sticky"],[class*="-sticky"]');
+    var seen = [];
+    function consider(el) {
+      if (hide || !el || el === a || seen.indexOf(el) !== -1) return;
+      seen.push(el);
+      var cs = window.getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+      if (cs.position !== "fixed" && cs.position !== "sticky") return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 120 || r.height < 36 || r.height > 220) return;
+      if (r.bottom < vh - 180 || r.top > vh) return; // not a bottom bar
+      if (r.left < btn.right && r.right > btn.left && r.top < btn.bottom && r.bottom > btn.top) hide = true;
+    }
+    for (var i = 0; i < known.length; i++) consider(known[i]);
+    if (!hide) {
+      // Generic fallback for any future bottom bar with a new name.
+      var all = document.querySelectorAll("body > div, body > nav, body > section, body > aside");
+      for (var j = 0; j < all.length; j++) consider(all[j]);
     }
     a.style.display = hide ? "none" : "flex";
   }
   syncWithSticky();
   window.addEventListener("resize", syncWithSticky);
   document.addEventListener("click", function () { setTimeout(syncWithSticky, 50); });
-  setInterval(syncWithSticky, 1000);
+  setInterval(syncWithSticky, 500);
 })();
