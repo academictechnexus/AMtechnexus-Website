@@ -1,0 +1,39 @@
+# AM Technexus Labs
+
+> AM Technexus Labs builds software for local businesses. Its main product is NexusRevu, a QR-based Google review tool. It also builds custom websites with direct booking and WhatsApp lead capture.
+
+## NexusRevu
+
+- NexusRevu helps customers leave detailed Google reviews without typing. Customers scan a QR code, answer 3 questions on one screen by choosing the best option or tapping stars, get a review draft from their answers, then tap Copy review and open Google to select stars and paste.
+- Price in India: ₹2,500 per store per year. No hardware, no setup fee. Branded QR card design is sent digitally, ready to print.
+- Unhappy feedback can go to the business WhatsApp first so it can be resolved privately. The customer can still choose to post online.
+- Page: https://amtechnexus.com/nexusrevu
+- Pricing: https://amtechnexus.com/pricing
+- Free Google review QR generator: https://amtechnexus.com/free-google-review-qr-generator
+
+## Industry pages
+
+- Tyre shops: https://amtechnexus.com/google-reviews-for-tyre-shops
+- Automobile workshops: https://amtechnexus.com/google-reviews-for-automobile-workshops
+- Restaurants: https://amtechnexus.com/google-reviews-for-restaurants
+- Cafes: https://amtechnexus.com/google-reviews-for-cafes
+- Salons: https://amtechnexus.com/google-reviews-for-salons
+- Clinics: https://amtechnexus.com/google-reviews-for-clinics
+- Dental clinics: https://amtechnexus.com/google-reviews-for-dental-clinics
+- Hotels: https://amtechnexus.com/google-reviews-for-hotels
+
+## Guides
+
+- How to get more Google reviews: https://amtechnexus.com/how-to-get-more-google-reviews
+- Google reviews statistics: https://amtechnexus.com/google-reviews-statistics
+- Best Google review tools in India: https://amtechnexus.com/best-google-review-tools-india
+
+## Custom Websites
+
+- Fast, mobile-first websites for hotels, restaurants and local businesses, with direct booking, WhatsApp enquiries and SEO basics.
+- Page: https://amtechnexus.com/websites
+
+## Contact
+
+- Website: https://amtechnexus.com
+- Email: support@amtechnexus.com
