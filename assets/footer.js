@@ -104,6 +104,7 @@
     '<div><h2 class="sf__heading">Blogs</h2>' +
     '<nav class="sf__nav" aria-label="Blogs">' +
     '<a href="how-to-get-more-google-reviews.html" class="sf__link">How to get more Google reviews</a>' +
+    '<a href="google-reviews-statistics.html" class="sf__link">Google reviews statistics</a>' +
     '<a href="how-to-ask-customers-for-google-reviews.html" class="sf__link">How to ask for Google reviews</a>' +
     '<a href="google-review-qr-code-ideas.html" class="sf__link">Google review QR code ideas</a>' +
     '<a href="handle-negative-google-reviews.html" class="sf__link">Handle negative Google reviews</a>' +
