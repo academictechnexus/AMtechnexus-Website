@@ -394,7 +394,7 @@
 <style id="map-proof-card">
 .proof-strip.map-proof{background:#fff!important;border:1px solid #E5E7EB!important;border-left:1px solid #E5E7EB!important;border-radius:18px!important;box-shadow:0 6px 24px rgba(17,24,39,.08)!important;text-align:left!important;padding:20px 22px!important}
 .map-proof__eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6D28D9;margin-bottom:12px}
-.map-proof__head{display:flex;gap:12px;align-items:flex-start}.map-proof__pin{flex:0 0 30px;width:30px;height:30px;margin-top:2px}
+.map-proof__head{display:flex;gap:12px;align-items:flex-start}
 .map-proof__name{font-size:24px;font-weight:800;color:#111827;line-height:1.15}.map-proof__sub{font-size:14px;color:#6B7280;margin-top:2px}
 .map-proof__rating{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:6px;color:#6B7280;font-size:14px}.map-proof__rating strong{color:#111827;font-size:16px}.map-proof__stars{color:#F59E0B;letter-spacing:1px;font-size:16px}
 .map-proof__divider{height:1px;background:#EDE9FE;margin:14px 0 12px}.map-proof__sentence{margin:0!important;font-size:15px!important;line-height:1.5!important;color:#374151!important}
@@ -412,6 +412,9 @@
 .map-proof__mapslink{font-size:13px;font-weight:700;color:#6D28D9;text-decoration:none}
 .map-proof__mapslink:hover{text-decoration:underline}
 .map-proof__asof{font-size:12px;color:#9CA3AF}
+.map-proof__logo{flex:0 0 56px;width:56px;height:56px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box}
+.map-proof__logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+@media(max-width:768px){.map-proof__logo{flex-basis:48px;width:48px;height:48px;border-radius:12px;padding:5px}}
 </style></head>
 <body>
 <nav class="nav" id="nav">
@@ -519,7 +522,7 @@
 <section class="wrap" aria-label="Review growth example">
     <div class="proof-strip map-proof" style="margin:24px auto;max-width:880px;">
 <div class="map-proof__eyebrow">What using NexusRevu looks like</div>
-<a class="map-proof__head map-proof__headlink" href="https://maps.app.goo.gl/37y9Hm863zFhKyXY7?g_st=ic" target="_blank" rel="noopener" aria-label="Arun Motors on Google Maps"><svg class="map-proof__pin" viewBox="0 0 48 48" aria-hidden="true"><path fill="#6D28D9" d="M24 44s15-13.2 15-25A15 15 0 1 0 9 19c0 11.8 15 25 15 25z"/><circle cx="24" cy="19" r="6.5" fill="#fff"/></svg><div><div class="map-proof__name">Arun Motors</div><div class="map-proof__sub">Suzuki motorcycle dealer · Madurai</div><div class="map-proof__rating"><strong>4.6</strong><span class="map-proof__stars" aria-hidden="true">★★★★★</span><span>over 175 new reviews</span></div></div></a>
+<a class="map-proof__head map-proof__headlink" href="https://maps.app.goo.gl/37y9Hm863zFhKyXY7?g_st=ic" target="_blank" rel="noopener" aria-label="Arun Motors on Google Maps"><span class="map-proof__logo"><img src="assets/customer-suzuki.webp" alt="" width="152" height="55" loading="lazy" decoding="async"></span><div><div class="map-proof__name">Arun Motors</div><div class="map-proof__sub">Suzuki motorcycle dealer · Madurai</div><div class="map-proof__rating"><strong>4.6</strong><span class="map-proof__stars" aria-hidden="true">★★★★★</span><span>over 175 new reviews</span></div></div></a>
 <div class="map-proof__divider"></div>
 <p class="map-proof__sentence">Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in 6 weeks.</p>
 <div class="map-proof__metrics">
