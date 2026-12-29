@@ -130,6 +130,27 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://amtechnexus.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Google Review QR Generator",
+      "item": "https://amtechnexus.com/free-google-review-qr-generator"
+    }
+  ]
+}
+</script>
+<style>:focus-visible{outline:3px solid #7C3AED;outline-offset:2px}</style>
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -210,16 +231,33 @@
           <button type="button" class="revu-btn-s" id="dlBtn" disabled style="opacity:.5;">Download PNG</button>
           <button type="button" class="revu-btn-s" id="printBtn" disabled style="opacity:.5;">Print Card</button>
         </div>
-        <p class="tool-hint" style="margin-top:16px;">🔒 Private by design: the QR is generated entirely in your browser. We never see or store your link.</p>
+        <div lang="ta" style="margin-top:18px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:16px 18px;">
+        <p style="font-weight:700;color:#92400E;margin:0 0 8px;">தமிழில் வழிமுறைகள்</p>
+        <ol style="margin:0;padding-left:20px;color:#475569;font-size:.9rem;line-height:1.8;">
+          <li>உங்கள் Google Business Profile-ஐ திறந்து, &ldquo;Ask for reviews&rdquo; என்பதைத் தட்டி, link-ஐ நகலெடுக்கவும்.</li>
+          <li>அந்த link-ஐ மேலே உள்ள பெட்டியில் ஒட்டவும். உங்கள் கடையின் பெயரையும் சேர்க்கலாம்.</li>
+          <li>&ldquo;Generate QR Code&rdquo; பொத்தானை அழுத்தவும்.</li>
+          <li>QR code-ஐ download செய்து அச்சிட்டு, கடையில் வாடிக்கையாளர்கள் பார்க்கும் இடத்தில் வைக்கவும்.</li>
+        </ol>
+        <p style="color:#475569;font-size:.88rem;line-height:1.7;margin:10px 0 0;">வாடிக்கையாளர் QR code-ஐ scan செய்தால் Google review பக்கம் திறக்கும். NexusRevu இருந்தால், அவர்கள் 3 கேள்விகளுக்கு பதில் தேர்ந்தெடுத்தால் போதும், review தயாராகிவிடும்.</p>
+      </div>
+      <p class="tool-hint" style="margin-top:16px;">🔒 Private by design: the QR is generated entirely in your browser. We never see or store your link.</p>
       </div>
       <div class="tool-card qr-preview">
         <div class="print-card" id="printCard">
           <div class="print-card__title" id="cardTitle">Review us on Google</div>
           <div class="print-card__sub">Scan the QR code with your phone camera</div>
+          <div lang="ta" style="font-size:.86rem;color:#64748B;margin-bottom:12px;">உங்கள் கருத்தை Google-இல் பதிவு செய்யுங்கள்</div>
           <div id="qrBox"><div class="qr-placeholder">Your QR code will appear here.<br>Paste your review link and tap Generate.</div></div>
           <div style="color:#F59E0B;font-size:1.05rem;letter-spacing:3px;margin-top:14px;" aria-hidden="true">★★★★★</div>
         </div>
-        <p class="tool-hint" style="margin-top:14px;">Tip: print at A5 or larger, laminate it, and place it where customers wait or pay.</p>
+        <div id="postDownloadPush" hidden style="margin-top:18px;background:#3B0764;color:#fff;border-radius:14px;padding:20px 22px;">
+        <p style="font-weight:800;font-size:1.02rem;margin:0 0 8px;">Your QR is downloaded. One problem remains.</p>
+        <p style="font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.85);margin:0 0 14px;">A plain QR still asks customers to type the whole review. NexusRevu asks 3 tap-to-answer questions on one screen, drafts the review from their answers, and they tap Copy review and open Google. ₹2,500 per store per year in India.</p>
+        <a href="contact.html?product=nexusrevu" style="display:inline-block;padding:11px 20px;background:#fff;color:#5B21B6;border-radius:9px;font-weight:700;font-size:.88rem;text-decoration:none;">Book a Free Demo</a>
+        <a href="nexusrevu.html" style="display:inline-block;margin-left:10px;color:#fff;font-weight:600;font-size:.88rem;">See how NexusRevu works</a>
+      </div>
+      <p class="tool-hint" style="margin-top:14px;">Tip: print at A5 or larger, laminate it, and place it where customers wait or pay.</p>
       </div>
     </div>
   </div>
@@ -409,8 +447,8 @@
     var push=document.getElementById("revuPush"); if(push){push.hidden=false; push.scrollIntoView({behavior:"smooth",block:"start"});}
   }
   genBtn.addEventListener("click", generate);
-  dlBtn.addEventListener("click", download);
-  printBtn.addEventListener("click", function () { window.print(); });
+  dlBtn.addEventListener("click", function(){ download(); var p=document.getElementById("postDownloadPush"); if(p){p.hidden=false;} var push=document.getElementById("revuPush"); if(push){push.hidden=false;} });
+  printBtn.addEventListener("click", function () { var p=document.getElementById("postDownloadPush"); if(p){p.hidden=false;} window.print(); });
   [linkInput, placeInput].forEach(function (el) {
     el.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); generate(); }
