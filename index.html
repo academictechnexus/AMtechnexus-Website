@@ -466,6 +466,17 @@ img{max-width:100%;}
  .faq-list{gap:12px!important}
  .home-cta{padding:64px 0!important}
 }
+</style><style id="mobile-logo-marquee">
+@media(max-width:768px){
+ .m-logo-strip .home-logo-strip__host{overflow:hidden!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+ .m-logo-strip .static-logos{width:max-content!important;overflow:visible!important;scroll-snap-type:none!important;padding:4px 0 12px!important;animation:mobile-logo-scroll 42s linear infinite;will-change:transform}
+ .m-logo-strip:hover .static-logos,.m-logo-strip:active .static-logos,.m-logo-strip:focus-within .static-logos{animation-play-state:paused}
+ @keyframes mobile-logo-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+}
+@media(max-width:768px) and (prefers-reduced-motion:reduce){
+ .m-logo-strip .home-logo-strip__host{overflow-x:auto!important;-webkit-mask-image:none;mask-image:none}
+ .m-logo-strip .static-logos{animation:none!important}
+}
 </style></head>
 <body>
 
@@ -588,7 +599,20 @@ img{max-width:100%;}
           <li class="logoloop__item logoloop__item--brand" role="listitem"><img src="assets/customer-mimibooo.webp?v=2" alt="mimibooo" width="120" height="70" loading="lazy" decoding="async" draggable="false"></li>
           <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-ss-trade.webp" alt="SS Trade" width="150" height="64" loading="lazy" decoding="async" draggable="false"></li>
           <li class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-aravind-tyres.webp" alt="Aravind Tyres" width="152" height="55" loading="lazy" decoding="async" draggable="false"></li>
-        </ul>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-suzuki.webp" alt="" width="152" height="40" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item" role="listitem"><img src="assets/customer-baskin-robbins.webp" alt="" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-bridgestone-select.webp" alt="" width="133" height="60" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-michelin.webp" alt="" width="120" height="65" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-yokohama.webp" alt="" width="152" height="32" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--blue" role="listitem"><img src="assets/customer-goodyear.webp" alt="" width="152" height="43" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--sage" role="listitem"><img src="assets/customer-golden-creeper.webp?v=2" alt="" width="72" height="100" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--cream" role="listitem"><img src="assets/customer-mapple-view.webp" alt="" width="150" height="30" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item" role="listitem"><img src="assets/customer-abhi-restaurant.webp" alt="" width="140" height="80" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--dark" role="listitem"><img src="assets/customer-naturolls.webp?v=2" alt="" width="160" height="48" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--brand" role="listitem"><img src="assets/customer-mimibooo.webp?v=2" alt="" width="120" height="70" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-ss-trade.webp" alt="" width="150" height="64" loading="lazy" decoding="async" draggable="false"></li>
+<li data-marquee-clone="true" aria-hidden="true" class="logoloop__item logoloop__item--white" role="listitem"><img src="assets/customer-aravind-tyres.webp" alt="" width="152" height="55" loading="lazy" decoding="async" draggable="false"></li>
+</ul>
   </div>
 </section>
 <!-- THREE DOORS -->
