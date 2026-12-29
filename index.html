@@ -481,10 +481,11 @@ img{max-width:100%;}
 }
 </style><style id="mobile-logo-marquee">
 @media(max-width:768px){
- .m-logo-strip .home-logo-strip__host{overflow:hidden!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
- .m-logo-strip .static-logos{width:max-content!important;overflow:visible!important;scroll-snap-type:none!important;padding:4px 0 12px!important;animation:mobile-logo-scroll 16s linear infinite;will-change:transform}
- .m-logo-strip:hover .static-logos,.m-logo-strip:active .static-logos,.m-logo-strip:focus-within .static-logos{animation-play-state:paused}
- @keyframes mobile-logo-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+ .m-logo-strip .home-logo-strip__host{overflow:hidden!important;padding-left:16px!important;box-sizing:border-box!important;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent)}
+ .m-logo-strip .static-logos{width:max-content!important;overflow:visible!important;scroll-snap-type:none!important;padding:4px 0 12px!important;transform:translateX(0);will-change:transform}
+ .m-logo-strip.logo-marquee-run .static-logos{animation:mobile-logo-scroll 17s linear infinite}
+ .m-logo-strip.logo-marquee-run:hover .static-logos,.m-logo-strip.logo-marquee-run:active .static-logos,.m-logo-strip.logo-marquee-run:focus-within .static-logos{animation-play-state:paused}
+ @keyframes mobile-logo-scroll{0%,7%{transform:translateX(0)}100%{transform:translateX(calc(-50% - 7px))}}
 }
 @media(max-width:768px) and (prefers-reduced-motion:reduce){
  .m-logo-strip .home-logo-strip__host{overflow-x:auto!important;-webkit-mask-image:none;mask-image:none}
@@ -1157,5 +1158,7 @@ t.after(d);t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/
  grid.addEventListener('scroll',function(){var n=Math.round(grid.scrollLeft/(grid.clientWidth*.86+14));
   dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('on',j===n);});},{passive:true});
 })();
+</script><script id="mobile-logo-marquee-js">
+(function(){var strip=document.querySelector('.m-logo-strip');if(!strip)return;function run(){strip.classList.add('logo-marquee-run')}if(!('IntersectionObserver' in window)){run();return}var seen=false;var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting&&!seen){seen=true;run();io.disconnect()}})},{threshold:0.35});io.observe(strip)})();
 </script></body>
 </html>
