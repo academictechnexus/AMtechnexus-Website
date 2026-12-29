@@ -398,15 +398,15 @@
               <label for="contact-product">Product Interest *</label>
               <select id="contact-product" name="product" required>
                 <option value="">Select a product...</option>
-                <option data-slug="nexusrevu">NexusRevu, Human reviews, different each time</option>
-                <option data-slug="custom-website">Custom Website, Business sites &amp; direct booking</option>
-                <option data-slug="nexusseo">NexusSEO+, SEO/AEO/GEO &amp; Social Media</option>
-                <option data-slug="nexusbusiness">NexusBusiness Suite, Reviews &amp; Social Media AI</option>
-                <option data-slug="nexuspos">NexusPOS, Food Cart &amp; Kiosk Billing</option>
-                <option data-slug="nexusai">NexusAI, AI Chatbot &amp; Automation</option>
-                <option data-slug="nexusbilling">NexusBilling, Automobile Workshop</option>
-                <!-- <option data-slug="nexusplay">NexusPlay, Turf booking, zero commission</option> -->
-                <option data-slug="multiple">Multiple products / Not sure yet</option>
+                <option data-slug="nexusrevu">NexusRevu, Google reviews in 3 taps</option>
+                <option data-slug="custom-website">Custom Websites, Websites that bring bookings and enquiries</option>
+                <option data-slug="hospitality">Hospitality direct booking, Hotels, resorts and villas, zero OTA commission</option>
+                <option data-slug="nexuspos">NexusPOS, Billing that keeps up with the rush</option>
+                <option data-slug="nexusbilling">NexusBilling, Workshop job cards and GST billing</option>
+                <option data-slug="nexusai">NexusAI, AI chat and automation for customer enquiries</option>
+                <option data-slug="nexusseo">NexusSEO+, SEO and AI search visibility</option>
+                <option data-slug="nexusbusiness">NexusBusiness Suite, Reviews and social media AI</option>
+                <option data-slug="other">Other / Not sure yet</option>
               </select>
             </div>
             <div class="form-group">
@@ -480,7 +480,8 @@ ham.addEventListener('click',()=>{const o=mob.classList.toggle('open');ham.class
 document.querySelectorAll('.nav__mob a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');ham.classList.remove('open');ham.setAttribute('aria-expanded','false');document.body.style.overflow='';}));
 
 // Pre-select product from ?product=<slug>
-const productParam = new URLSearchParams(window.location.search).get('product');
+const productParamRaw = new URLSearchParams(window.location.search).get('product');
+const productParam = productParamRaw === 'multiple' ? 'other' : productParamRaw;
 if (productParam) {
   const selectEl = document.getElementById('contact-product');
   const match = selectEl && selectEl.querySelector(`option[data-slug="${CSS.escape(productParam.toLowerCase())}"]`);
