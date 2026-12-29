@@ -156,3 +156,63 @@
     '<a href="cookies.html">Cookie Policy</a>' +
     "</nav></div></div></footer>";
 })();
+
+
+/* Floating WhatsApp chat button, sitewide */
+(function () {
+  "use strict";
+  if (document.getElementById("wa-chat-btn")) return;
+  var path = window.location.pathname.toLowerCase();
+  var msg = "Hi! I have an enquiry for AM Technexus Labs.";
+  if (path.indexOf("nexusrevu") !== -1 || path.indexOf("google-reviews-for") !== -1 || path.indexOf("free-google-review") !== -1) {
+    msg = "Hi! I want a NexusRevu demo.";
+  } else if (path.indexOf("hospitality") !== -1 || path.indexOf("hotel-direct") !== -1 || path.indexOf("golden-creeper") !== -1 || path.indexOf("maple-view") !== -1) {
+    msg = "Hi! I run a property and want direct bookings from my website.";
+  } else if (path.indexOf("websites") !== -1 || path.indexOf("website") !== -1) {
+    msg = "Hi! I want a custom website for my business.";
+  } else if (path.indexOf("nexuspos") !== -1) {
+    msg = "Hi! I want a NexusPOS demo.";
+  } else if (path.indexOf("nexusbilling") !== -1) {
+    msg = "Hi! I want a NexusBilling demo.";
+  } else if (path.indexOf("nexusai") !== -1) {
+    msg = "Hi! I want a NexusAI demo.";
+  } else if (path.indexOf("pricing") !== -1) {
+    msg = "Hi! I have a pricing enquiry.";
+  }
+  var style = document.createElement("style");
+  style.id = "wa-chat-btn-styles";
+  style.textContent =
+    "#wa-chat-btn{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 18px 10px 14px;border-radius:999px;background:#25D366;color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s;}" +
+    "#wa-chat-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.32);}" +
+    "#wa-chat-btn:focus-visible{outline:3px solid #111827;outline-offset:2px;}" +
+    "#wa-chat-btn svg{width:28px;height:28px;flex:0 0 auto;fill:#fff;}" +
+    "@media(max-width:768px){#wa-chat-btn{width:56px;height:56px;min-height:56px;padding:0;justify-content:center;border-radius:50%;}#wa-chat-btn .wa-chat-label{display:none;}}";
+  document.head.appendChild(style);
+  var a = document.createElement("a");
+  a.id = "wa-chat-btn";
+  a.href = "https://wa.me/918072263675?text=" + encodeURIComponent(msg);
+  a.target = "_blank";
+  a.rel = "noreferrer";
+  a.setAttribute("aria-label", "Chat with AM Technexus Labs on WhatsApp");
+  a.innerHTML =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2C7.8 11.4 11.5 7.7 16 7.7s8.2 3.7 8.2 8.2-3.7 8.9-8.2 8.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.4-4.7-4.1-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.1-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.3 3.7 1 2 2.7 3.9 4.9 5.1 1.8 1 2.6 1.1 3.5.9.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>' +
+    '<span class="wa-chat-label">Chat with us</span>';
+  document.body.appendChild(a);
+  function syncWithSticky() {
+    var hide = false;
+    if (window.innerWidth <= 768) {
+      var bars = document.querySelectorAll('[id$="Sticky"]');
+      for (var i = 0; i < bars.length; i++) {
+        var el = bars[i];
+        if (el.offsetParent !== null || window.getComputedStyle(el).display !== "none") {
+          if (window.getComputedStyle(el).display !== "none") { hide = true; break; }
+        }
+      }
+    }
+    a.style.display = hide ? "none" : "flex";
+  }
+  syncWithSticky();
+  window.addEventListener("resize", syncWithSticky);
+  document.addEventListener("click", function () { setTimeout(syncWithSticky, 50); });
+  setInterval(syncWithSticky, 1000);
+})();
