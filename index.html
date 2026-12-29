@@ -568,6 +568,25 @@ img{max-width:100%;}
  .prods-grid .prod-card:nth-child(3){order:6}
  .prods-grid .prod-card:nth-child(4){order:7}
 }
+</style><style id="mobile-showcase-swipe">
+.work-mobile-line,.work-dots{display:none}
+@media(max-width:768px){
+ #custom-websites .work-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #custom-websites .work-grid::-webkit-scrollbar{display:none}
+ #custom-websites .work-card{flex:0 0 86%;scroll-snap-align:start;border-radius:18px!important;overflow:hidden}
+ #custom-websites .work-card__img{display:block;margin:0 -1px}
+ #custom-websites .work-card__img img{width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:top center;display:block}
+ #custom-websites .work-card__body{padding:16px!important}
+ #custom-websites .work-card__desc,#custom-websites .work-card__chips{display:none!important}
+ #custom-websites .work-card__name{margin-bottom:4px}
+ .work-mobile-line{display:block;font-size:.92rem;color:var(--muted);line-height:1.45;margin:0 0 14px}
+ #custom-websites .work-card__foot{border-top:0;padding-top:0;flex-wrap:nowrap}
+ #custom-websites .work-card__link{min-height:44px;padding:0 14px;border:1px solid #DDD6FE;border-radius:12px;justify-content:center;white-space:nowrap}
+ #custom-websites .work-case-btn{background:#7C3AED;color:#fff!important;border-color:#7C3AED;flex:1}
+ .work-dots{display:flex;justify-content:center;gap:7px;margin-top:2px}
+ .work-dots button{width:8px;height:8px;border-radius:99px;border:0;background:#D6C9F5;padding:0;cursor:pointer}
+ .work-dots button.on{width:22px;background:#7C3AED}
+}
 </style></head>
 <body>
 
@@ -1106,6 +1125,25 @@ t.after(d);t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/
  document.querySelectorAll('.sf__heading').forEach(function(h){h.setAttribute('role','button');h.setAttribute('tabindex','0');
   function t(){h.classList.toggle('open')} h.addEventListener('click',t);
   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});});
+})();
+</script><script id="mobile-showcase-swipe-js">
+(function(){if(!window.matchMedia('(max-width:768px)').matches)return;
+ var grid=document.querySelector('#custom-websites .work-grid');if(!grid)return;
+ var cards=grid.querySelectorAll('.work-card');
+ cards.forEach(function(card,i){
+  var name=card.querySelector('.work-card__name');
+  if(name&&!card.querySelector('.work-mobile-line')){var p=document.createElement('p');p.className='work-mobile-line';p.textContent='Direct bookings, zero OTA commission.';name.after(p);}
+  var foot=card.querySelector('.work-card__foot');if(!foot)return;
+  var caseLink=foot.querySelector('a[href*="case-study"]');
+  if(!caseLink){caseLink=document.createElement('a');caseLink.href=i===0?'golden-creeper-case-study.html':'maple-view-case-study.html';caseLink.textContent='Case study';foot.appendChild(caseLink);}
+  caseLink.classList.add('work-card__link','work-case-btn');caseLink.textContent='Case study';
+ });
+ var dots=document.createElement('div');dots.className='work-dots';dots.setAttribute('aria-label','Website examples');
+ ['Golden Creeper','Maple View Resort'].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+n);if(i===0)b.className='on';
+  b.onclick=function(){grid.scrollTo({left:i*(grid.clientWidth*.86+14),behavior:'smooth'});};dots.appendChild(b);});
+ grid.after(dots);
+ grid.addEventListener('scroll',function(){var n=Math.round(grid.scrollLeft/(grid.clientWidth*.86+14));
+  dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('on',j===n);});},{passive:true});
 })();
 </script></body>
 </html>
