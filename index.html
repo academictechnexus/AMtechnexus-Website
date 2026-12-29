@@ -600,6 +600,11 @@ img{max-width:100%;}
  .work-cta{margin-top:10px!important;padding:10px!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;border-radius:14px}
  .work-cta .btn-outline{flex:1 1 0;min-height:44px;padding:8px 6px!important;font-size:.8rem;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center}
 }
+</style><style id="mobile-swipe-proportion">
+@media(max-width:768px){
+ .home-doors__track,.testi-grid,#custom-websites .work-grid{gap:14px!important;padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px;scroll-padding-inline-start:20px}
+ .home-door,.testi-card,#custom-websites .work-card{flex:0 0 min(84vw,520px)!important;scroll-snap-align:start}
+}
 </style></head>
 <body>
 
@@ -1121,15 +1126,15 @@ document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
 <script>
 (function(){var t=document.querySelector('.home-doors__track');if(!t)return;var d=document.createElement('div');d.className='home-doors__dots';d.setAttribute('aria-label','Product cards');
 ['NexusRevu','Custom Websites','More tools'].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+n);if(i===0)b.className='is-active';b.onclick=function(){t.children[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});};d.appendChild(b);});
-t.after(d);t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/(t.children[0].offsetWidth+12));[].forEach.call(d.children,function(b,j){b.classList.toggle('is-active',j===i);});},{passive:true});})();
+t.after(d);t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/(t.children[0].offsetWidth+14));[].forEach.call(d.children,function(b,j){b.classList.toggle('is-active',j===i);});},{passive:true});})();
 </script><script id="mobile-lower-preview-js">
 (function(){if(!window.matchMedia('(max-width:768px)').matches)return;
  var grid=document.querySelector('.testi-grid');
  if(grid){var dots=document.createElement('div');dots.className='testi-dots';
   for(var i=0;i<3;i++){var b=document.createElement('button');b.setAttribute('aria-label','Testimonial '+(i+1));if(i===0)b.className='on';
-   (function(n){b.onclick=function(){grid.scrollTo({left:n*(grid.clientWidth*.86+14),behavior:'smooth'})}})(i);dots.appendChild(b);}
+   (function(n){b.onclick=function(){grid.scrollTo({left:n*(grid.children[0].offsetWidth+14),behavior:'smooth'})}})(i);dots.appendChild(b);}
   grid.after(dots);
-  grid.addEventListener('scroll',function(){var n=Math.round(grid.scrollLeft/(grid.clientWidth*.86+14));
+  grid.addEventListener('scroll',function(){var n=Math.round(grid.scrollLeft/(grid.children[0].offsetWidth+14));
    dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('on',j===n)});},{passive:true});}
  document.querySelectorAll('.faq-item').forEach(function(d){d.addEventListener('toggle',function(){
   if(d.open)document.querySelectorAll('.faq-item[open]').forEach(function(o){if(o!==d)o.open=false});});});
@@ -1153,9 +1158,9 @@ t.after(d);t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/
  });
  var dots=document.createElement('div');dots.className='work-dots';dots.setAttribute('aria-label','Website examples');
  ['Golden Creeper','Maple View Resort'].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+n);if(i===0)b.className='on';
-  b.onclick=function(){grid.scrollTo({left:i*(grid.clientWidth*.86+14),behavior:'smooth'});};dots.appendChild(b);});
+  b.onclick=function(){grid.scrollTo({left:i*(grid.children[0].offsetWidth+14),behavior:'smooth'});};dots.appendChild(b);});
  grid.after(dots);
- grid.addEventListener('scroll',function(){var n=Math.round(grid.scrollLeft/(grid.clientWidth*.86+14));
+ grid.addEventListener('scroll',function(){var n=Math.round(grid.scrollLeft/(grid.children[0].offsetWidth+14));
   dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('on',j===n);});},{passive:true});
 })();
 </script><script id="mobile-logo-marquee-js">
