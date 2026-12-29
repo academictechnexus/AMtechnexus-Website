@@ -65,7 +65,7 @@
     '<a href="index.html" class="sf__logo-link">' +
     '<img src="assets/amtechnexus-labs-logo.webp" alt="AM Technexus Labs" class="sf__logo" width="160" height="36" loading="lazy">' +
     "</a>" +
-    '<p class="sf__tagline">Modern billing and management software built for restaurants, workshops, and societies.</p>' +
+    '<p class="sf__tagline">Modern billing and management software built for restaurants and workshops.</p>' +
     '<div class="sf__socials">' +
     '<a href="https://wa.me/918072263675" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="sf__social sf__social--wa">' +
     icons.whatsapp +
@@ -92,7 +92,6 @@
     '<a href="nexuspos.html" class="sf__link">NexusPOS</a>' +
     '<a href="nexusai.html" class="sf__link">NexusAI</a>' +
     '<a href="nexusbilling.html" class="sf__link">NexusBilling</a>' +
-    '<a href="nexusapartments.html" class="sf__link">NexusApartments</a>' +
     /* '<a href="nexusplay.html" class="sf__link">NexusPlay</a>' + */
     "</nav></div>" +
     '<div><h2 class="sf__heading">Company</h2>' +
