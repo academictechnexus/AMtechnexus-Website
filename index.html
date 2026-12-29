@@ -355,6 +355,47 @@ img{max-width:100%;}
 #custom-websites .work-grid{max-width:980px;margin:0 auto}
 #custom-websites .work-card__img{aspect-ratio:16/10;background:#fff}
 #custom-websites .work-card__img img{width:100%;height:100%;max-height:none!important;object-fit:cover;object-position:top center;display:block}
+</style>
+<style id="mobile-home-preview">
+.proof-stats{display:none}.home-doors__dots{display:none}.mobile-action-bar{display:none}
+@media(max-width:768px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .hero{padding:calc(var(--nav-h) + 18px) 0 18px!important}
+ .hero__inner{gap:0!important}.hero__visual{display:none!important}
+ .hero__h1{font-size:2rem!important;line-height:1.08!important;margin-bottom:10px!important}
+ .hero__p{font-size:.92rem!important;line-height:1.5!important;margin-bottom:16px!important;max-width:340px!important}
+ .hero__actions{display:block!important}.hero__actions .btn-outline{display:none!important}
+ .hero__actions .btn-primary{width:100%;justify-content:center;padding:14px 18px}
+ .home-doors{padding:14px 0 18px!important}
+ .home-doors__track{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .home-doors__track::-webkit-scrollbar{display:none}
+ .home-door{flex:0 0 84%;scroll-snap-align:start;padding:18px!important}
+ .home-door p{line-height:1.45!important}
+ .home-doors__dots{display:flex;justify-content:center;gap:7px;padding:2px 0 0}
+ .home-doors__dots button{width:8px;height:8px;border:0;border-radius:50%;background:#CBD5E1;padding:0}
+ .home-doors__dots button.is-active{background:#7C3AED;width:22px;border-radius:99px}
+ .home-logo-strip{padding:12px 0 14px!important}.home-logo-strip__label{font-size:.62rem;margin-bottom:8px;padding:0 12px}
+ .static-logos{gap:6px!important;padding:0 12px!important}.static-logos .logoloop__item{height:42px!important;padding:4px 6px!important;border-radius:9px}
+ .proof-section{padding:14px 14px 4px!important}.proof-strip{margin:0 auto!important;padding:16px!important;border-radius:14px!important}
+ .proof-strip p{font-size:.92rem!important;line-height:1.45!important}
+ .proof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+ .proof-stats div{background:#fff;border:1px solid #FDE68A;border-radius:12px;padding:10px 4px}
+ .proof-stats strong{display:block;font-size:1.25rem;color:#111827}.proof-stats span{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:#92400E;font-weight:700}
+ .section{padding:32px 0!important}.sec-head{margin-bottom:24px!important}.sec-h2{font-size:1.55rem!important}.sec-lead{font-size:.9rem;line-height:1.5}
+ .prod-card,.why-card,.testi-card,.work-card__body,.process-card{padding:16px!important}
+ .prod-desc,.why-p,.testi-quote,.work-card__desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5!important}
+ .prods-grid,.why-grid,.testi-grid,.work-grid{gap:12px!important}
+ .process-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.process-num{font-size:1.35rem;margin-bottom:4px}
+ #custom-websites{padding-top:32px!important;padding-bottom:32px!important}
+ .faq-list{gap:8px}.faq-item{padding:0!important;border-radius:12px}.faq-item summary{padding:15px 16px;min-height:48px;list-style:none;position:relative;padding-right:42px}
+ .faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:'+';position:absolute;right:16px;top:12px;font-size:1.3rem;color:#7C3AED}
+ .faq-item[open] summary::after{content:'−'}.faq-item p{padding:0 16px 16px;margin:0!important;line-height:1.55}
+ .home-cta{padding:44px 0!important}
+ #wa-chat-btn{display:none!important}
+ .mobile-action-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:80;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #E5E7EB;box-shadow:0 -8px 24px rgba(15,23,42,.12)}
+ .mobile-action-bar a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;text-decoration:none}
+ .mobile-action-bar__demo{background:#5B21B6;color:#fff}.mobile-action-bar__wa{background:#25D366;color:#fff}
+}
 </style></head>
 <body>
 
@@ -463,23 +504,23 @@ img{max-width:100%;}
 
 
 <!-- THREE DOORS -->
-<section style="padding:8px 20px 36px;background:#fff;">
- <div style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
-  <a href="nexusrevu.html" style="text-decoration:none;border:2px solid #9333EA;border-radius:18px;padding:22px;background:#FAF5FF;display:block;">
+<section class="home-doors" style="padding:8px 20px 36px;background:#fff;">
+ <div class="home-doors__track" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+  <a class="home-door" href="nexusrevu.html" style="text-decoration:none;border:2px solid #9333EA;border-radius:18px;padding:22px;background:#FAF5FF;display:block;">
    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#9333EA;">FEATURED · NEXUSREVU</div>
    <div style="font-size:24px;font-weight:800;color:#111827;margin:8px 0;">Google reviews in 3 taps</div>
    <p style="color:#374151;line-height:1.6;margin:0 0 12px;">Happy customers answer 3 questions, no typing. Arun Motors moved 4.5 to 4.6 stars with over 175 new reviews in about 6 weeks.</p>
    <strong style="color:#111827;">₹2,500 per store per year in India</strong>
    <div style="color:#9333EA;font-weight:700;margin-top:12px;">Explore NexusRevu →</div>
   </a>
-  <a href="websites.html" style="text-decoration:none;border:1px solid #E5E7EB;border-radius:18px;padding:22px;background:#fff;display:block;">
+  <a class="home-door" href="websites.html" style="text-decoration:none;border:1px solid #E5E7EB;border-radius:18px;padding:22px;background:#fff;display:block;">
    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0F766E;">CUSTOM WEBSITES</div>
    <div style="font-size:24px;font-weight:800;color:#111827;margin:8px 0;">Websites that bring bookings</div>
    <p style="color:#374151;line-height:1.6;margin:0 0 12px;">For hotels, resorts, villas and local businesses. Direct booking with zero OTA commission, WhatsApp enquiries built in.</p>
    <strong style="color:#111827;">Golden Creeper · Maple View Resort</strong>
    <div style="color:#0F766E;font-weight:700;margin-top:12px;">See Custom Websites →</div>
   </a>
-  <a href="products.html" style="text-decoration:none;border:1px solid #E5E7EB;border-radius:18px;padding:22px;background:#fff;display:block;">
+  <a class="home-door" href="products.html" style="text-decoration:none;border:1px solid #E5E7EB;border-radius:18px;padding:22px;background:#fff;display:block;">
    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1D4ED8;">MORE TOOLS</div>
    <div style="font-size:24px;font-weight:800;color:#111827;margin:8px 0;">Run the everyday work</div>
    <p style="color:#374151;line-height:1.6;margin:0 0 12px;">NexusPOS for food carts, NexusBilling for workshops, plus NexusAI and NexusSEO+.</p>
@@ -512,9 +553,9 @@ img{max-width:100%;}
 </section>
 
 <!-- ══ PRODUCTS ══ -->
-<section class="section" style="padding:28px 20px 8px;"><div class="proof-strip" style="margin:28px auto;max-width:880px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:16px;padding:22px 26px;text-align:center;">
+<section class="section proof-section" style="padding:28px 20px 8px;"><div class="proof-strip" style="margin:28px auto;max-width:880px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:16px;padding:22px 26px;text-align:center;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#92400E;">What using NexusRevu looks like</div>
-      <p style="margin:10px 0 0;font-size:20px;line-height:1.5;color:#1F2937;">Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in about 6 weeks.</p>
+      <p style="margin:10px 0 0;font-size:20px;line-height:1.5;color:#1F2937;">Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in about 6 weeks.</p><div class="proof-stats" aria-hidden="true"><div><strong>4.5 to 4.6</strong><span>stars</span></div><div><strong>175+</strong><span>new reviews</span></div><div><strong>6 weeks</strong><span>about</span></div></div>
     </div></section>
 <section class="section section--grey">
   <div class="wrap">
@@ -822,5 +863,10 @@ document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
   });
 })();
 </script>
-</body>
+<nav class="mobile-action-bar" aria-label="Quick actions"><a class="mobile-action-bar__demo" href="contact.html">Book demo</a><a class="mobile-action-bar__wa" href="https://wa.me/918072263675?text=Hi!%20I%20want%20to%20know%20more%20about%20AM%20Technexus%20products." target="_blank" rel="noopener">WhatsApp</a></nav>
+<script>
+(function(){var t=document.querySelector('.home-doors__track');if(!t)return;var d=document.createElement('div');d.className='home-doors__dots';d.setAttribute('aria-label','Product cards');
+['NexusRevu','Custom Websites','More tools'].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+n);if(i===0)b.className='is-active';b.onclick=function(){t.children[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});};d.appendChild(b);});
+t.after(d);t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/(t.children[0].offsetWidth+12));[].forEach.call(d.children,function(b,j){b.classList.toggle('is-active',j===i);});},{passive:true});})();
+</script></body>
 </html>
