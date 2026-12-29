@@ -431,7 +431,16 @@ img{max-width:100%;}
  .proof-section{padding:30px 20px 14px!important}
 }
 </style>
-</head>
+<style id="map-proof-card">
+.proof-strip.map-proof{background:#fff!important;border:1px solid #DADCE0!important;border-left:1px solid #DADCE0!important;border-radius:20px!important;box-shadow:0 8px 30px rgba(60,64,67,.14)!important;text-align:left!important;padding:26px 28px!important}
+.map-proof__eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5F6368;margin-bottom:18px}
+.map-proof__head{display:flex;gap:16px;align-items:flex-start}.map-proof__pin{flex:0 0 44px;width:44px;height:44px}
+.map-proof__name{font-size:28px;font-weight:800;color:#202124;line-height:1.15}.map-proof__sub{font-size:15px;color:#5F6368;margin-top:4px}
+.map-proof__rating{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:#5F6368;font-size:15px}.map-proof__rating strong{color:#202124;font-size:18px}.map-proof__stars{color:#F9AB00;letter-spacing:2px;font-size:18px}
+.map-proof__divider{height:1px;background:#E8EAED;margin:20px 0}.map-proof p{margin:0!important;font-size:18px!important;line-height:1.55!important;color:#202124!important}
+.map-proof__chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.map-proof__chips div{background:#F8F9FA;border:1px solid #E8EAED;border-radius:12px;padding:12px 8px;text-align:center}.map-proof__chips strong{display:block;font-size:20px;color:#202124}.map-proof__chips span{display:block;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5F6368}
+@media(max-width:768px){.proof-strip.map-proof{padding:22px 18px!important}.map-proof__name{font-size:24px}.map-proof p{font-size:16px!important}.map-proof__chips strong{font-size:16px}}
+</style></head>
 <body>
 
 <!-- ══ NAV ══ -->
@@ -606,10 +615,14 @@ img{max-width:100%;}
 </section>
 
 <!-- ══ PRODUCTS ══ -->
-<section class="section proof-section" style="padding:28px 20px 8px;"><div class="proof-strip" style="margin:28px auto;max-width:880px;background:#fff;border:1px solid #E5E7EB;border-left:4px solid #5B21B6;border-radius:16px;padding:22px 26px;text-align:center;">
-      <div class="proof-eyebrow">What using NexusRevu looks like</div><div class="proof-stars" aria-hidden="true">★★★★★</div>
-      <p style="margin:10px 0 0;font-size:20px;line-height:1.5;color:#1F2937;">Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in about 6 weeks.</p><div class="proof-stats" aria-hidden="true"><div><strong>4.5 to 4.6</strong><span>stars</span></div><div><strong>175+</strong><span>new reviews</span></div><div><strong>6 weeks</strong><span>about</span></div></div>
-    </div></section>
+<section class="section proof-section" style="padding:28px 20px 8px;"><div class="proof-strip map-proof" style="margin:28px auto;max-width:880px;">
+<div class="map-proof__eyebrow">What using NexusRevu looks like</div>
+<div class="map-proof__head"><svg class="map-proof__pin" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 44s15-13.2 15-25A15 15 0 1 0 9 19c0 11.8 15 25 15 25z"/><circle cx="24" cy="19" r="6.5" fill="#fff"/></svg><div><div class="map-proof__name">Arun Motors</div><div class="map-proof__sub">Suzuki motorcycle dealer · Madurai</div><div class="map-proof__rating"><strong>4.6</strong><span class="map-proof__stars" aria-hidden="true">★★★★★</span><span>over 175 new reviews</span></div></div></div>
+<div class="map-proof__divider"></div>
+<p>Arun Motors, a Suzuki motorcycle dealer in Madurai using NexusRevu, moved from <strong>4.5 to 4.6 stars</strong>, with <strong>over 175 new Google reviews</strong> in about 6 weeks.</p>
+<div class="map-proof__chips" aria-hidden="true"><div><strong>4.5</strong><span>Before</span></div><div><strong>4.6</strong><span>Now</span></div><div><strong>6 weeks</strong><span>About</span></div></div>
+</div>
+</section>
 <section class="section section--grey">
   <div class="wrap">
     <div class="sec-head center fade-up">
