@@ -115,6 +115,7 @@
     '<a href="google-reviews-for-hotels.html" class="sf__link">Google reviews for hotels</a>' +
     '<a href="google-reviews-for-dental-clinics.html" class="sf__link">Google reviews for dental clinics</a>' +
     '<a href="google-reviews-for-cafes.html" class="sf__link">Google reviews for cafes</a>' +
+    '<a href="google-reviews-for-automobile-workshops.html" class="sf__link">Google reviews for automobile workshops</a>' +
     '<a href="hotel-direct-bookings-without-ota-commission.html" class="sf__link">Hotel direct bookings without OTA commission</a>' +
     '<a href="small-business-website-cost-india.html" class="sf__link">Small business website cost in India</a>' +
     '<a href="website-vs-instagram-page-local-business.html" class="sf__link">Website vs Instagram page</a>' +
