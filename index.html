@@ -542,6 +542,32 @@ img{max-width:100%;}
 .map-proof__mapslink:hover{color:#4C1D95}
 .map-proof__mapslink:focus-visible{outline:2px solid #7C3AED;outline-offset:2px;border-radius:4px}
 .map-proof__mapslink svg{width:14px;height:14px;flex:none}
+</style><style id="mobile-products-preview">
+@media(max-width:768px){
+ /* Why us hidden on mobile only, desktop unchanged */
+ .why-section{display:none!important}
+ /* Products: compact tappable list rows */
+ .prods-grid{display:flex!important;flex-direction:column;gap:10px!important}
+ .prod-card{display:grid!important;grid-template-columns:52px 1fr 24px;grid-template-rows:auto auto auto;
+   column-gap:14px;align-items:center;padding:16px!important;border-radius:16px;min-height:76px}
+ .prod-card::before{display:none}
+ .prod-card::after{content:"›";grid-column:3;grid-row:1/4;font-size:1.7rem;line-height:1;color:#9CA3AF;justify-self:end}
+ .prod-icon{grid-column:1;grid-row:1/4;width:52px!important;height:52px!important;margin:0!important;border-radius:14px}
+ .prod-tag{grid-column:2;grid-row:1;margin:0!important;font-size:.62rem}
+ .prod-name{grid-column:2;grid-row:2;margin:2px 0!important;font-size:1.05rem}
+ .prod-desc{grid-column:2;grid-row:3;margin:0!important;font-size:.84rem;line-height:1.45!important;
+   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .prod-chips,.prod-link{display:none!important}
+ /* Featured first two: Revu + Websites tinted */
+ .prods-grid .prod-card:nth-child(1){background:#FAF5FF;border-color:#DDD6FE}
+ .prods-grid .prod-card:nth-child(2){background:#F0FDFA;border-color:#99F6E4}
+ /* Scan order after featured: POS, Billing, AI, SEO+, Business Suite */
+ .prods-grid .prod-card:nth-child(5){order:3}
+ .prods-grid .prod-card:nth-child(7){order:4}
+ .prods-grid .prod-card:nth-child(6){order:5}
+ .prods-grid .prod-card:nth-child(3){order:6}
+ .prods-grid .prod-card:nth-child(4){order:7}
+}
 </style></head>
 <body>
 
@@ -821,7 +847,7 @@ img{max-width:100%;}
 </section>
 
 <!-- ══ CUSTOM WEBSITES ══ -->
-<section class="section section--grey">
+<section class="section section--grey why-section">
   <div class="wrap">
     <div class="sec-head center fade-up">
       <div class="sec-eyebrow">Why AM Technexus Labs</div>
